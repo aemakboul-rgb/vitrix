@@ -3,7 +3,7 @@ import { SeoServicePage } from "../seo-page";
 
 const title = "Nettoyage Enseignes Lumineuses & Logos Casablanca | VITRIX";
 const description =
-  "Nettoyage professionnel d'enseignes lumineuses, caissons, lettrages 3D et panneaux publicitaires à Casablanca. Ravivez la visibilité de votre magasin. Devis WhatsApp rapide.";
+  "Nettoyage d’enseignes lumineuses, caissons et logos de magasins à Casablanca. Demandez un devis selon le support, la hauteur et l’accès.";
 
 export const metadata: Metadata = {
   title,
@@ -26,34 +26,12 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Service",
-      name: "Nettoyage d'Enseignes Lumineuses & Logos Commerciaux",
-      serviceType: "Nettoyage d'enseignes et panneaux publicitaires",
-      provider: {
-        "@type": "LocalBusiness",
-        name: "VITRIX",
-        telephone: "+212705540864",
-        url: "https://www.vitres.online/",
-      },
-      areaServed: ["Casablanca", "Maarif", "Gauthier", "Ain Sebaa", "Centre-ville"],
-      description,
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Peut-on nettoyer une enseigne lumineuse électrique en toute sécurité ?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Oui, nous utilisons des techniques d'application contrôlée et des produits isolants non conducteurs qui éliminent la poussière et les insectes sans risque de court-circuit pour vos modules LED ou néons.",
-          },
-        },
-      ],
-    },
-  ],
+  "@type": "Service",
+  name: "Nettoyage d’enseignes lumineuses et de logos à Casablanca",
+  url: "https://www.vitres.online/nettoyage-enseignes-magasins-casablanca",
+  provider: { "@id": "https://www.vitres.online/#organization" },
+  areaServed: ["Casablanca"],
+  description,
 };
 
 export default function Page() {
@@ -68,12 +46,12 @@ export default function Page() {
         imageAlt="Nettoyage d'enseigne lumineuse et logo de magasin à Casablanca"
         whatsappMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage de mon enseigne / logo de magasin à Casablanca."
         canonicalPath="/nettoyage-enseignes-magasins-casablanca"
-        benefits={["Éclairage et couleurs ravivés", "Technique sécurisée pour composants LED", "Devis instantané sur WhatsApp"]}
+        benefits={["Entretien des surfaces accessibles", "Méthode selon le type d’enseigne", "Demande de devis sur WhatsApp"]}
         areas={["Maarif", "Centre-ville", "Gauthier", "Ain Diab", "Bourgogne", "Ain Sebaa", "Casablanca"]}
         details={[
           {
-            title: "Visibilité Maximale de Nuit comme de Jour",
-            text: "Une enseigne couverte de poussière ou ternie perd plus de 40% de sa luminosité. Notre nettoyage redonne un impact visuel percutant pour attirer les passants.",
+            title: "Entretien de votre devanture",
+            text: "Le nettoyage porte sur les dépôts visibles et les surfaces du logo ou du caisson accessibles. Précisez le support et l’état de l’enseigne au moment du devis.",
           },
           {
             title: "Tous Types d'Enseignes",
@@ -84,18 +62,18 @@ export default function Page() {
             text: "Élimination des fientes, toiles d'araignées, insectes accumulés et traces d'humidité incrustées dans les reliefs du lettrage.",
           },
           {
-            title: "Intervention Sans Échafaudage Lourd",
-            text: "Grâce à notre matériel haute portée télescopique, nous intervenons rapidement sans perturber la circulation devant votre boutique.",
+            title: "Hauteur et accès",
+            text: "Précisez la hauteur de l’enseigne et les possibilités d’accès devant la boutique. La méthode et le créneau sont à confirmer selon l’installation.",
           },
         ]}
         faqs={[
           {
             q: "Nettoyez-vous l'intérieur des caissons lumineux ?",
-            a: "Lorsque les caissons sont ouvrants et accessibles, nous pouvons dépoussiérer les plaques diffusantes internes et retirer les insectes accumulés pour une diffusion de lumière parfaite.",
+            a: "Pour une demande concernant l’intérieur d’un caisson, indiquez son type et ses conditions d’accès. Le périmètre de l’intervention est confirmé avant le passage.",
           },
           {
             q: "Quel est le délai pour une intervention à Casablanca ?",
-            a: "Nous intervenons généralement dans les 24 à 48 heures suivant la validation de votre devis sur WhatsApp.",
+            a: "Indiquez vos disponibilités et les horaires d’ouverture de votre magasin. Nous vous confirmons un créneau selon l’accès et le travail demandé.",
           },
         ]}
       />

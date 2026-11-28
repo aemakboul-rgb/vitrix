@@ -109,6 +109,8 @@ h1 em { color: var(--blue); font-style: normal; }
 .pillar-features li { display: flex; align-items: center; gap: 8px; }
 .pillar-features svg { color: var(--green); flex: 0 0 auto; }
 .pillar-btn { margin-top: auto; width: 100%; }
+.pillar-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.pillar-actions .button { flex: 1 1 180px; }
 
 .value-strip { padding: 38px 0; color: white; background: var(--navy); }
 .value-inner { display: grid; grid-template-columns: .55fr 1.15fr 1fr; gap: 45px; align-items: center; }

@@ -1,25 +1,20 @@
 import type { Metadata } from "next";
 import { SeoServicePage } from "../seo-page";
 
-const title = "Nettoyage Vitres de Bureaux Casablanca | Espaces Pro | VITRIX";
+const path = "/nettoyage-vitres-bureaux-casablanca";
+const title = "Nettoyage de vitres de bureaux à Casablanca | VITRIX";
 const description =
-  "Nettoyage professionnel de vitres pour bureaux, sièges sociaux et agences à Casablanca (Casanearshore, Sidi Maârouf, Maarif). Devis rapide sur WhatsApp.";
+  "Lavage de fenêtres, baies et cloisons vitrées de bureaux à Casablanca. Devis ponctuel ou régulier selon la surface, l’accès et vos contraintes.";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/nettoyage-vitres-bureaux-casablanca" },
-  keywords: [
-    "nettoyage vitres bureaux Casablanca",
-    "lavage vitres Casanearshore",
-    "nettoyage vitres Sidi Maarouf",
-    "entretien vitres entreprises Casablanca",
-  ],
+  alternates: { canonical: path },
   openGraph: {
     title,
     description,
-    url: "https://www.vitres.online/nettoyage-vitres-bureaux-casablanca",
-    images: [{ url: "/clean-office-cafe-glass.webp", width: 1200, height: 900, alt: "Nettoyage de vitres de bureaux à Casablanca" }],
+    url: path,
+    images: [{ url: "/clean-office-cafe-glass.webp", alt: "Cloisons vitrées et fenêtres d’un espace professionnel" }],
   },
 };
 
@@ -27,24 +22,44 @@ export default function Page() {
   return (
     <SeoServicePage
       eyebrow="BUREAUX, AGENCES & SIÈGES SOCIAUX"
-      title="Nettoyage de Vitres de Bureaux à Casablanca"
-      intro="Un environnement de travail lumineux et soigné pour vos équipes et vos visiteurs. Intervention ponctuelle ou contrat régulier sans interruption de travail."
+      title="Nettoyage de vitres de bureaux à Casablanca"
+      intro="VITRIX nettoie les cloisons vitrées, portes et fenêtres de bureaux, agences et sièges sociaux. Préparez un devis en précisant les étages, les vitrages concernés et les créneaux possibles."
       image="/clean-office-cafe-glass.webp"
-      imageAlt="Vitres de bureaux impeccablement nettoyées à Casablanca"
+      imageAlt="Vitrages d’un espace professionnel"
       whatsappMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage des vitres de mes bureaux à Casablanca."
-      canonicalPath="/nettoyage-vitres-bureaux-casablanca"
-      benefits={["Luminosité maximale pour vos équipes", "Horaires flexibles sans gêne de travail", "Contrat annuel ou passage ponctuel"]}
+      canonicalPath={path}
+      relatedLinks={[
+        { href: "/nettoyage-vitres-casablanca", label: "Nettoyage de vitres à Casablanca" },
+        { href: "/nettoyage-vitrines-magasins-casablanca", label: "Lavage de vitrines de commerces" },
+      ]}
+      benefits={["Cloisons et fenêtres", "Passages ponctuels ou réguliers", "Périmètre défini avec votre équipe"]}
       areas={["Sidi Maârouf", "Casanearshore", "Maarif", "Ain Sebaa", "Anfa", "Gauthier", "Casablanca"]}
       details={[
-        { title: "Cloisons & Baies Vitrées", text: "Nettoyage des baies extérieures ainsi que des cloisons vitrées intérieures de vos salles de réunion." },
-        { title: "Intervention Discrète & Silencieuse", text: "Créneaux programmés avant l'arrivée des collaborateurs ou en fin de journée pour préserver le calme du bureau." },
-        { title: "Facturation Entreprise B2B", text: "Contrats formels avec facturation adaptée aux exigences administratives de votre société." },
-        { title: "Matériel Haute Performance", text: "Aucune éclaboussure sur les moquettes ou le matériel informatique grâce à notre méthode par raclage microfibre." },
+        {
+          title: "Cloisons intérieures et salles de réunion",
+          text: "Comptez les cloisons, portes et panneaux vitrés accessibles des deux côtés. Signalez les films dépolis ou décoratifs et les zones occupées pendant la journée.",
+        },
+        {
+          title: "Fenêtres et baies extérieures",
+          text: "Indiquez l’étage, les fenêtres ouvrantes et les vitrages fixes. Une photo prise depuis un endroit sûr permet de distinguer les surfaces accessibles des vitrages à évaluer séparément.",
+        },
+        {
+          title: "Organisation du passage avec votre équipe",
+          text: "Précisez les périodes d’occupation des bureaux et les règles d’accès de l’immeuble. Pour plusieurs espaces, indiquez les étages et les salles prioritaires.",
+        },
+        {
+          title: "Informations à inclure dans le devis",
+          text: "Envoyez l’adresse du site, un nombre approximatif de vitrages ou quelques photos, les faces souhaitées et la fréquence. Mentionnez les contraintes de badge ou d’accueil si elles s’appliquent.",
+        },
       ]}
       faqs={[
         {
-          q: "Pouvez-vous intervenir les week-ends pour les entreprises ?",
-          a: "Oui, nous pouvons planifier les interventions le samedi ou en dehors des heures de bureau pour un confort total de vos équipes.",
+          q: "Qu’est-ce qui détermine le prix du lavage de vitres de bureaux ?",
+          a: "Le devis tient compte des surfaces, du nombre de faces à nettoyer, des étages, de l’accès aux fenêtres et du rythme souhaité. Les cloisons intérieures et les vitrages extérieurs peuvent être détaillés séparément.",
+        },
+        {
+          q: "Pouvez-vous organiser un passage en dehors des heures de bureau ?",
+          a: "Indiquez les jours et les plages qui conviennent à votre entreprise. VITRIX vous confirme les possibilités selon le site et les disponibilités.",
         },
       ]}
     />

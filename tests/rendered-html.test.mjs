@@ -1,37 +1,66 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const developmentPreviewMeta =
-  /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
+const origin = "https://www.vitres.online";
+const priorityPaths = [
+  "/",
+  "/nettoyage-vitres-casablanca",
+  "/nettoyage-panneaux-solaires-casablanca",
+  "/femme-de-menage-casablanca",
+  "/conseils-nettoyage-casablanca",
+];
 
-test("renders development preview metadata", async () => {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
+const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => new URL(loc));
+const paths = new Set(urls.map((url) => url.pathname));
 
-  const response = await worker.fetch(
-    new Request("http://localhost/", {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
+function renderedPage(path) {
+  const artifact = "../.next/server/app" + (path === "/" ? "/index" : path) + ".html";
+  return readFile(new URL(artifact, import.meta.url), "utf8");
+}
 
-  assert.equal(response.status, 200);
-  assert.match(
-    response.headers.get("content-type") ?? "",
-    /^text\/html\b/i,
-  );
-  const html = await response.text();
-  assert.match(html, developmentPreviewMeta);
-  assert.match(html, /googletagmanager\.com\/gtag\/js\?id=AW-18384169283/);
-  assert.match(html, /gtag\(['"]config['"],\s*['"]AW-18384169283['"]\)/);
-  assert.match(html, /AW-18384169283\/Ofj9CMORg-AcEMPSoL5E/);
+test("sitemap pages have unique titles, one H1 and indexable self-canonical HTML", async () => {
+  assert.equal(paths.size, urls.length, "Duplicate sitemap entries");
+  for (const path of priorityPaths) assert.ok(paths.has(path), "Missing from sitemap: " + path);
+
+  const titles = new Set();
+  for (const url of urls) {
+    assert.equal(url.origin, origin);
+    const html = await renderedPage(url.pathname);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(canonical, "Missing canonical: " + url.pathname);
+    assert.equal(new URL(canonical).href, url.href);
+    assert.doesNotMatch(html, /<meta[^>]+name="(?:robots|googlebot)"[^>]+content="[^"]*\bnoindex\b/i);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    assert.ok(title, "Missing title: " + url.pathname);
+    assert.ok(!titles.has(title), "Duplicate title: " + title);
+    titles.add(title);
+    assert.equal([...html.matchAll(/<h1[\s>]/g)].length, 1, url.pathname);
+  }
+});
+
+test("priority pages expose service links, contact paths and forms in initial HTML", async () => {
+  for (const path of priorityPaths) {
+    const html = await renderedPage(path);
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
+      assert.ok(paths.has(new URL(href, origin).pathname), "Unknown link on " + path + ": " + href);
+    }
+    assert.match(html, /href="https:\/\/wa\.me\/212705540864\b/, path);
+    if (path !== "/conseils-nettoyage-casablanca") assert.match(html, /href="tel:\+212705540864"/, path);
+  }
+
+  const home = await renderedPage("/");
+  assert.match(home, /href="\/nettoyage-vitres-casablanca"[^>]*>Voir le service vitres/);
+  assert.match(home, /<form\b[\s\S]*id="quote_form_submit"/);
+  assert.match(home, /GTM-TSSNX4JW/);
+  for (const image of ["service-vitrines.jpg", "service-panneaux-solaires.jpg", "service-facades-alucobond.jpg"]) {
+    const tag = [...home.matchAll(/<img\b[^>]*>/g)].map(([img]) => img).find((img) =>
+      img.includes("url=%2F" + image) && img.includes('loading="lazy"'),
+    );
+    assert.ok(tag?.match(/\bsrcset="[^"]+"/i) && tag.includes('sizes="'), "Responsive card missing: " + image);
+  }
+
+  const menage = await renderedPage("/femme-de-menage-casablanca");
+  assert.match(menage, /<form\b[^>]*method="post"[\s\S]*<select\b[^>]*name="ville"/i);
 });

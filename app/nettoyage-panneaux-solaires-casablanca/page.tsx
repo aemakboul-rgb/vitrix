@@ -9,6 +9,14 @@ const description =
 const image = "/service-panneaux-solaires.jpg";
 const imageAlt = "Lavage de panneaux solaires photovoltaïques";
 const areas = ["Casablanca", "Bouskoura", "Dar Bouazza", "Nouaceur", "Daroua"];
+const whatsappMessage = [
+  "Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes panneaux solaires.",
+  "Ville et quartier :",
+  "Nombre approximatif de panneaux :",
+  "Type de site (villa ou bâtiment professionnel) :",
+  "Emplacement des panneaux et accès (sol, toit-terrasse ou toiture inclinée) :",
+  "Passage ponctuel ou entretien régulier :",
+].join("\n");
 
 export const metadata: Metadata = {
   title,
@@ -20,6 +28,12 @@ export const metadata: Metadata = {
     description,
     url,
     images: [{ url: image, alt: imageAlt }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [image],
   },
 };
 
@@ -45,7 +59,7 @@ export default function Page() {
         intro="VITRIX, entreprise de nettoyage à Casablanca, assure le lavage de panneaux photovoltaïques pour les villas et les sites professionnels. Nous intervenons aussi à Bouskoura, Dar Bouazza, Nouaceur et Daroua."
         image={image}
         imageAlt={imageAlt}
-        whatsappMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes panneaux solaires. Ville ou quartier :"
+        whatsappMessage={whatsappMessage}
         canonicalPath={path}
         benefits={["Eau déminéralisée", "Brosses douces", "Passage ponctuel ou entretien périodique"]}
         areas={areas}
@@ -74,7 +88,7 @@ export default function Page() {
           },
           {
             q: "Quelles informations envoyer pour un devis de lavage photovoltaïque ?",
-            a: "Sur WhatsApp, indiquez votre ville et quartier, le nombre approximatif de modules, le type de toiture et vos disponibilités. Joignez une vue prise depuis un endroit sûr qui montre les panneaux et, si possible, leur accès.",
+            a: "Le bouton WhatsApp prépare les informations à compléter. Ajoutez vos disponibilités et, si possible, une photo des panneaux ou de leur accès prise depuis le sol ou un autre endroit sûr.",
           },
           {
             q: "À quelle fréquence faut-il entretenir les panneaux photovoltaïques ?",

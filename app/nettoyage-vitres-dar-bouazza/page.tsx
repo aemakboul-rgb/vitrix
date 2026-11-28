@@ -1,25 +1,20 @@
 import type { Metadata } from "next";
 import { SeoServicePage } from "../seo-page";
 
-const title = "Nettoyage Vitres, Façades & Baies Dar Bouazza | VITRIX";
+const path = "/nettoyage-vitres-dar-bouazza";
+const title = "Nettoyage de vitres et baies à Dar Bouazza | VITRIX";
 const description =
-  "Nettoyage professionnel de vitres, baies vitrées et façades à Dar Bouazza et Tamaris. Élimination des embruns marins et du sable. Devis rapide sur WhatsApp.";
+  "Lavage de fenêtres, baies et vitrines à Dar Bouazza et Tamaris. Signalez les dépôts de sable et d’embruns, les surfaces et l’accès pour votre devis.";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/nettoyage-vitres-dar-bouazza" },
-  keywords: [
-    "nettoyage vitres Dar Bouazza",
-    "nettoyage baie vitrée Tamaris",
-    "lavage vitres villa Dar Bouazza",
-    "enlèvement sel embruns vitres Casablanca",
-  ],
+  alternates: { canonical: path },
   openGraph: {
     title,
     description,
-    url: "https://www.vitres.online/nettoyage-vitres-dar-bouazza",
-    images: [{ url: "/service-vitrines.jpg", width: 1200, height: 900, alt: "Nettoyage de vitres et baies vitrées à Dar Bouazza" }],
+    url: path,
+    images: [{ url: "/service-vitrines.jpg", alt: "Exemple de surface vitrée" }],
   },
 };
 
@@ -27,24 +22,44 @@ export default function Page() {
   return (
     <SeoServicePage
       eyebrow="DAR BOUAZZA & TAMARIS"
-      title="Nettoyage de Vitres & Baies Vitrées à Dar Bouazza"
-      intro="Service spécialisé bord de mer pour éliminer le voile de sel, les embruns marins et le sable sur les baies vitrées de villas et commerces à Dar Bouazza."
+      title="Nettoyage de vitres à Dar Bouazza"
+      intro="VITRIX reçoit vos demandes pour le lavage de fenêtres, baies vitrées et vitrines à Dar Bouazza et Tamaris. Pour les vitrages exposés au bord de mer, signalez le sable ou les traces d’embruns dans votre demande."
       image="/service-vitrines.jpg"
-      imageAlt="Nettoyage professionnel de vitres de villa à Dar Bouazza et Tamaris"
+      imageAlt="Exemple de vitrage pour la prestation de lavage"
       whatsappMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage de vitres / baies à Dar Bouazza."
-      canonicalPath="/nettoyage-vitres-dar-bouazza"
-      benefits={["Traitement anti-sel et embruns", "Villas, résidences & commerces", "Devis instantané sur WhatsApp"]}
-      areas={["Dar Bouazza", "Tamaris", "Oued Merzeg", "Plage Jack Beach", "Casablanca Ouest"]}
+      canonicalPath={path}
+      relatedLinks={[
+        { href: "/nettoyage-vitres-casablanca", label: "Prestations de nettoyage de vitres à Casablanca et alentours" },
+        { href: "/nettoyage-vitres-restaurants-cafes-casablanca", label: "Nettoyage de vitrages de restaurants et cafés" },
+      ]}
+      benefits={["Villas, résidences et commerces", "Faces extérieures selon l’accès", "Devis sur WhatsApp"]}
+      areas={["Dar Bouazza", "Tamaris"]}
       details={[
-        { title: "Élimination du Sel & Calcaire Marin", text: "En bord de mer, l'air iodé forme un dépôt blanc corrosif sur le verre. Notre lavage élimine ce voile et redonne une transparence totale." },
-        { title: "Baies Vitrées Vue Mer", text: "Profitez à 100% de votre panorama sans aucune trace, reflet opaque ou coulure de condensation saline." },
-        { title: "Panneaux Solaires Côtier", text: "Lavage des panneaux photovoltaïques encrassés par le mélange humidité marine et sable pour relancer la production d'énergie." },
-        { title: "Restaurants & Lounges de Plage", text: "Intervention rapide pour les établissements CHR de Dar Bouazza et Tamaris souhaitant une terrasse éclatante." },
+        {
+          title: "Vitres exposées au sable et aux embruns",
+          text: "Sur la face extérieure, le sable et les dépôts d’embruns peuvent se mêler aux traces d’eau. Montrez les zones les plus marquées sur vos photos pour préciser le travail demandé.",
+        },
+        {
+          title: "Grandes baies et accès côté terrasse",
+          text: "Indiquez quelles baies sont accessibles depuis la terrasse ou le jardin et lesquelles donnent sur un étage. Précisez si vous souhaitez laver seulement l’extérieur ou les deux faces.",
+        },
+        {
+          title: "Vitrages de terrasses de cafés et restaurants",
+          text: "Comptez séparément la vitrine, les portes et les panneaux vitrés de la terrasse. Ajoutez les heures d’ouverture pour organiser un passage qui correspond à vos contraintes.",
+        },
+        {
+          title: "Devis pour votre logement ou commerce",
+          text: "Envoyez votre quartier, une vue d’ensemble et les dimensions approximatives. Mentionnez les parois de balcon ou les autres vitrages à inclure pour vérifier l’accès et le périmètre.",
+        },
       ]}
       faqs={[
         {
-          q: "Comment protéger les vitres du sel après le nettoyage ?",
-          a: "Nos produits de finition déposent un film hydrophobe protecteur invisible qui retarde l'adhérence des embruns marins et facilite l'évacuation de l'eau.",
+          q: "Pourquoi préciser l’exposition au bord de mer dans mon devis ?",
+          a: "Selon l’emplacement et l’exposition du logement, certaines vitres extérieures se salissent plus vite. Des photos aident à décrire les dépôts et à discuter d’un passage ponctuel ou d’un rythme d’entretien.",
+        },
+        {
+          q: "De quoi dépend le prix d’un lavage de vitres à Dar Bouazza ?",
+          a: "Le montant tient compte du nombre de vitrages, de leur hauteur et de leurs dimensions, de l’accès aux faces extérieures et de l’état des surfaces. Signalez les dépôts persistants avant le devis.",
         },
       ]}
     />

@@ -36,6 +36,7 @@ const PHONE_LINK = "+212705540864";
 const WHATSAPP_MESSAGE =
   "Bonjour VITRIX, je souhaite recevoir un devis pour un service de nettoyage.";
 const WHATSAPP_URL = `https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+const SERVICE_CARD_IMAGE_SIZES = "(max-width: 760px) calc(100vw - 28px), (max-width: 1200px) 50vw, 560px";
 
 type CardItem = {
   title: string;
@@ -226,7 +227,7 @@ export default function Home() {
         <div className="shell hero-grid">
           <div className="hero-copy">
             <div className="badge">
-              <span className="status-dot" /> Devis Express WhatsApp • Casablanca & Région
+              <span className="status-dot" /> Devis sur WhatsApp • Casablanca et alentours
             </div>
             <h1 id="hero-title">
               Entreprise de nettoyage <em>à Casablanca</em>
@@ -262,7 +263,7 @@ export default function Home() {
               </a>
             </div>
             <div className="trust-row" aria-label="Nos engagements">
-              <span><Timer size={17} /> Devis express en quelques minutes</span>
+              <span><Timer size={17} /> Créneau confirmé selon disponibilité</span>
               <span><ShieldCheck size={17} /> Intervention Casablanca & Alentours</span>
               <span><Check size={17} /> Service ponctuel ou contrat régulier</span>
             </div>
@@ -298,8 +299,8 @@ export default function Home() {
                 key={heroServices[activeHeroTab].image}
                 src={heroServices[activeHeroTab].image}
                 alt={heroServices[activeHeroTab].alt}
-                width={1440}
-                height={1080}
+                width={1200}
+                height={896}
                 sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1200px) 50vw, 560px"
                 loading="eager"
                 fetchPriority={activeHeroTab === 0 ? "high" : "auto"}
@@ -343,7 +344,7 @@ export default function Home() {
                   alt="Illustration du service de ménage à domicile VITRIX"
                   width={1122}
                   height={1402}
-                  sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1200px) 50vw, 560px"
+                  sizes={SERVICE_CARD_IMAGE_SIZES}
                 />
                 <span className="pillar-badge">Ménage à domicile</span>
               </div>
@@ -357,46 +358,49 @@ export default function Home() {
             {/* Service 1: Vitrines & Baies Vitrées */}
             <article className="pillar-card">
               <div className="pillar-img-wrap">
-                <img
+                <Image
                   src="/service-vitrines.jpg"
-                  alt="Nettoyage vitrines de magasins et baies vitrées Casablanca"
-                  width="800"
-                  height="550"
-                  loading="lazy"
+                  alt="Vitrine commerciale et baies vitrées"
+                  width={1200}
+                  height={896}
+                  sizes={SERVICE_CARD_IMAGE_SIZES}
                 />
                 <span className="pillar-badge">Vitrines & Verres</span>
               </div>
               <div className="pillar-body">
                 <div className="pillar-header">
                   <span className="icon-box"><Store size={22} /></span>
-                  <h3><a href="/nettoyage-vitres-casablanca">Nettoyage de vitres & vitrines</a></h3>
+                  <h3>Nettoyage de vitres & vitrines</h3>
                 </div>
-                <p>Lavage professionnel sans trace pour magasins, showrooms, vitres de bureaux et baies vitrées de villas. Traitement anti-poussière et clarté absolue.</p>
+                <p>Lavage des vitrines de magasins, des cloisons de bureaux et des baies vitrées de villas. Précisez les faces à nettoyer et les conditions d&apos;accès pour le devis.</p>
                 <ul className="pillar-features">
                   <li><Check size={16} /> Vitrines de boutiques & commerces</li>
                   <li><Check size={16} /> Baies vitrées et cloisons vitrées</li>
-                  <li><Check size={16} /> Finition impeccable sans traces</li>
+                  <li><Check size={16} /> Passage ponctuel ou entretien régulier</li>
                 </ul>
-                <a
-                  className="button button-sm button-secondary pillar-btn"
-                  href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes vitrines / vitres.")}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <MessageCircle size={16} /> Devis Vitrines WhatsApp
-                </a>
+                <div className="pillar-actions">
+                  <a className="button button-sm button-primary" href="/nettoyage-vitres-casablanca">Voir le service vitres <ArrowRight size={16} /></a>
+                  <a
+                    className="button button-sm button-secondary"
+                    href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes vitrines / vitres.")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle size={16} /> Devis vitres sur WhatsApp
+                  </a>
+                </div>
               </div>
             </article>
 
             {/* Service 2: Façades & Enseignes */}
             <article className="pillar-card">
               <div className="pillar-img-wrap">
-                <img
+                <Image
                   src="/service-facades-alucobond.jpg"
-                  alt="Nettoyage de façade commerciale alucobond et enseigne Casablanca"
-                  width="800"
-                  height="550"
-                  loading="lazy"
+                  alt="Façade commerciale en Alucobond et enseigne"
+                  width={1200}
+                  height={896}
+                  sizes={SERVICE_CARD_IMAGE_SIZES}
                 />
                 <span className="pillar-badge badge-navy">Façades & Enseignes</span>
               </div>
@@ -411,33 +415,36 @@ export default function Home() {
                   <li><Check size={16} /> Enseignes lumineuses et logos 3D</li>
                   <li><Check size={16} /> Élimination des traces de pollution</li>
                 </ul>
-                <a
-                  className="button button-sm button-secondary pillar-btn"
-                  href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de ma façade commerciale / enseigne.")}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <MessageCircle size={16} /> Devis Façade WhatsApp
-                </a>
+                <div className="pillar-actions">
+                  <a className="button button-sm button-primary" href="/nettoyage-facades-alucobond-casablanca">Voir le nettoyage de façades <ArrowRight size={16} /></a>
+                  <a
+                    className="button button-sm button-secondary"
+                    href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de ma façade commerciale / enseigne.")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle size={16} /> Devis façade sur WhatsApp
+                  </a>
+                </div>
               </div>
             </article>
 
             {/* Service 3: Panneaux Solaires */}
             <article className="pillar-card pillar-card-highlight">
               <div className="pillar-img-wrap">
-                <img
+                <Image
                   src="/service-panneaux-solaires.jpg"
-                  alt="Nettoyage de panneaux solaires photovoltaïques à Casablanca"
-                  width="800"
-                  height="550"
-                  loading="lazy"
+                  alt="Modules photovoltaïques installés sur un toit"
+                  width={1200}
+                  height={896}
+                  sizes={SERVICE_CARD_IMAGE_SIZES}
                 />
                 <span className="pillar-badge badge-amber">Entretien photovoltaïque</span>
               </div>
               <div className="pillar-body">
                 <div className="pillar-header">
                   <span className="icon-box amber"><Sun size={22} /></span>
-                  <h3><a href="/nettoyage-panneaux-solaires-casablanca">Nettoyage de panneaux solaires</a></h3>
+                  <h3>Nettoyage de panneaux solaires</h3>
                 </div>
                 <p>Lavage à l&apos;eau pure pour retirer les poussières, le sable et les fientes, selon l&apos;état et l&apos;accès à l&apos;installation.</p>
                 <ul className="pillar-features">
@@ -445,14 +452,17 @@ export default function Home() {
                   <li><Check size={16} /> Eau déminéralisée sans produits abrasifs</li>
                   <li><Check size={16} /> Devis selon le nombre de panneaux et l&apos;accès</li>
                 </ul>
-                <a
-                  className="button button-sm button-green pillar-btn"
-                  href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes panneaux solaires.")}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <MessageCircle size={16} /> Devis Solaire WhatsApp
-                </a>
+                <div className="pillar-actions">
+                  <a className="button button-sm button-primary" href="/nettoyage-panneaux-solaires-casablanca">Voir le nettoyage solaire <ArrowRight size={16} /></a>
+                  <a
+                    className="button button-sm button-secondary"
+                    href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes panneaux solaires.")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle size={16} /> Devis solaire sur WhatsApp
+                  </a>
+                </div>
               </div>
             </article>
           </div>
@@ -516,7 +526,7 @@ export default function Home() {
             <article className="impact-card quality">
               <span className="icon-box green"><ShieldCheck size={24} /></span>
               <h3>Une méthode adaptée à l’accès</h3>
-              <p>Équipements télescopiques haute portée, raclettes professionnelles et produits écologiques adaptés sans aucun risque de rayure sur vos vitres, vos cellules photovoltaïques ou vos finitions métalliques.</p>
+              <p>Le revêtement, l’état de la surface et la hauteur déterminent la méthode. Signalez les traces ou les difficultés d’accès pour que nous puissions les prendre en compte.</p>
             </article>
           </div>
         </div>
@@ -527,7 +537,7 @@ export default function Home() {
           <div className="difference-image">
             <img
               src="/before-after-glass.webp"
-              alt="Avant et après nettoyage professionnel d'une vitrine et façade à Casablanca"
+              alt="Illustration d’une vitrine avant et après un nettoyage"
               width="1500"
               height="844"
               loading="lazy"
@@ -538,9 +548,9 @@ export default function Home() {
             <span className="split-line" aria-hidden="true" />
           </div>
           <div className="difference-copy">
-            <p className="eyebrow blue">AVANT / APRÈS</p>
-            <h2 id="difference-title">Un résultat éclatant dès le premier passage</h2>
-            <p className="difference-lead">La différence est immédiate : vitres limpides, enseignes ravivées et panneaux solaires nettoyés en profondeur.</p>
+            <p className="eyebrow blue">ILLUSTRATION AVANT / APRÈS</p>
+            <h2 id="difference-title">Un devis adapté à l’état de vos surfaces</h2>
+            <p className="difference-lead">Les photos aident à distinguer les dépôts et à évaluer l’accès. Indiquez les vitrages, la façade ou les modules concernés pour préciser la prestation.</p>
             <div className="promise-grid">
               {[
                 { title: "Méthode propre et soignée", icon: ShieldCheck },
@@ -627,7 +637,7 @@ export default function Home() {
           <div className="quote-copy">
             <p className="eyebrow blue">DEVIS GRATUIT ET SANS ENGAGEMENT</p>
             <h2 id="quote-title">Demandez votre estimation</h2>
-            <p>Indiquez vos besoins ci-dessous. Nous vous répondons rapidement sur WhatsApp pour fixer votre devis.</p>
+            <p>Indiquez vos besoins ci-dessous. Vous pourrez relire et envoyer votre demande dans WhatsApp.</p>
             <div className="direct-contact">
               <a id="whatsapp_click_form_side" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <MessageCircle size={21} />
@@ -706,8 +716,8 @@ export default function Home() {
               <p>Oui ! Nous sommes équipés pour décrasser les panneaux composites Alucobond, les bardages métalliques, les caissons lumineux, les lettres 3D et les logos de magasins pour redonner un éclat neuf à votre devanture.</p>
             </article>
             <article>
-              <h3>Comment obtenir un devis rapidement ?</h3>
-              <p>Envoyez simplement quelques photos ou vidéos de vos vitrines, façades ou panneaux solaires directement sur notre WhatsApp. Nous évaluons les dimensions et l&apos;accès pour vous fournir un devis immédiat.</p>
+              <h3>Que faut-il envoyer pour un devis ?</h3>
+              <p>Indiquez votre ville, le service demandé et les dimensions approximatives. Si l’accès est compliqué, envoyez une photo prise depuis un endroit sûr. Consultez le <a href="/conseils-nettoyage-casablanca">guide de préparation du devis</a> pour les détails propres à chaque service.</p>
             </article>
             <article>
               <h3>Proposez-vous des passages réguliers avec contrat ?</h3>

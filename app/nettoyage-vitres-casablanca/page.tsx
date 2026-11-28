@@ -50,24 +50,31 @@ export default function Page() {
         imageAlt={imageAlt}
         whatsappMessage="Bonjour VITRIX, je souhaite un devis pour un nettoyage de vitres à Casablanca."
         canonicalPath={canonicalPath}
+        relatedLinks={[
+          { href: "/nettoyage-vitrines-magasins-casablanca", label: "Entretien de vitrines de magasins à Casablanca" },
+          { href: "/nettoyage-vitres-bureaux-casablanca", label: "Lavage de vitres et cloisons de bureaux" },
+          { href: "/nettoyage-vitres-bouskoura", label: "Nettoyage de vitres et baies à Bouskoura" },
+          { href: "/nettoyage-vitres-dar-bouazza", label: "Lavage de baies vitrées à Dar Bouazza" },
+          { href: "/conseils-nettoyage-casablanca", label: "Préparer votre demande de devis de nettoyage" },
+        ]}
         benefits={["Logements et locaux professionnels", "Passage ponctuel ou régulier", "Devis adapté à vos vitrages"]}
         areas={cities}
         details={[
           {
-            title: "Fenêtres et baies vitrées des logements",
-            text: "Pour une maison, un appartement ou une villa, précisez le nombre de fenêtres ou de baies et les faces à nettoyer. Signalez les vitrages fixes et les traces de calcaire afin que le devis tienne compte de ces surfaces.",
+            title: "Baies vitrées de villas et fenêtres de logements",
+            text: "Pour une villa, une maison ou un appartement, précisez le nombre de fenêtres ou de baies et les faces à nettoyer. Signalez les vitrages fixes, les traces de calcaire et les rails que vous souhaitez faire nettoyer.",
           },
           {
-            title: "Entretien de vitrines et de vitres de bureaux",
-            text: "Pour un magasin, un restaurant ou un bureau, indiquez le linéaire de vitrine ou le nombre de vitrages et vos contraintes d’ouverture. Précisez si vous souhaitez un nettoyage ponctuel ou un entretien régulier.",
+            title: "Vitrines de boutiques et devantures de commerces",
+            text: "Pour un magasin ou un restaurant, indiquez la largeur approximative de la vitrine, les portes vitrées et les horaires d’ouverture. Précisez si vous souhaitez un lavage ponctuel ou des passages réguliers.",
           },
           {
-            title: "Accès aux vitrages extérieurs",
-            text: "Indiquez l’étage, la hauteur approximative et l’accès depuis le sol, une terrasse ou un balcon. Une photo de la zone suffit pour décrire un vitrage difficile d’accès sans monter en hauteur.",
+            title: "Cloisons vitrées et fenêtres de bureaux",
+            text: "Distinguez les cloisons intérieures, les portes de salles de réunion et les vitres extérieures. Indiquez les zones occupées et les créneaux possibles pour organiser le passage avec votre équipe.",
           },
           {
             title: "Préparer votre devis sur WhatsApp",
-            text: "Envoyez votre ville, votre quartier, deux ou trois photos et le nombre de surfaces à laver. Mentionnez les cadres ou rails si vous souhaitez les inclure pour convenir du périmètre de l’intervention.",
+            text: "Envoyez votre ville, votre quartier et deux ou trois photos prises depuis un endroit sûr. Ajoutez le nombre de surfaces, leurs dimensions approximatives, la hauteur et l’accès depuis le sol, une terrasse ou un balcon.",
           },
         ]}
         faqs={[

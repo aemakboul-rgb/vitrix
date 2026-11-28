@@ -95,7 +95,7 @@ export default function Page() {
           <div className="mg-intro">
             <p className="mg-kicker"><MapPin size={16} aria-hidden="true" /> Casablanca et villes voisines</p>
             <h1>Femme de ménage <em>à domicile</em></h1>
-            <p className="mg-lead">Confiez le ménage de votre maison, appartement ou villa à VITRIX. Pour un passage ponctuel ou un entretien régulier, choisissez votre ville et demandez un devis.</p>
+            <p className="mg-lead">Confiez le ménage de votre maison, appartement ou villa à VITRIX, à Casablanca et dans les villes voisines. Choisissez votre ville pour demander un devis de ménage ponctuel ou régulier.</p>
             <a className="mg-text-link mg-jump" href="#demande">Préparer mon devis <ArrowDown size={17} aria-hidden="true" /></a>
           </div>
           <MenageForm />
@@ -116,18 +116,18 @@ export default function Page() {
           <article>
             <Sparkles size={25} aria-hidden="true" />
             <h3>Ménage ponctuel</h3>
-            <p>Un passage avant de recevoir, au retour d’un séjour ou quand vous avez besoin d’un coup de main. Indiquez les pièces et les tâches prioritaires.</p>
+            <p>Un passage unique selon vos besoins. Par exemple, indiquez si vous souhaitez donner la priorité à la cuisine et à la salle de bain, puis précisez les autres pièces à inclure.</p>
           </article>
           <article>
             <CalendarDays size={25} aria-hidden="true" />
             <h3>Ménage régulier</h3>
-            <p>Un entretien de votre logement selon le rythme qui vous convient. Précisez le jour et la fréquence souhaités pour vérifier les disponibilités.</p>
+            <p>Pour organiser l’entretien courant du logement, précisez les tâches à prévoir à chaque passage ainsi que le jour et la fréquence souhaités.</p>
           </article>
         </div>
         <div className="mg-task-panel">
           <div>
             <h3>Qu’est-ce qui peut être inclus ?</h3>
-            <p>Choisissez les tâches selon vos besoins. Le détail de la prestation est convenu avec vous avant l’intervention.</p>
+            <p>Ces tâches peuvent être demandées selon les pièces à entretenir. Le devis précise avec vous les tâches retenues, les produits et le matériel à prévoir.</p>
           </div>
           <ul className="mg-task-list">
             {tasks.map(({ room, detail }) => (

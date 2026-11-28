@@ -23,6 +23,7 @@ export type SeoServicePageProps = {
   details: { title: string; text: string }[];
   faqs?: FaqItem[];
   canonicalPath: string;
+  relatedLinks?: { href: string; label: string }[];
 };
 
 const otherServices = [
@@ -48,8 +49,14 @@ export function SeoServicePage({
   details,
   faqs,
   canonicalPath,
+  relatedLinks = [],
 }: SeoServicePageProps) {
   const whatsappUrl = `https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappMessage)}`;
+  const specificPaths = new Set(relatedLinks.map(({ href }) => href));
+  const serviceLinks = [
+    ...relatedLinks,
+    ...otherServices.filter(({ href }) => !specificPaths.has(href)),
+  ].filter(({ href }) => href !== canonicalPath);
 
   return (
     <main id="top">
@@ -165,7 +172,6 @@ export function SeoServicePage({
         </section>
       )}
 
-      {/* Internal Cross-Linking Grid for SEO Juice */}
       <section className="section" style={{ background: "var(--surface)", borderTop: "1px solid var(--line)" }}>
         <div className="shell">
           <div style={{ textAlign: "center", marginBottom: "24px" }}>
@@ -173,9 +179,7 @@ export function SeoServicePage({
             <h2 style={{ fontSize: "24px", marginTop: "6px" }}>Découvrez nos autres prestations spécialisées</h2>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
-            {otherServices
-              .filter((s) => s.href !== canonicalPath)
-              .map((s) => (
+            {serviceLinks.map((s) => (
                 <a
                   key={s.href}
                   href={s.href}

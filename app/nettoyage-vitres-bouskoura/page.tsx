@@ -1,25 +1,20 @@
 import type { Metadata } from "next";
 import { SeoServicePage } from "../seo-page";
 
-const title = "Nettoyage Vitres, Façades & Solaire Bouskoura | VITRIX";
+const path = "/nettoyage-vitres-bouskoura";
+const title = "Nettoyage de vitres et baies à Bouskoura | VITRIX";
 const description =
-  "Nettoyage professionnel de baies vitrées, vitres et panneaux solaires pour villas, commerces et bureaux à Bouskoura (Ville Verte, Bouskoura Golf). Devis WhatsApp.";
+  "Lavage de fenêtres et grandes baies vitrées à Bouskoura, notamment à Ville Verte. Devis selon la surface, les faces et l’accès aux vitrages.";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/nettoyage-vitres-bouskoura" },
-  keywords: [
-    "nettoyage vitres Bouskoura",
-    "nettoyage baie vitrée villa Bouskoura",
-    "nettoyage panneaux solaires Bouskoura",
-    "lavage vitres Bouskoura Ville Verte",
-  ],
+  alternates: { canonical: path },
   openGraph: {
     title,
     description,
-    url: "https://www.vitres.online/nettoyage-vitres-bouskoura",
-    images: [{ url: "/service-vitrines.jpg", width: 1200, height: 900, alt: "Nettoyage de vitres et villas à Bouskoura" }],
+    url: path,
+    images: [{ url: "/service-vitrines.jpg", alt: "Exemple de surface vitrée" }],
   },
 };
 
@@ -27,24 +22,44 @@ export default function Page() {
   return (
     <SeoServicePage
       eyebrow="BOUSKOURA & VILLE VERTE"
-      title="Nettoyage de Vitres, Baies & Solaire à Bouskoura"
-      intro="Service haut de gamme pour villas de prestige, résidences privées, bureaux et commerces à Bouskoura et Ville Verte."
+      title="Nettoyage de vitres à Bouskoura"
+      intro="Vous cherchez à faire nettoyer les fenêtres ou les grandes baies vitrées de votre villa à Bouskoura ? Indiquez votre résidence, notamment à Ville Verte, et l’accès aux vitrages pour préparer votre devis."
       image="/service-vitrines.jpg"
-      imageAlt="Nettoyage de baies vitrées de villa à Bouskoura"
-      whatsappMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes baies vitrées / panneaux solaires à Bouskoura."
-      canonicalPath="/nettoyage-vitres-bouskoura"
-      benefits={["Villas de prestige & grandes baies", "Nettoyage combiné vitres + panneaux solaires", "Devis express par photos"]}
-      areas={["Bouskoura Ville Verte", "Bouskoura Golf City", "Victoria", "Nouaceur", "Casablanca Sud"]}
+      imageAlt="Exemple de surface vitrée pour la prestation de lavage"
+      whatsappMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes fenêtres ou baies vitrées à Bouskoura."
+      canonicalPath={path}
+      relatedLinks={[
+        { href: "/nettoyage-vitres-casablanca", label: "Prestations de nettoyage de vitres à Casablanca et alentours" },
+        { href: "/nettoyage-panneaux-solaires-casablanca", label: "Demander un devis pour des panneaux solaires" },
+      ]}
+      benefits={["Villas et résidences", "Fenêtres et grandes baies", "Devis selon l’accès"]}
+      areas={["Bouskoura", "Ville Verte"]}
       details={[
-        { title: "Grandes Baies Vitrées de Villas", text: "Nettoyage spécialisé des baies à galandage, verrières et fenêtres grande hauteur sans aucune trace résiduelle." },
-        { title: "Panneaux Solaires Résidentiels", text: "Décrassage de vos panneaux photovoltaïques en toiture pour maximiser l'autoconsommation électrique de votre villa." },
-        { title: "Commerces & Bureaux à Bouskoura", text: "Entretien des vitrines de commerces et devantures d'agences dans les centres d'affaires de Bouskoura." },
-        { title: "Équipe Respectueuse & Ponctuelle", text: "Intervention soignée et discrète dans votre propriété avec matériel sécurisé et bâches de protection." },
+        {
+          title: "Baies coulissantes et vitrages fixes",
+          text: "Comptez les panneaux coulissants et les parties fixes d’une baie. Indiquez si les faces extérieures sont accessibles depuis le jardin, une terrasse ou uniquement depuis l’étage.",
+        },
+        {
+          title: "Fenêtres à l’étage",
+          text: "Pour les fenêtres hautes ou les verrières, donnez la hauteur approximative et une photo d’ensemble depuis le sol. Nous pourrons évaluer les accès avant de définir la prestation.",
+        },
+        {
+          title: "Préparer l’accès à la résidence",
+          text: "Donnez le nom de votre résidence ou le quartier et signalez les conditions d’entrée si elles s’appliquent. Précisez si les extérieurs sont accessibles sans passer par les pièces du logement.",
+        },
+        {
+          title: "Définir les surfaces à inclure",
+          text: "Précisez les faces souhaitées, l’état des vitrages et les éventuels rails ou cadres à nettoyer. Ces détails permettent de distinguer le lavage des vitres des travaux complémentaires.",
+        },
       ]}
       faqs={[
         {
-          q: "Proposez-vous un pack combiné Vitres + Panneaux Solaires pour les villas à Bouskoura ?",
-          a: "Oui ! C'est notre formule la plus demandée à Bouskoura : nous nettoyons l'ensemble des baies vitrées et vos panneaux solaires en toiture lors de la même intervention à tarif avantageux.",
+          q: "Comment est calculé le devis pour les baies d’une villa à Bouskoura ?",
+          a: "Le nombre, la largeur et la hauteur des baies, les faces à laver et l’accès extérieur orientent le devis. Une photo de la façade côté jardin et une estimation des dimensions suffisent pour commencer l’échange.",
+        },
+        {
+          q: "Puis-je demander aussi le nettoyage de mes panneaux solaires ?",
+          a: "Indiquez les deux besoins dans votre message, avec le nombre approximatif de panneaux et leur emplacement. VITRIX évalue séparément l’accès aux vitrages et celui de l’installation solaire.",
         },
       ]}
     />

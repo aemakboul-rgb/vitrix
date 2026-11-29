@@ -8,8 +8,8 @@ const url = `${siteUrl}${canonicalPath}`;
 const title = "Nettoyage de vitres à Casablanca | Devis VITRIX";
 const description =
   "Lavage de vitres, vitrines et baies vitrées à Casablanca. VITRIX intervient pour les logements, commerces et bureaux. Demandez votre devis sur WhatsApp.";
-const image = "/service-vitrines.jpg";
-const imageAlt = "Nettoyage des vitres d’une boutique";
+const image = "/nettoyage-baie-vitree-villa-vitrix.webp";
+const imageAlt = "Un technicien VITRIX passe la raclette sur la face extérieure d’une baie vitrée de villa.";
 const cities = ["Casablanca", "Bouskoura", "Dar Bouazza", "Nouaceur", "Daroua"];
 
 export const metadata: Metadata = {
@@ -49,6 +49,8 @@ export default function Page() {
         intro="Vous cherchez une entreprise de nettoyage de vitres ? VITRIX assure le lavage des fenêtres et baies vitrées des logements, ainsi que l’entretien des vitrines de magasins, bureaux et restaurants."
         image={image}
         imageAlt={imageAlt}
+        imageDimensions={{ width: 1254, height: 1254 }}
+        methodImageCaption="Pour le devis d’une baie vitrée comme celle-ci, précisez sa hauteur et l’accès à la face extérieure."
         whatsappMessage="Bonjour VITRIX, je souhaite un devis pour un nettoyage de vitres à Casablanca."
         canonicalPath={canonicalPath}
         relatedLinks={[

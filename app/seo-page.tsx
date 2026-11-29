@@ -18,6 +18,8 @@ export type SeoServicePageProps = {
   intro: string;
   image: string;
   imageAlt: string;
+  imageDimensions?: { width: number; height: number };
+  methodImageCaption?: string;
   whatsappMessage: string;
   benefits: string[];
   areas: string[];
@@ -45,6 +47,8 @@ export function SeoServicePage({
   intro,
   image,
   imageAlt,
+  imageDimensions = { width: 1440, height: 960 },
+  methodImageCaption,
   whatsappMessage,
   benefits,
   areas,
@@ -124,8 +128,7 @@ export function SeoServicePage({
             <Image
               src={image}
               alt={imageAlt}
-              width={1440}
-              height={960}
+              {...imageDimensions}
               sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1200px) 50vw, 540px"
               loading="eager"
               fetchPriority="high"
@@ -143,6 +146,12 @@ export function SeoServicePage({
               Envoyez-nous votre quartier et quelques photos prises depuis un endroit sûr. Nous pourrons
               évaluer le travail demandé, l&apos;accès et les créneaux disponibles.
             </p>
+            {methodImageCaption && (
+              <figure className="seo-method-photo">
+                <Image src={image} alt={imageAlt} {...imageDimensions} sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1200px) 36vw, 420px" />
+                <figcaption>{methodImageCaption}</figcaption>
+              </figure>
+            )}
           </div>
           <div className="seo-cards">
             {details.map((item) => (

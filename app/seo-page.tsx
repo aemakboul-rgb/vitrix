@@ -19,7 +19,7 @@ export type SeoServicePageProps = {
   image: string;
   imageAlt: string;
   imageDimensions?: { width: number; height: number };
-  methodImageCaption?: string;
+  quoteFormAnchor?: string;
   whatsappMessage: string;
   benefits: string[];
   areas: string[];
@@ -48,7 +48,7 @@ export function SeoServicePage({
   image,
   imageAlt,
   imageDimensions = { width: 1440, height: 960 },
-  methodImageCaption,
+  quoteFormAnchor,
   whatsappMessage,
   benefits,
   areas,
@@ -105,9 +105,9 @@ export function SeoServicePage({
             <h1>{title}</h1>
             <p className="hero-lead">{intro}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href={whatsappUrl} target="_blank" rel="noreferrer">
+              <a className="button button-primary" href={quoteFormAnchor ?? whatsappUrl} target={quoteFormAnchor ? undefined : "_blank"} rel="noreferrer">
                 <MessageCircle size={20} aria-hidden="true" />
-                Demander mon devis WhatsApp
+                {quoteFormAnchor ? "Demander mon devis" : "Demander mon devis WhatsApp"}
                 <ArrowRight size={18} aria-hidden="true" />
               </a>
               <a className="button button-secondary" href={`tel:${PHONE_LINK}`}>
@@ -124,7 +124,7 @@ export function SeoServicePage({
               ))}
             </div>
           </div>
-          <div className="image-frame seo-image">
+          <div className="image-frame seo-image" style={imageDimensions.width === imageDimensions.height ? { aspectRatio: "1" } : undefined}>
             <Image
               src={image}
               alt={imageAlt}
@@ -137,6 +137,8 @@ export function SeoServicePage({
         </div>
       </section>
 
+      {children}
+
       <section className="section">
         <div className="shell seo-content">
           <div>
@@ -146,12 +148,6 @@ export function SeoServicePage({
               Envoyez-nous votre quartier et quelques photos prises depuis un endroit sûr. Nous pourrons
               évaluer le travail demandé, l&apos;accès et les créneaux disponibles.
             </p>
-            {methodImageCaption && (
-              <figure className="seo-method-photo">
-                <Image src={image} alt={imageAlt} {...imageDimensions} sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1200px) 36vw, 420px" />
-                <figcaption>{methodImageCaption}</figcaption>
-              </figure>
-            )}
           </div>
           <div className="seo-cards">
             {details.map((item) => (
@@ -164,8 +160,6 @@ export function SeoServicePage({
           </div>
         </div>
       </section>
-
-      {children}
 
       {faqs && faqs.length > 0 && (
         <section className="faq section">

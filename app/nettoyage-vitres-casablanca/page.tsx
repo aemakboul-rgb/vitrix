@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SeoServicePage } from "../seo-page";
 import { Realisations } from "./realisations";
+import { GlassQuoteForm } from "./quote-form";
 
 const canonicalPath = "/nettoyage-vitres-casablanca";
 const siteUrl = "https://www.vitres.online";
@@ -50,7 +51,7 @@ export default function Page() {
         image={image}
         imageAlt={imageAlt}
         imageDimensions={{ width: 1254, height: 1254 }}
-        methodImageCaption="Pour le devis d’une baie vitrée comme celle-ci, précisez sa hauteur et l’accès à la face extérieure."
+        quoteFormAnchor="#demande"
         whatsappMessage="Bonjour VITRIX, je souhaite un devis pour un nettoyage de vitres à Casablanca."
         canonicalPath={canonicalPath}
         relatedLinks={[
@@ -100,6 +101,7 @@ export default function Page() {
         ]}
       >
         <Realisations />
+        <GlassQuoteForm cities={cities} />
       </SeoServicePage>
     </>
   );

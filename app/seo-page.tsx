@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { ArrowRight, Check, ChevronRight, MessageCircle, Phone, ShieldCheck, Sparkles } from "lucide-react";
 
 const PHONE_DISPLAY = "07 05 54 08 64";
@@ -24,6 +25,7 @@ export type SeoServicePageProps = {
   faqs?: FaqItem[];
   canonicalPath: string;
   relatedLinks?: { href: string; label: string }[];
+  children?: ReactNode;
 };
 
 const otherServices = [
@@ -50,6 +52,7 @@ export function SeoServicePage({
   faqs,
   canonicalPath,
   relatedLinks = [],
+  children,
 }: SeoServicePageProps) {
   const whatsappUrl = `https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappMessage)}`;
   const specificPaths = new Set(relatedLinks.map(({ href }) => href));
@@ -152,6 +155,8 @@ export function SeoServicePage({
           </div>
         </div>
       </section>
+
+      {children}
 
       {faqs && faqs.length > 0 && (
         <section className="faq section">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SeoServicePage } from "../seo-page";
+import { Realisations } from "./realisations";
 
 const canonicalPath = "/nettoyage-vitres-casablanca";
 const siteUrl = "https://www.vitres.online";
@@ -95,7 +96,9 @@ export default function Page() {
             a: "Vous pouvez demander un devis à Bouskoura, Dar Bouazza, Nouaceur et Daroua. Donnez votre quartier et le type de vitrage pour vérifier les possibilités d’intervention.",
           },
         ]}
-      />
+      >
+        <Realisations />
+      </SeoServicePage>
     </>
   );
 }

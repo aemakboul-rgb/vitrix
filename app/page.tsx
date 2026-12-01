@@ -59,8 +59,8 @@ const heroServices = [
     title: "Vitrines & Baies Vitrées",
     badgeTop: "Lavage professionnel",
     badgeBottom: "Commerces & Villas",
-    image: "/service-vitrines.jpg",
-    alt: "Nettoyage professionnel de vitrines de magasins à Casablanca",
+    image: "/nettoyage-baie-vitree-villa-vitrix.webp",
+    alt: "Technicien VITRIX nettoyant la baie vitrée d’une villa",
     stats: "Vitres & vitrines",
     statsSub: "Commerces et logements",
   },
@@ -359,10 +359,10 @@ export default function Home() {
             <article className="pillar-card">
               <div className="pillar-img-wrap">
                 <Image
-                  src="/service-vitrines.jpg"
-                  alt="Vitrine commerciale et baies vitrées"
-                  width={1200}
-                  height={896}
+                  src="/nettoyage-baie-vitree-villa-vitrix.webp"
+                  alt="Technicien VITRIX nettoyant la baie vitrée d’une villa"
+                  width={1254}
+                  height={1254}
                   sizes={SERVICE_CARD_IMAGE_SIZES}
                 />
                 <span className="pillar-badge">Vitrines & Verres</span>

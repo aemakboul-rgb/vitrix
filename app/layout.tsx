@@ -30,7 +30,7 @@ const structuredData = {
       name: "VITRIX",
       url: SITE_URL,
       logo: `${SITE_URL}/vitrix-logo-transparent.png`,
-      image: `${SITE_URL}/hero-window-cleaning.webp`,
+      image: `${SITE_URL}/nettoyage-baie-vitree-villa-vitrix.webp`,
       description: SEO_DESCRIPTION,
       telephone: "+212705540864",
       areaServed: [
@@ -120,10 +120,10 @@ export const metadata: Metadata = {
     description: SEO_DESCRIPTION,
     images: [
       {
-        url: "/hero-window-cleaning.webp",
-        width: 1440,
-        height: 960,
-        alt: "Nettoyage professionnel d'une vitrine commerciale à Casablanca",
+        url: "/nettoyage-baie-vitree-villa-vitrix.webp",
+        width: 1254,
+        height: 1254,
+        alt: "Technicien VITRIX nettoyant la baie vitrée d’une villa",
       },
     ],
   },
@@ -131,7 +131,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
-    images: ["/hero-window-cleaning.webp"],
+    images: ["/nettoyage-baie-vitree-villa-vitrix.webp"],
   },
   icons: {
     icon: "/favicon.svg",

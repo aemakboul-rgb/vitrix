@@ -27,6 +27,7 @@ export default function Page() {
           <h2>Pour des fenêtres, baies ou vitrines</h2>
           <p>Comptez les surfaces vitrées et précisez les faces à nettoyer. Une baie intérieure accessible ne demande pas la même préparation qu’une vitrine en hauteur. Signalez aussi les dépôts particuliers, par exemple le calcaire ou des résidus d’autocollant, et les horaires d’ouverture si c’est un commerce.</p>
           <p><a href="/nettoyage-vitres-casablanca">Nettoyage de vitres pour logement ou commerce →</a></p>
+          <p><a href="/nettoyer-vitres-sans-traces">Entre deux passages, comment nettoyer ses vitres sans traces ?</a></p>
         </article>
         <article>
           <h2>Pour un ménage à domicile</h2>

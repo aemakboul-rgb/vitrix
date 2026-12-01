@@ -8,7 +8,7 @@ const siteUrl = "https://www.vitres.online";
 const url = `${siteUrl}${canonicalPath}`;
 const title = "Nettoyage de vitres à Casablanca | Devis VITRIX";
 const description =
-  "Lavage de vitres, vitrines et baies vitrées à Casablanca. VITRIX intervient pour les logements, commerces et bureaux. Demandez votre devis sur WhatsApp.";
+  "Nettoyage de vitres de villas, vitrines et bureaux à Casablanca, Dar Bouazza et Bouskoura. Indiquez vos surfaces et votre quartier pour un devis VITRIX.";
 const image = "/nettoyage-baie-vitree-villa-vitrix.webp";
 const imageAlt = "Un technicien VITRIX passe la raclette sur la face extérieure d’une baie vitrée de villa.";
 const cities = ["Casablanca", "Bouskoura", "Dar Bouazza", "Nouaceur", "Daroua"];
@@ -47,7 +47,7 @@ export default function Page() {
       <SeoServicePage
         eyebrow="VITRES, VITRINES ET BAIES VITRÉES"
         title="Nettoyage de vitres à Casablanca"
-        intro="Vous cherchez une entreprise de nettoyage de vitres ? VITRIX assure le lavage des fenêtres et baies vitrées des logements, ainsi que l’entretien des vitrines de magasins, bureaux et restaurants."
+        intro="À Casablanca, Dar Bouazza et Bouskoura, VITRIX nettoie les fenêtres et baies vitrées des villas et appartements, les vitrines de commerces et les cloisons de bureaux. Pour un devis, indiquez votre quartier et les faces à laver."
         image={image}
         imageAlt={imageAlt}
         imageDimensions={{ width: 1254, height: 1254 }}
@@ -60,6 +60,7 @@ export default function Page() {
           { href: "/nettoyage-vitres-bouskoura", label: "Nettoyage de vitres et baies à Bouskoura" },
           { href: "/nettoyage-vitres-dar-bouazza", label: "Lavage de baies vitrées à Dar Bouazza" },
           { href: "/conseils-nettoyage-casablanca", label: "Préparer votre demande de devis de nettoyage" },
+          { href: "/nettoyer-vitres-sans-traces", label: "Comment laver une baie vitrée sans laisser de traces" },
         ]}
         benefits={["Logements et locaux professionnels", "Passage ponctuel ou régulier", "Devis adapté à vos vitrages"]}
         areas={cities}

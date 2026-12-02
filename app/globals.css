@@ -400,3 +400,36 @@ footer { padding: 24px 0; border-top: 1px solid #e6edf2; }
   html { scroll-behavior: auto; }
   .button { transition: none; }
 }
+
+.home-topbar { gap: 20px; }
+.home-nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 30px); }
+.home-nav a, .hero-reviews { color: var(--navy); font-size: 14px; font-weight: 750; }
+.home-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.home-nav a:hover, .hero-reviews:hover { text-decoration-thickness: 2px; text-decoration-line: underline; }
+.hero-reviews { display: inline-block; margin-top: 16px; text-decoration: underline; text-underline-offset: 4px; }
+.hero[aria-labelledby="hero-title"] { min-height: 0; padding-block: 30px 44px; }
+.hero[aria-labelledby="hero-title"] .hero-grid { align-items: start; gap: clamp(24px, 4vw, 54px); }
+.hero[aria-labelledby="hero-title"] .hero-visual { display: flex; min-width: 0; flex-direction: column; }
+.hero[aria-labelledby="hero-title"] .hero-tabs { order: 1; margin: 14px 0 0; padding: 4px; }
+.hero[aria-labelledby="hero-title"] .hero-tab-btn { min-height: 44px; }
+.hero[aria-labelledby="hero-title"] .floating-card { top: 56px; bottom: auto; left: 14px; }
+.hero[aria-labelledby="hero-title"] .button-green { background: #137444; }
+.hero[aria-labelledby="hero-title"] .hero-tab-btn.tab-solaire.active { background: #92400e; border-color: #92400e; }
+
+@media (min-width: 761px) {
+  #hero-title { font-size: clamp(36px, 3.6vw, 52px); line-height: 1.04; }
+  .hero[aria-labelledby="hero-title"] .hero-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .hero[aria-labelledby="hero-title"] .hero-actions .button { width: auto; }
+}
+
+@media (max-width: 900px) {
+  .home-topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; height: auto; gap: 0 10px; padding-top: 10px; }
+  .home-topbar .header-actions { grid-column: 2; grid-row: 1; }
+  .home-nav { grid-column: 1 / -1; justify-content: space-between; gap: 4px; margin-top: 3px; border-top: 1px solid var(--line); }
+  .home-nav a { font-size: clamp(12px, 3vw, 14px); }
+}
+
+@media (max-width: 760px) {
+  .hero[aria-labelledby="hero-title"] { padding-block: 18px 32px; }
+  .hero[aria-labelledby="hero-title"] .floating-card { top: 48px; left: 10px; }
+}

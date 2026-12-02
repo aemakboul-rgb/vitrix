@@ -267,8 +267,14 @@ export default function Home() {
 
   return (
     <main id="top">
-      <header className="topbar shell">
+      <header className="topbar shell home-topbar">
         <Brand />
+        <nav className="home-nav" aria-label="Navigation principale">
+          <a href="#top">Accueil</a>
+          <a href="#nos-services">Services</a>
+          <a href="#difference-title">Réalisations</a>
+          <a href="#devis">Contact</a>
+        </nav>
         <div className="header-actions">
           <a
             id="phone_click_header"
@@ -293,7 +299,6 @@ export default function Home() {
       </header>
 
       <section className="hero section" aria-labelledby="hero-title">
-        <div className="hero-glow" aria-hidden="true" />
         <div className="shell hero-grid">
           <div className="hero-copy">
             <div className="badge">Particuliers • Professionnels • Casablanca et environs</div>
@@ -340,11 +345,9 @@ export default function Home() {
               <span><ShieldCheck size={17} /> Particuliers et professionnels</span>
               <span><Check size={17} /> Besoin ponctuel ou entretien régulier</span>
             </div>
-            <div className="hero-proof" aria-label="Points forts VITRIX">
-              <span><strong>Maison</strong><small>Ménage, villas et textiles</small></span>
-              <span><strong>Entreprise</strong><small>Bureaux, locaux et commerces</small></span>
-              <span><strong>Sur devis</strong><small>Selon les surfaces et l’accès</small></span>
-            </div>
+            <a className="hero-reviews" href="https://maps.app.goo.gl/xduL87J6SuBMxeX58" target="_blank" rel="noreferrer">
+              Lire les avis clients sur Google
+            </a>
           </div>
 
           <div className="hero-visual">
@@ -379,12 +382,8 @@ export default function Home() {
                 fetchPriority={activeHeroTab === 0 ? "high" : "auto"}
                 decoding="async"
               />
-              <div className="image-shine" aria-hidden="true" />
               <div className="visual-badge visual-badge-top">
                 {heroServices[activeHeroTab].badgeTop}
-              </div>
-              <div className={`visual-badge visual-badge-bottom ${heroServices[activeHeroTab].id === "solaire" ? "badge-amber" : ""}`}>
-                {heroServices[activeHeroTab].badgeBottom}
               </div>
             </div>
             <div className="floating-card">

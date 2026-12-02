@@ -54,53 +54,37 @@ const heroServices = [
     id: "menage",
     tabTitle: "Ménage & entretien",
     icon: House,
-    badgeTop: "Particuliers & professionnels",
-    badgeBottom: "Ponctuel ou régulier",
     image: "/femme-menage-vitrix.png",
     alt: "Professionnelle VITRIX réalisant un ménage dans une villa",
     width: 1122,
     height: 1402,
-    stats: "Ménage & entretien",
-    statsSub: "Maisons, villas et locaux",
   },
   {
     id: "vitrines",
     tabTitle: "Vitres & vitrines",
     icon: Store,
-    badgeTop: "Vitres, baies & vitrines",
-    badgeBottom: "Commerces & villas",
     image: "/nettoyage-baie-vitree-villa-vitrix.webp",
     alt: "Technicien VITRIX nettoyant la baie vitrée d’une villa",
     width: 1254,
     height: 1254,
-    stats: "Vitres & vitrines",
-    statsSub: "Commerces et logements",
   },
   {
     id: "facades",
     tabTitle: "Façades & enseignes",
     icon: Building2,
-    badgeTop: "Nettoyage de devantures",
-    badgeBottom: "Alucobond & enseignes",
     image: "/service-facades-alucobond.jpg",
     alt: "Nettoyage de façade alucobond et enseignes à Casablanca",
     width: 1200,
     height: 896,
-    stats: "Façades & enseignes",
-    statsSub: "Commerces et locaux",
   },
   {
     id: "solaire",
     tabTitle: "Panneaux solaires",
     icon: Sun,
-    badgeTop: "Entretien photovoltaïque",
-    badgeBottom: "Villas & Entreprises",
     image: "/service-panneaux-solaires.jpg",
     alt: "Nettoyage de panneaux solaires photovoltaïques à Casablanca",
     width: 1200,
     height: 896,
-    stats: "Eau pure",
-    statsSub: "Entretien des panneaux",
   },
 ];
 
@@ -244,7 +228,6 @@ function Brand() {
 
 export default function Home() {
   const [activeHeroTab, setActiveHeroTab] = useState<number>(0);
-  const ActiveHeroIcon = heroServices[activeHeroTab].icon;
 
   function handleQuoteSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -340,14 +323,14 @@ export default function Home() {
                 Découvrir nos services
               </a>
             </div>
+            <a className="hero-reviews" href="https://maps.app.goo.gl/xduL87J6SuBMxeX58" target="_blank" rel="noreferrer">
+              Lire les avis clients de VITRIX sur Google
+            </a>
             <div className="trust-row" aria-label="Nos engagements">
               <span><Timer size={17} /> Créneau confirmé selon disponibilité</span>
               <span><ShieldCheck size={17} /> Particuliers et professionnels</span>
               <span><Check size={17} /> Besoin ponctuel ou entretien régulier</span>
             </div>
-            <a className="hero-reviews" href="https://maps.app.goo.gl/xduL87J6SuBMxeX58" target="_blank" rel="noreferrer">
-              Lire les avis clients sur Google
-            </a>
           </div>
 
           <div className="hero-visual">
@@ -370,7 +353,7 @@ export default function Home() {
               })}
             </div>
 
-            <div className="image-frame">
+            <div className="image-frame" data-service={heroServices[activeHeroTab].id}>
               <Image
                 key={heroServices[activeHeroTab].image}
                 src={heroServices[activeHeroTab].image}
@@ -382,18 +365,6 @@ export default function Home() {
                 fetchPriority={activeHeroTab === 0 ? "high" : "auto"}
                 decoding="async"
               />
-              <div className="visual-badge visual-badge-top">
-                {heroServices[activeHeroTab].badgeTop}
-              </div>
-            </div>
-            <div className="floating-card">
-              <span className={`floating-icon ${heroServices[activeHeroTab].id === "solaire" ? "amber" : heroServices[activeHeroTab].id === "facades" ? "navy" : ""}`}>
-                <ActiveHeroIcon size={20} />
-              </span>
-              <span>
-                <strong>{heroServices[activeHeroTab].stats}</strong>
-                <small>{heroServices[activeHeroTab].statsSub}</small>
-              </span>
             </div>
           </div>
         </div>

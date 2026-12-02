@@ -33,7 +33,6 @@ const PHONE_LINK = "+212705540864";
 const WHATSAPP_MESSAGE =
   "Bonjour VITRIX, je souhaite recevoir un devis pour un service de nettoyage.";
 const WHATSAPP_URL = `https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
-const SERVICE_CARD_IMAGE_SIZES = "(max-width: 760px) calc(100vw - 28px), (max-width: 1200px) 50vw, 560px";
 
 type CardItem = {
   title: string;
@@ -88,88 +87,80 @@ const heroServices = [
   },
 ];
 
-const services: CardItem[] = [
+type ServiceCard = {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  photo?: { src: string; alt: string };
+  links: { href: string; label: string }[];
+};
+
+const services: ServiceCard[] = [
   {
     title: "Nettoyage de vitres",
+    photo: { src: "/nettoyage-baie-vitree-villa-vitrix.webp", alt: "Technicien passant une raclette sur la baie vitrée d’une villa" },
     description: "Fenêtres, baies vitrées, cloisons et surfaces vitrées de logements ou de locaux professionnels.",
     icon: Store,
-    tag: "Particuliers & professionnels",
-    tagType: "blue",
-    links: [{ href: "/nettoyage-vitres-casablanca", label: "Voir le service" }],
+    links: [{ href: "/nettoyage-vitres-casablanca", label: "Découvrir le service" }],
   },
   {
     title: "Nettoyage de panneaux solaires",
+    photo: { src: "/service-panneaux-solaires.jpg", alt: "Rangées de panneaux photovoltaïques sur une toiture" },
     description: "Entretien des modules photovoltaïques selon leur état, leur nombre et les conditions d’accès.",
     icon: Sun,
-    tag: "Villas & sites professionnels",
-    tagType: "amber",
-    accent: true,
-    links: [{ href: "/nettoyage-panneaux-solaires-casablanca", label: "Voir le service" }],
+    links: [{ href: "/nettoyage-panneaux-solaires-casablanca", label: "Découvrir le service" }],
   },
   {
     title: "Nettoyage de fin de chantier",
     description: "Remise en propreté après travaux pour préparer un logement, une villa ou un local avant son utilisation.",
     icon: FileCheck2,
-    tag: "Sur devis",
-    tagType: "green",
     links: [{ href: "#devis", label: "Demander un devis" }],
   },
   {
     title: "Grand ménage",
     description: "Nettoyage approfondi ponctuel d’une maison, d’un appartement ou d’une villa selon les pièces prioritaires.",
     icon: Sparkles,
-    tag: "Intervention ponctuelle",
-    tagType: "green",
-    links: [{ href: "/femme-de-menage-casablanca", label: "Voir le ménage à domicile" }],
+    links: [{ href: "#devis", label: "Demander un devis" }],
   },
   {
     title: "Canapés, tapis et moquettes",
     description: "Demande de nettoyage textile étudiée selon le type de support, ses dimensions et son état.",
     icon: GalleryVerticalEnd,
-    tag: "Sur devis",
-    tagType: "blue",
-    links: [{ href: "#devis", label: "Décrire mon besoin" }],
+    links: [{ href: "#devis", label: "Demander un devis" }],
   },
   {
     title: "Nettoyage et entretien de villas",
     description: "Entretien intérieur et besoins complémentaires d’une villa, avec périmètre défini avant l’intervention.",
     icon: House,
-    tag: "Villas & résidences",
-    tagType: "green",
-    links: [{ href: "/femme-de-menage-casablanca", label: "Voir le ménage à domicile" }],
+    links: [{ href: "#devis", label: "Demander un devis" }],
   },
   {
     title: "Mise à disposition de femmes de ménage",
+    photo: { src: "/femme-menage-vitrix.png", alt: "Professionnelle passant la serpillière dans un salon" },
     description: "Ménage à domicile ponctuel ou régulier pour maisons, appartements et villas.",
     icon: House,
-    tag: "Ponctuel ou régulier",
-    tagType: "green",
-    links: [{ href: "/femme-de-menage-casablanca", label: "Voir le service" }],
+    links: [{ href: "/femme-de-menage-casablanca", label: "Découvrir le service" }],
   },
   {
     title: "Entretien de bureaux et locaux professionnels",
     description: "Passages planifiés selon les espaces, les tâches demandées et les contraintes de votre activité.",
     icon: RefreshCw,
-    tag: "Entretien régulier",
-    tagType: "green",
     links: [{ href: "#devis", label: "Demander un devis" }],
   },
   {
     title: "Nettoyage de façades et Alucobond",
+    photo: { src: "/service-facades-alucobond.jpg", alt: "Façade commerciale en panneaux composites" },
     description: "Entretien de façades commerciales, bardages et panneaux Alucobond selon le revêtement et l’accès.",
     icon: Building2,
-    tag: "Commerces & bâtiments",
-    tagType: "blue",
-    links: [{ href: "/nettoyage-facades-alucobond-casablanca", label: "Voir le service" }],
+    links: [{ href: "/nettoyage-facades-alucobond-casablanca", label: "Découvrir le service" }],
   },
   {
     title: "Vitrines et enseignes commerciales",
+    photo: { src: "/service-vitrines.jpg", alt: "Vitrines d’un local commercial" },
     description: "Nettoyage de vitrines, devantures, enseignes et logos pour magasins, showrooms et restaurants.",
     icon: ShoppingBag,
-    tag: "Commerces",
-    tagType: "blue",
     links: [
-      { href: "/nettoyage-vitrines-magasins-casablanca", label: "Voir les vitrines" },
+      { href: "/nettoyage-vitrines-magasins-casablanca", label: "Découvrir le service" },
       { href: "/nettoyage-enseignes-magasins-casablanca", label: "Voir les enseignes" },
     ],
   },
@@ -370,144 +361,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services phares illustrés avec les médias VITRIX existants */}
-      <section className="pillars section" id="nos-services" aria-labelledby="pillars-title">
+      <section className="services section home-services" id="nos-services" aria-labelledby="services-title">
         <div className="shell">
-          <div className="section-heading centered">
-            <p className="eyebrow blue">SERVICES PHARES</p>
-            <h2 id="pillars-title">Le nettoyage de vos espaces, du sol aux surfaces extérieures</h2>
-            <p>Des prestations pour votre logement, votre commerce, vos bureaux ou vos équipements.</p>
+          <div className="section-heading">
+            <h2 id="services-title">Nos services de nettoyage</h2>
+            <p>Des prestations ponctuelles ou régulières pour votre logement, votre commerce ou vos locaux professionnels.</p>
           </div>
-
-          <div className="pillars-grid">
-            <article className="pillar-card">
-              <div className="pillar-img-wrap">
-                <Image
-                  src="/femme-menage-vitrix.png"
-                  alt="Professionnelle VITRIX réalisant un ménage dans une villa"
-                  width={1122}
-                  height={1402}
-                  sizes={SERVICE_CARD_IMAGE_SIZES}
-                />
-                <span className="pillar-badge">Ménage à domicile</span>
-              </div>
-              <div className="pillar-body">
-                <div className="pillar-header"><span className="icon-box green"><House size={22} /></span><h3>Femme de ménage</h3></div>
-                <p>Ménage ponctuel ou régulier pour votre maison, appartement ou villa, avec des tâches définies avant le passage.</p>
-                <ul className="pillar-features"><li><Check size={16} /> Ménage ponctuel ou régulier</li><li><Check size={16} /> Choisissez votre ville</li><li><Check size={16} /> Devis adapté à votre logement</li></ul>
-                <a className="button button-sm button-green pillar-btn" href="/femme-de-menage-casablanca">Découvrir le ménage à domicile</a>
-              </div>
-            </article>
-            {/* Service 1: Vitrines & Baies Vitrées */}
-            <article className="pillar-card">
-              <div className="pillar-img-wrap">
-                <Image
-                  src="/nettoyage-baie-vitree-villa-vitrix.webp"
-                  alt="Technicien VITRIX nettoyant la baie vitrée d’une villa"
-                  width={1254}
-                  height={1254}
-                  sizes={SERVICE_CARD_IMAGE_SIZES}
-                />
-                <span className="pillar-badge">Vitrines & Verres</span>
-              </div>
-              <div className="pillar-body">
-                <div className="pillar-header">
-                  <span className="icon-box"><Store size={22} /></span>
-                  <h3>Nettoyage de vitres & vitrines</h3>
+          <div className="service-grid">
+            {services.map(({ title, description, icon: Icon, photo, links }) => (
+              <article className="service-card" key={title}>
+                <div className="service-media">
+                  {photo ? (
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 599px) calc(100vw - 28px), (max-width: 1023px) 50vw, (max-width: 1200px) 33vw, 375px"
+                    />
+                  ) : (
+                    <Icon size={48} strokeWidth={1.35} aria-hidden="true" />
+                  )}
                 </div>
-                <p>Lavage des vitrines de magasins, des cloisons de bureaux et des baies vitrées de villas. Précisez les faces à nettoyer et les conditions d&apos;accès pour le devis.</p>
-                <ul className="pillar-features">
-                  <li><Check size={16} /> Vitrines de boutiques & commerces</li>
-                  <li><Check size={16} /> Baies vitrées et cloisons vitrées</li>
-                  <li><Check size={16} /> Passage ponctuel ou entretien régulier</li>
-                </ul>
-                <div className="pillar-actions">
-                  <a className="button button-sm button-primary" href="/nettoyage-vitres-casablanca">Voir le service vitres</a>
-                  <a
-                    className="button button-sm button-secondary"
-                    href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes vitrines / vitres.")}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <MessageCircle size={16} /> Devis vitres sur WhatsApp
-                  </a>
+                <div className="service-content">
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <div className="service-links">
+                    {links.map(({ href, label }) => (
+                      <a href={href} key={href} aria-label={`${label} – ${title}`}>{label}</a>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </article>
-
-            {/* Service 2: Façades & Enseignes */}
-            <article className="pillar-card">
-              <div className="pillar-img-wrap">
-                <Image
-                  src="/service-facades-alucobond.jpg"
-                  alt="Façade commerciale en Alucobond et enseigne"
-                  width={1200}
-                  height={896}
-                  sizes={SERVICE_CARD_IMAGE_SIZES}
-                />
-                <span className="pillar-badge badge-navy">Façades & Enseignes</span>
-              </div>
-              <div className="pillar-body">
-                <div className="pillar-header">
-                  <span className="icon-box"><Building2 size={22} /></span>
-                  <h3>Façades Alucobond & Logos</h3>
-                </div>
-                <p>Décrassage et rénovation complète des panneaux Alucobond, enseignes lumineuses, caissons et logos de magasins pour valoriser votre image de marque.</p>
-                <ul className="pillar-features">
-                  <li><Check size={16} /> Panneaux Alucobond & bardages métalliques</li>
-                  <li><Check size={16} /> Enseignes lumineuses et logos 3D</li>
-                  <li><Check size={16} /> Élimination des traces de pollution</li>
-                </ul>
-                <div className="pillar-actions">
-                  <a className="button button-sm button-primary" href="/nettoyage-facades-alucobond-casablanca">Voir le nettoyage de façades</a>
-                  <a
-                    className="button button-sm button-secondary"
-                    href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de ma façade commerciale / enseigne.")}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <MessageCircle size={16} /> Devis façade sur WhatsApp
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            {/* Service 3: Panneaux Solaires */}
-            <article className="pillar-card pillar-card-highlight">
-              <div className="pillar-img-wrap">
-                <Image
-                  src="/service-panneaux-solaires.jpg"
-                  alt="Modules photovoltaïques installés sur un toit"
-                  width={1200}
-                  height={896}
-                  sizes={SERVICE_CARD_IMAGE_SIZES}
-                />
-                <span className="pillar-badge badge-amber">Entretien photovoltaïque</span>
-              </div>
-              <div className="pillar-body">
-                <div className="pillar-header">
-                  <span className="icon-box amber"><Sun size={22} /></span>
-                  <h3>Nettoyage de panneaux solaires</h3>
-                </div>
-                <p>Lavage à l&apos;eau pure pour retirer les poussières, le sable et les fientes, selon l&apos;état et l&apos;accès à l&apos;installation.</p>
-                <ul className="pillar-features">
-                  <li><Check size={16} /> Villas résidentielles, fermes & hangars</li>
-                  <li><Check size={16} /> Eau déminéralisée sans produits abrasifs</li>
-                  <li><Check size={16} /> Devis selon le nombre de panneaux et l&apos;accès</li>
-                </ul>
-                <div className="pillar-actions">
-                  <a className="button button-sm button-primary" href="/nettoyage-panneaux-solaires-casablanca">Voir le nettoyage solaire</a>
-                  <a
-                    className="button button-sm button-secondary"
-                    href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes panneaux solaires.")}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <MessageCircle size={16} /> Devis solaire sur WhatsApp
-                  </a>
-                </div>
-              </div>
-            </article>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -517,39 +403,6 @@ export default function Home() {
           <p className="eyebrow">PARTICULIERS & PROFESSIONNELS</p>
           <h2>Un seul contact pour plusieurs besoins de nettoyage.</h2>
           <p>Chaque demande est étudiée selon les espaces, les surfaces, les tâches et les conditions d’accès.</p>
-        </div>
-      </section>
-
-      <section className="services section" aria-labelledby="services-title">
-        <div className="shell">
-          <div className="section-heading section-heading-row">
-            <p className="eyebrow blue">NOS SERVICES</p>
-            <h2 id="services-title">Nos services de nettoyage pour particuliers et professionnels</h2>
-            <p>Choisissez votre besoin. Les services disposant d’une page dédiée sont accessibles directement.</p>
-          </div>
-          <div className="service-grid">
-            {services.map(({ title, description, icon: Icon, tag, tagType, accent, links }) => (
-              <article className={`service-card ${accent ? "service-card-accent" : ""}`} key={title}>
-                <div>
-                  <span className={`icon-box ${tagType === "amber" ? "amber" : tagType === "green" ? "green" : ""}`}>
-                    <Icon size={24} strokeWidth={1.8} />
-                  </span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-                {tag && (
-                  <span className={`service-tag ${tagType || "blue"}`}>
-                    {tag}
-                  </span>
-                )}
-                {links && (
-                  <div className="service-links">
-                    {links.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 

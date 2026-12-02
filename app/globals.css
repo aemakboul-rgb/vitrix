@@ -418,6 +418,25 @@ footer { padding: 24px 0; border-top: 1px solid #e6edf2; }
 .hero[aria-labelledby="hero-title"] .button-green { background: #137444; }
 .hero[aria-labelledby="hero-title"] .hero-tab-btn.tab-solaire.active { background: #92400e; border-color: #92400e; }
 
+.home-services .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.home-services .service-card { min-height: 0; padding: 0; gap: 0; align-items: stretch; justify-content: flex-start; overflow: hidden; }
+.home-services .service-media { position: relative; display: grid; place-items: center; flex: none; aspect-ratio: 16 / 10; color: var(--navy); background: linear-gradient(145deg, var(--blue-soft), var(--surface)); }
+.home-services .service-media img { object-fit: cover; }
+.home-services .service-media img[src*="femme-menage"] { object-position: center top; }
+.home-services .service-content { display: flex; flex: 1; flex-direction: column; padding: 20px; }
+.home-services .service-card h3 { margin: 0 0 8px; }
+.home-services .service-card p { margin-bottom: 18px; font-size: 15px; }
+.home-services .service-links { margin-top: auto; }
+.home-services .service-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+
+@media (max-width: 1023px) {
+  .home-services .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+  .home-services .service-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+
 @media (min-width: 761px) {
   #hero-title { font-size: clamp(36px, 3.6vw, 52px); line-height: 1.04; }
   .hero[aria-labelledby="hero-title"] .hero-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }

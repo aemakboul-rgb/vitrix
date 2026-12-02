@@ -5,7 +5,6 @@ import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
-  ArrowRight,
   Building2,
   CalendarCheck,
   Check,
@@ -16,6 +15,7 @@ import {
   GalleryVerticalEnd,
   House,
   Images,
+  MapPin,
   MessageCircle,
   Phone,
   RefreshCw,
@@ -23,12 +23,9 @@ import {
   ShieldCheck,
   ShoppingBag,
   Sparkles,
-  Stethoscope,
   Store,
   Sun,
   Timer,
-  Utensils,
-  Zap,
 } from "lucide-react";
 
 const PHONE_DISPLAY = "07 05 54 08 64";
@@ -45,6 +42,7 @@ type CardItem = {
   tag?: string;
   tagType?: "blue" | "green" | "amber";
   accent?: boolean;
+  links?: { href: string; label: string }[];
 };
 
 type GoogleAdsWindow = Window & {
@@ -53,38 +51,54 @@ type GoogleAdsWindow = Window & {
 
 const heroServices = [
   {
+    id: "menage",
+    tabTitle: "Ménage & entretien",
+    icon: House,
+    badgeTop: "Particuliers & professionnels",
+    badgeBottom: "Ponctuel ou régulier",
+    image: "/femme-menage-vitrix.png",
+    alt: "Professionnelle VITRIX réalisant un ménage dans une villa",
+    width: 1122,
+    height: 1402,
+    stats: "Ménage & entretien",
+    statsSub: "Maisons, villas et locaux",
+  },
+  {
     id: "vitrines",
-    tabTitle: "1. Vitres & Vitrines",
+    tabTitle: "Vitres & vitrines",
     icon: Store,
-    title: "Vitrines & Baies Vitrées",
-    badgeTop: "Lavage professionnel",
-    badgeBottom: "Commerces & Villas",
+    badgeTop: "Vitres, baies & vitrines",
+    badgeBottom: "Commerces & villas",
     image: "/nettoyage-baie-vitree-villa-vitrix.webp",
     alt: "Technicien VITRIX nettoyant la baie vitrée d’une villa",
+    width: 1254,
+    height: 1254,
     stats: "Vitres & vitrines",
     statsSub: "Commerces et logements",
   },
   {
     id: "facades",
-    tabTitle: "2. Façades & Enseignes",
+    tabTitle: "Façades & enseignes",
     icon: Building2,
-    title: "Façades Alucobond & Enseignes",
-    badgeTop: "Rénovation & Décrassage",
-    badgeBottom: "Devantures de Magasins",
+    badgeTop: "Nettoyage de devantures",
+    badgeBottom: "Alucobond & enseignes",
     image: "/service-facades-alucobond.jpg",
     alt: "Nettoyage de façade alucobond et enseignes à Casablanca",
-    stats: "Image Pro",
-    statsSub: "Devanture éclatante",
+    width: 1200,
+    height: 896,
+    stats: "Façades & enseignes",
+    statsSub: "Commerces et locaux",
   },
   {
     id: "solaire",
-    tabTitle: "3. Panneaux Solaires",
+    tabTitle: "Panneaux solaires",
     icon: Sun,
-    title: "Panneaux Solaires",
     badgeTop: "Entretien photovoltaïque",
     badgeBottom: "Villas & Entreprises",
     image: "/service-panneaux-solaires.jpg",
     alt: "Nettoyage de panneaux solaires photovoltaïques à Casablanca",
+    width: 1200,
+    height: 896,
     stats: "Eau pure",
     statsSub: "Entretien des panneaux",
   },
@@ -92,71 +106,125 @@ const heroServices = [
 
 const services: CardItem[] = [
   {
-    title: "Vitrines & Baies Vitrées",
-    description: "Nettoyage haute précision des vitrines de boutiques, showrooms et baies vitrées sans aucune trace.",
+    title: "Nettoyage de vitres",
+    description: "Fenêtres, baies vitrées, cloisons et surfaces vitrées de logements ou de locaux professionnels.",
     icon: Store,
-    tag: "Transparence totale",
+    tag: "Particuliers & professionnels",
     tagType: "blue",
+    links: [{ href: "/nettoyage-vitres-casablanca", label: "Voir le service" }],
   },
   {
-    title: "Façades Commerciales & Alucobond",
-    description: "Décrassage et rénovation complète des panneaux composites Alucobond, bardages et devantures de magasins.",
-    icon: Building2,
-    tag: "Image de marque",
-    tagType: "blue",
-  },
-  {
-    title: "Enseignes, Logos & Panneaux",
-    description: "Nettoyage soigné des enseignes lumineuses, caissons, lettrages 3D et panneaux publicitaires pour raviver vos couleurs.",
-    icon: Sparkles,
-    tag: "Visibilité maximale",
-    tagType: "blue",
-  },
-  {
-    title: "Panneaux Solaires Photovoltaïques",
-    description: "Lavage à l’eau pure pour retirer le sable, la poussière et les dépôts sur les modules photovoltaïques.",
+    title: "Nettoyage de panneaux solaires",
+    description: "Entretien des modules photovoltaïques selon leur état, leur nombre et les conditions d’accès.",
     icon: Sun,
-    tag: "Entretien photovoltaïque",
+    tag: "Villas & sites professionnels",
     tagType: "amber",
     accent: true,
+    links: [{ href: "/nettoyage-panneaux-solaires-casablanca", label: "Voir le service" }],
   },
   {
-    title: "Vitres de Bureaux & Espaces Pro",
-    description: "Entretien des cloisons vitrées, baies d'entreprises et locaux professionnels pour un cadre de travail lumineux.",
-    icon: GalleryVerticalEnd,
-    tag: "Espaces pro",
-    tagType: "blue",
-  },
-  {
-    title: "Contrats d'Entretien Régulier",
-    description: "Passages programmés (hebdomadaire, bimensuel ou mensuel) à tarifs préférentiels pour une propreté constante.",
-    icon: RefreshCw,
-    tag: "Sérénité 365j",
+    title: "Nettoyage de fin de chantier",
+    description: "Remise en propreté après travaux pour préparer un logement, une villa ou un local avant son utilisation.",
+    icon: FileCheck2,
+    tag: "Sur devis",
     tagType: "green",
+    links: [{ href: "#devis", label: "Demander un devis" }],
+  },
+  {
+    title: "Grand ménage",
+    description: "Nettoyage approfondi ponctuel d’une maison, d’un appartement ou d’une villa selon les pièces prioritaires.",
+    icon: Sparkles,
+    tag: "Intervention ponctuelle",
+    tagType: "green",
+    links: [{ href: "/femme-de-menage-casablanca", label: "Voir le ménage à domicile" }],
+  },
+  {
+    title: "Canapés, tapis et moquettes",
+    description: "Demande de nettoyage textile étudiée selon le type de support, ses dimensions et son état.",
+    icon: GalleryVerticalEnd,
+    tag: "Sur devis",
+    tagType: "blue",
+    links: [{ href: "#devis", label: "Décrire mon besoin" }],
+  },
+  {
+    title: "Nettoyage et entretien de villas",
+    description: "Entretien intérieur et besoins complémentaires d’une villa, avec périmètre défini avant l’intervention.",
+    icon: House,
+    tag: "Villas & résidences",
+    tagType: "green",
+    links: [{ href: "/femme-de-menage-casablanca", label: "Voir le ménage à domicile" }],
+  },
+  {
+    title: "Mise à disposition de femmes de ménage",
+    description: "Ménage à domicile ponctuel ou régulier pour maisons, appartements et villas.",
+    icon: House,
+    tag: "Ponctuel ou régulier",
+    tagType: "green",
+    links: [{ href: "/femme-de-menage-casablanca", label: "Voir le service" }],
+  },
+  {
+    title: "Entretien de bureaux et locaux professionnels",
+    description: "Passages planifiés selon les espaces, les tâches demandées et les contraintes de votre activité.",
+    icon: RefreshCw,
+    tag: "Entretien régulier",
+    tagType: "green",
+    links: [{ href: "#devis", label: "Demander un devis" }],
+  },
+  {
+    title: "Nettoyage de façades et Alucobond",
+    description: "Entretien de façades commerciales, bardages et panneaux Alucobond selon le revêtement et l’accès.",
+    icon: Building2,
+    tag: "Commerces & bâtiments",
+    tagType: "blue",
+    links: [{ href: "/nettoyage-facades-alucobond-casablanca", label: "Voir le service" }],
+  },
+  {
+    title: "Vitrines et enseignes commerciales",
+    description: "Nettoyage de vitrines, devantures, enseignes et logos pour magasins, showrooms et restaurants.",
+    icon: ShoppingBag,
+    tag: "Commerces",
+    tagType: "blue",
+    links: [
+      { href: "/nettoyage-vitrines-magasins-casablanca", label: "Voir les vitrines" },
+      { href: "/nettoyage-enseignes-magasins-casablanca", label: "Voir les enseignes" },
+    ],
   },
 ];
 
+const serviceAreas = [
+  "Casablanca",
+  "Bouskoura",
+  "Dar Bouazza",
+  "Tamaris",
+  "Nouaceur",
+  "Médiouna",
+  "Tit Mellil",
+  "Mohammédia",
+  "Aïn Harrouda",
+  "Daroua",
+];
+
 const businessTypes: CardItem[] = [
+  { title: "Maisons & Appartements", icon: House },
+  { title: "Villas & Résidences", icon: ShieldCheck },
   { title: "Magasins & Boutiques", icon: ShoppingBag },
-  { title: "Villas (Solaire & Baies)", icon: Sun },
-  { title: "Showrooms & Façades", icon: Images },
-  { title: "Bureaux & Sièges Pro", icon: Building2 },
+  { title: "Bureaux & Locaux Pro", icon: Building2 },
   { title: "Restaurants & Cafés", icon: Coffee },
-  { title: "Toitures Solaires Industrielles", icon: Zap },
+  { title: "Fin de chantier", icon: FileCheck2 },
   { title: "Salles de sport & Cliniques", icon: Dumbbell },
-  { title: "Locaux Commerciaux", icon: Store },
+  { title: "Sites photovoltaïques", icon: Sun },
 ];
 
 const seoLinks = [
   { href: "/femme-de-menage-casablanca", title: "Femme de ménage à domicile", text: "Ménage pour maison, appartement ou villa : demandez votre devis." },
   { href: "/nettoyage-panneaux-solaires-casablanca", title: "Nettoyage de panneaux solaires à Casablanca", text: "Lavage photovoltaïque, entretien et devis selon l'installation." },
-  { href: "/nettoyage-facades-alucobond-casablanca", title: "Façades Alucobond Casablanca", text: "Décrassage et rénovation de panneaux composites et bardages." },
+  { href: "/nettoyage-facades-alucobond-casablanca", title: "Façades Alucobond Casablanca", text: "Nettoyage de panneaux composites, bardages et devantures." },
   { href: "/nettoyage-enseignes-magasins-casablanca", title: "Enseignes & Logos Magasin", text: "Lavage d'enseignes lumineuses, caissons et lettres 3D." },
   { href: "/nettoyage-vitres-casablanca", title: "Nettoyage Vitres Casablanca", text: "Service complet pour vitres, vitrines et baies vitrées sans traces." },
   { href: "/nettoyage-vitrines-magasins-casablanca", title: "Vitrines Magasins & Showrooms", text: "Nettoyage de vitrines commerciales avant ouverture." },
   { href: "/nettoyage-vitres-bureaux-casablanca", title: "Vitres de Bureaux & Agences", text: "Sièges d'entreprises, cloisons vitrées et locaux professionnels." },
-  { href: "/nettoyage-vitres-bouskoura", title: "Bouskoura (Villas & Solaire)", text: "Grandes baies vitrées de villas et toitures photovoltaïques." },
-  { href: "/nettoyage-vitres-dar-bouazza", title: "Dar Bouazza & Tamaris (Anti-Sel)", text: "Traitement bord de mer contre les embruns marins et le sable." },
+  { href: "/nettoyage-vitres-bouskoura", title: "Bouskoura (Villas & Solaire)", text: "Grandes baies vitrées de villas et demandes pour panneaux photovoltaïques." },
+  { href: "/nettoyage-vitres-dar-bouazza", title: "Dar Bouazza & Tamaris", text: "Baies vitrées exposées aux embruns, au sable et aux dépôts extérieurs." },
   { href: "/nettoyage-vitres-restaurants-cafes-casablanca", title: "Restaurants & Cafés CHR", text: "Façades vitrées propres pour terrasses et salles de restauration." },
 ];
 
@@ -166,7 +234,7 @@ function Brand() {
       <img
         className="brand-logo"
         src="/vitrix-logo-transparent.png"
-        alt="VITRIX - Nettoyage Vitres, Façades & Panneaux Solaires"
+        alt="VITRIX - Entreprise de nettoyage professionnel"
         width="900"
         height="166"
       />
@@ -176,6 +244,7 @@ function Brand() {
 
 export default function Home() {
   const [activeHeroTab, setActiveHeroTab] = useState<number>(0);
+  const ActiveHeroIcon = heroServices[activeHeroTab].icon;
 
   function handleQuoteSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -188,6 +257,7 @@ export default function Home() {
       `👤 Nom : ${data.get("name") || ""}`,
       `📞 Téléphone / WhatsApp : ${data.get("phone") || ""}`,
       `🏢 Établissement / Propriété : ${data.get("business") || ""}`,
+      `🌍 Ville : ${data.get("city") || ""}`,
       `📍 Quartier / Localisation : ${data.get("location") || ""}`,
       data.get("message") ? `💬 Détails : ${data.get("message")}` : "",
     ].filter(Boolean);
@@ -226,51 +296,54 @@ export default function Home() {
         <div className="hero-glow" aria-hidden="true" />
         <div className="shell hero-grid">
           <div className="hero-copy">
-            <div className="badge">
-              <span className="status-dot" /> Devis sur WhatsApp • Casablanca et alentours
-            </div>
+            <div className="badge">Particuliers • Professionnels • Casablanca et environs</div>
             <h1 id="hero-title">
-              Entreprise de nettoyage <em>à Casablanca</em>
+              Entreprise de nettoyage professionnel <em>à Casablanca et ses environs</em>
             </h1>
             <p className="hero-lead">
-              VITRIX vous accompagne pour le ménage à domicile et le nettoyage professionnel de vitres, façades et panneaux solaires à Casablanca et alentours.
+              VITRIX accompagne les particuliers et les professionnels pour le ménage, l’entretien des locaux, la fin de chantier, les vitres, les façades et les panneaux solaires.
             </p>
             <div className="hero-tags">
-              <a className="hero-tag" href="/nettoyage-vitres-casablanca"><Store size={14} /> Vitres & Vitrines</a>
-              <span className="hero-tag"><Building2 size={14} /> Façades Alucobond & Enseignes</span>
+              <a className="hero-tag" href="/femme-de-menage-casablanca"><House size={14} /> Ménage & villas</a>
+              <a className="hero-tag" href="#devis"><FileCheck2 size={14} /> Fin de chantier</a>
+              <a className="hero-tag" href="/nettoyage-vitres-casablanca"><Store size={14} /> Vitres & vitrines</a>
               <a className="hero-tag highlight" href="/nettoyage-panneaux-solaires-casablanca"><Sun size={14} /> Panneaux solaires</a>
-              <a className="hero-tag" href="/femme-de-menage-casablanca"><House size={14} /> Femme de ménage</a>
             </div>
             <div className="hero-actions">
               <a
-                id="whatsapp_click_hero"
+                id="quote_click_hero"
                 className="button button-primary"
+                href="#devis"
+              >
+                Demander un devis
+              </a>
+              <a
+                id="whatsapp_click_hero"
+                className="button button-green"
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
               >
                 <MessageCircle size={20} aria-hidden="true" />
-                Obtenir mon devis sur WhatsApp
-                <ArrowRight size={18} aria-hidden="true" />
+                Nous contacter sur WhatsApp
               </a>
               <a
-                id="phone_click_hero"
+                id="services_click_hero"
                 className="button button-secondary"
-                href={`tel:${PHONE_LINK}`}
+                href="#nos-services"
               >
-                <Phone size={19} aria-hidden="true" />
-                Appeler maintenant
+                Découvrir nos services
               </a>
             </div>
             <div className="trust-row" aria-label="Nos engagements">
               <span><Timer size={17} /> Créneau confirmé selon disponibilité</span>
-              <span><ShieldCheck size={17} /> Intervention Casablanca & Alentours</span>
-              <span><Check size={17} /> Service ponctuel ou contrat régulier</span>
+              <span><ShieldCheck size={17} /> Particuliers et professionnels</span>
+              <span><Check size={17} /> Besoin ponctuel ou entretien régulier</span>
             </div>
             <div className="hero-proof" aria-label="Points forts VITRIX">
-              <span><strong>Eau pure</strong><small>Nettoyage photovoltaïque</small></span>
-              <span><strong>Alucobond</strong><small>Façades, logos & enseignes</small></span>
-              <span><strong>Sur devis</strong><small>Selon votre besoin</small></span>
+              <span><strong>Maison</strong><small>Ménage, villas et textiles</small></span>
+              <span><strong>Entreprise</strong><small>Bureaux, locaux et commerces</small></span>
+              <span><strong>Sur devis</strong><small>Selon les surfaces et l’accès</small></span>
             </div>
           </div>
 
@@ -299,8 +372,8 @@ export default function Home() {
                 key={heroServices[activeHeroTab].image}
                 src={heroServices[activeHeroTab].image}
                 alt={heroServices[activeHeroTab].alt}
-                width={1200}
-                height={896}
+                width={heroServices[activeHeroTab].width}
+                height={heroServices[activeHeroTab].height}
                 sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1200px) 50vw, 560px"
                 loading="eager"
                 fetchPriority={activeHeroTab === 0 ? "high" : "auto"}
@@ -310,13 +383,13 @@ export default function Home() {
               <div className="visual-badge visual-badge-top">
                 {heroServices[activeHeroTab].badgeTop}
               </div>
-              <div className={`visual-badge visual-badge-bottom ${activeHeroTab === 2 ? "badge-amber" : ""}`}>
+              <div className={`visual-badge visual-badge-bottom ${heroServices[activeHeroTab].id === "solaire" ? "badge-amber" : ""}`}>
                 {heroServices[activeHeroTab].badgeBottom}
               </div>
             </div>
             <div className="floating-card">
-              <span className={`floating-icon ${activeHeroTab === 2 ? "amber" : activeHeroTab === 1 ? "navy" : ""}`}>
-                {activeHeroTab === 2 ? <Sun size={20} /> : activeHeroTab === 1 ? <Building2 size={20} /> : <Sparkles size={20} />}
+              <span className={`floating-icon ${heroServices[activeHeroTab].id === "solaire" ? "amber" : heroServices[activeHeroTab].id === "facades" ? "navy" : ""}`}>
+                <ActiveHeroIcon size={20} />
               </span>
               <span>
                 <strong>{heroServices[activeHeroTab].stats}</strong>
@@ -327,13 +400,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3 Pôles d'Excellence avec Photos et Boutons Dédiés */}
+      {/* Services phares illustrés avec les médias VITRIX existants */}
       <section className="pillars section" id="nos-services" aria-labelledby="pillars-title">
         <div className="shell">
           <div className="section-heading centered">
-            <p className="eyebrow blue">NOS SERVICES PHARES</p>
-            <h2 id="pillars-title">Une solution adaptée à vos besoins</h2>
-            <p>Découvrez nos services et demandez votre devis personnalisé.</p>
+            <p className="eyebrow blue">SERVICES PHARES</p>
+            <h2 id="pillars-title">Le nettoyage de vos espaces, du sol aux surfaces extérieures</h2>
+            <p>Des prestations pour votre logement, votre commerce, vos bureaux ou vos équipements.</p>
           </div>
 
           <div className="pillars-grid">
@@ -341,7 +414,7 @@ export default function Home() {
               <div className="pillar-img-wrap">
                 <Image
                   src="/femme-menage-vitrix.png"
-                  alt="Illustration du service de ménage à domicile VITRIX"
+                  alt="Professionnelle VITRIX réalisant un ménage dans une villa"
                   width={1122}
                   height={1402}
                   sizes={SERVICE_CARD_IMAGE_SIZES}
@@ -350,9 +423,9 @@ export default function Home() {
               </div>
               <div className="pillar-body">
                 <div className="pillar-header"><span className="icon-box green"><House size={22} /></span><h3>Femme de ménage</h3></div>
-                <p>Un service de ménage pour votre maison, appartement ou villa, selon vos besoins.</p>
+                <p>Ménage ponctuel ou régulier pour votre maison, appartement ou villa, avec des tâches définies avant le passage.</p>
                 <ul className="pillar-features"><li><Check size={16} /> Ménage ponctuel ou régulier</li><li><Check size={16} /> Choisissez votre ville</li><li><Check size={16} /> Devis adapté à votre logement</li></ul>
-                <a className="button button-sm button-green pillar-btn" href="/femme-de-menage-casablanca">Découvrir le ménage à domicile <ArrowRight size={16} /></a>
+                <a className="button button-sm button-green pillar-btn" href="/femme-de-menage-casablanca">Découvrir le ménage à domicile</a>
               </div>
             </article>
             {/* Service 1: Vitrines & Baies Vitrées */}
@@ -379,7 +452,7 @@ export default function Home() {
                   <li><Check size={16} /> Passage ponctuel ou entretien régulier</li>
                 </ul>
                 <div className="pillar-actions">
-                  <a className="button button-sm button-primary" href="/nettoyage-vitres-casablanca">Voir le service vitres <ArrowRight size={16} /></a>
+                  <a className="button button-sm button-primary" href="/nettoyage-vitres-casablanca">Voir le service vitres</a>
                   <a
                     className="button button-sm button-secondary"
                     href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes vitrines / vitres.")}`}
@@ -416,7 +489,7 @@ export default function Home() {
                   <li><Check size={16} /> Élimination des traces de pollution</li>
                 </ul>
                 <div className="pillar-actions">
-                  <a className="button button-sm button-primary" href="/nettoyage-facades-alucobond-casablanca">Voir le nettoyage de façades <ArrowRight size={16} /></a>
+                  <a className="button button-sm button-primary" href="/nettoyage-facades-alucobond-casablanca">Voir le nettoyage de façades</a>
                   <a
                     className="button button-sm button-secondary"
                     href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de ma façade commerciale / enseigne.")}`}
@@ -453,7 +526,7 @@ export default function Home() {
                   <li><Check size={16} /> Devis selon le nombre de panneaux et l&apos;accès</li>
                 </ul>
                 <div className="pillar-actions">
-                  <a className="button button-sm button-primary" href="/nettoyage-panneaux-solaires-casablanca">Voir le nettoyage solaire <ArrowRight size={16} /></a>
+                  <a className="button button-sm button-primary" href="/nettoyage-panneaux-solaires-casablanca">Voir le nettoyage solaire</a>
                   <a
                     className="button button-sm button-secondary"
                     href={`https://wa.me/${PHONE_LINK.replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes panneaux solaires.")}`}
@@ -471,21 +544,21 @@ export default function Home() {
 
       <section className="value-strip">
         <div className="shell value-inner">
-          <p className="eyebrow">IMAGE & RENDEMENT ÉNERGÉTIQUE</p>
-          <h2>Entretenez vos façades et vos panneaux solaires.</h2>
-          <p>Nous adaptons la méthode de nettoyage à la surface, aux dépôts et à l’accessibilité de votre installation.</p>
+          <p className="eyebrow">PARTICULIERS & PROFESSIONNELS</p>
+          <h2>Un seul contact pour plusieurs besoins de nettoyage.</h2>
+          <p>Chaque demande est étudiée selon les espaces, les surfaces, les tâches et les conditions d’accès.</p>
         </div>
       </section>
 
       <section className="services section" aria-labelledby="services-title">
         <div className="shell">
           <div className="section-heading section-heading-row">
-            <p className="eyebrow blue">NOS PRESTATIONS EXPERTES</p>
-            <h2 id="services-title">Toutes nos prestations pour professionnels & particuliers</h2>
-            <p>Chaque prestation est estimée selon vos surfaces, l&apos;accès et la périodicité souhaitée.</p>
+            <p className="eyebrow blue">NOS SERVICES</p>
+            <h2 id="services-title">Nos services de nettoyage pour particuliers et professionnels</h2>
+            <p>Choisissez votre besoin. Les services disposant d’une page dédiée sont accessibles directement.</p>
           </div>
           <div className="service-grid">
-            {services.map(({ title, description, icon: Icon, tag, tagType, accent }) => (
+            {services.map(({ title, description, icon: Icon, tag, tagType, accent, links }) => (
               <article className={`service-card ${accent ? "service-card-accent" : ""}`} key={title}>
                 <div>
                   <span className={`icon-box ${tagType === "amber" ? "amber" : tagType === "green" ? "green" : ""}`}>
@@ -499,6 +572,11 @@ export default function Home() {
                     {tag}
                   </span>
                 )}
+                {links && (
+                  <div className="service-links">
+                    {links.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}
+                  </div>
+                )}
               </article>
             ))}
           </div>
@@ -508,25 +586,25 @@ export default function Home() {
       <section className="impact section" aria-labelledby="impact-title">
         <div className="shell">
           <div className="section-heading centered">
-            <p className="eyebrow blue">POURQUOI FAIRE APPEL À VITRIX ?</p>
-            <h2 id="impact-title">Un impact direct sur votre image et vos économies</h2>
-            <p>Découvrez pourquoi le nettoyage professionnel régulier est un investissement gagnant.</p>
+            <p className="eyebrow blue">POURQUOI CHOISIR VITRIX ?</p>
+            <h2 id="impact-title">Une demande claire, adaptée à votre espace</h2>
+            <p>Nous réunissons plusieurs prestations de nettoyage pour les logements, les commerces et les locaux professionnels.</p>
           </div>
           <div className="impact-grid">
             <article className="impact-card solar">
-              <span className="icon-box amber"><Sun size={24} /></span>
-              <h3>Rendement Énergétique Solaire</h3>
-              <p>Le nettoyage retire les dépôts qui empêchent une partie de la lumière d’atteindre les modules. L’effet sur la production dépend notamment de l’encrassement et des conditions d’ensoleillement.</p>
+              <span className="icon-box amber"><FileCheck2 size={24} /></span>
+              <h3>Un devis basé sur votre besoin</h3>
+              <p>Le service, les surfaces, l’état, la fréquence et l’accès sont précisés avant de confirmer la prestation.</p>
             </article>
             <article className="impact-card facade">
-              <span className="icon-box"><Building2 size={24} /></span>
-              <h3>Façades, Enseignes & Logos Éclatants</h3>
-              <p>Votre devanture commerciale (Alucobond, enseigne lumineuse, panneau d&apos;affichage) est le premier contact avec vos clients. Une façade propre inspire immédiatement confiance et dynamise vos visites.</p>
+              <span className="icon-box"><House size={24} /></span>
+              <h3>Particuliers et professionnels</h3>
+              <p>Villas, appartements, commerces, bureaux et autres locaux peuvent faire l’objet d’une demande adaptée.</p>
             </article>
             <article className="impact-card quality">
               <span className="icon-box green"><ShieldCheck size={24} /></span>
-              <h3>Une méthode adaptée à l’accès</h3>
-              <p>Le revêtement, l’état de la surface et la hauteur déterminent la méthode. Signalez les traces ou les difficultés d’accès pour que nous puissions les prendre en compte.</p>
+              <h3>Des informations vérifiées avant le passage</h3>
+              <p>Les photos, le quartier et les conditions d’accès nous aident à délimiter les tâches et à préparer l’intervention.</p>
             </article>
           </div>
         </div>
@@ -548,21 +626,21 @@ export default function Home() {
             <span className="split-line" aria-hidden="true" />
           </div>
           <div className="difference-copy">
-            <p className="eyebrow blue">ILLUSTRATION AVANT / APRÈS</p>
-            <h2 id="difference-title">Un devis adapté à l’état de vos surfaces</h2>
-            <p className="difference-lead">Les photos aident à distinguer les dépôts et à évaluer l’accès. Indiquez les vitrages, la façade ou les modules concernés pour préciser la prestation.</p>
+            <p className="eyebrow blue">NOS RÉALISATIONS</p>
+            <h2 id="difference-title">Découvrez le travail VITRIX en images</h2>
+            <p className="difference-lead">Cette illustration présente le type de résultat recherché. Nos vidéos montrent des interventions VITRIX sur des surfaces vitrées.</p>
             <div className="promise-grid">
               {[
-                { title: "Méthode propre et soignée", icon: ShieldCheck },
-                { title: "Devis clair avant intervention", icon: FileCheck2 },
-                { title: "Horaires flexibles sans gêne", icon: Clock3 },
-                { title: "Contrat régulier économique", icon: RefreshCw },
+                { title: "Photos utiles pour préparer le devis", icon: Images },
+                { title: "Périmètre défini avant le passage", icon: FileCheck2 },
+                { title: "Créneau confirmé selon disponibilité", icon: Clock3 },
+                { title: "Besoin ponctuel ou régulier", icon: RefreshCw },
               ].map(({ title, icon: Icon }) => (
                 <span key={title}><Icon size={18} /><strong>{title}</strong></span>
               ))}
             </div>
-            <a id="whatsapp_click_before_after" className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-              Demander mon devis <ArrowRight size={18} />
+            <a className="button button-primary" href="/nettoyage-vitres-casablanca#realisations">
+              Voir les réalisations en vidéo
             </a>
           </div>
         </div>
@@ -573,16 +651,16 @@ export default function Home() {
           <div className="section-heading centered process-heading">
             <p className="eyebrow blue">SIMPLE ET RAPIDE</p>
             <h2 id="process-title">Comment ça marche&nbsp;?</h2>
-            <p>Quelques photos sur WhatsApp suffisent pour recevoir une estimation rapide et sur-mesure.</p>
+            <p>Décrivez le service, la ville et les surfaces concernées. Des photos peuvent aider à préparer la demande.</p>
           </div>
           <ol className="steps">
-            <li><span>01</span><div><strong>Envoyez vos photos</strong><p>Partagez les photos de vos vitres, façades ou panneaux sur WhatsApp.</p></div></li>
-            <li><span>02</span><div><strong>Recevez votre devis</strong><p>Nous préparons une offre transparente adaptée à vos surfaces.</p></div></li>
-            <li><span>03</span><div><strong>Intervention rapide</strong><p>Nous intervenons au créneau qui vous convient, sans perturber votre activité.</p></div></li>
+            <li><span>01</span><div><strong>Décrivez votre besoin</strong><p>Choisissez le service et indiquez la ville, le type d’espace et les tâches attendues.</p></div></li>
+            <li><span>02</span><div><strong>Ajoutez les informations utiles</strong><p>Dimensions, photos ou conditions d’accès permettent de préciser la demande.</p></div></li>
+            <li><span>03</span><div><strong>Confirmez la prestation</strong><p>Le périmètre et le créneau sont confirmés selon votre demande et les disponibilités.</p></div></li>
           </ol>
           <div className="process-action">
             <a id="whatsapp_click_process" className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-              <MessageCircle size={19} /> Envoyer mes photos sur WhatsApp
+              <MessageCircle size={19} /> Décrire mon besoin sur WhatsApp
             </a>
           </div>
           <div className="audience-wrap" aria-labelledby="businesses-title">
@@ -604,11 +682,11 @@ export default function Home() {
           <div className="recurring-icon"><CalendarCheck size={38} /></div>
           <div>
             <p className="eyebrow">FORMULES D&apos;ENTRETIEN</p>
-            <h2 id="recurring-title">Une propreté et un rendement impeccables toute l&apos;année</h2>
-            <p>Optez pour un passage régulier : hebdomadaire, bimensuel ou mensuel pour vos vitrines, façades et panneaux solaires.</p>
+            <h2 id="recurring-title">Planifiez l’entretien régulier de vos espaces</h2>
+            <p>Indiquez les locaux, les tâches et la fréquence souhaitée pour étudier une formule adaptée à votre activité ou à votre logement.</p>
           </div>
           <a id="whatsapp_click_recurring" className="button button-white" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-            Demander une offre d&apos;entretien <ArrowRight size={18} />
+            Demander une offre d&apos;entretien
           </a>
         </div>
       </section>
@@ -616,32 +694,49 @@ export default function Home() {
       <section className="local-pages section" aria-labelledby="local-pages-title">
         <div className="shell">
           <div className="section-heading centered">
-            <p className="eyebrow blue">SERVICES ET ZONES D&apos;INTERVENTION</p>
-            <h2 id="local-pages-title">Intervention à Casablanca et région</h2>
-            <p>Consultez nos zones et services pour une estimation personnalisée.</p>
+            <p className="eyebrow blue">ZONES D&apos;INTERVENTION</p>
+            <h2 id="local-pages-title">Casablanca et les villes environnantes</h2>
+            <p>VITRIX se déplace selon le service demandé, le quartier et les disponibilités.</p>
           </div>
+          <div className="area-grid">
+            {serviceAreas.map((area) => <span key={area}><MapPin size={17} aria-hidden="true" />{area}</span>)}
+          </div>
+          <p className="area-note">Ces villes correspondent à des zones d’intervention. Elles ne représentent pas des agences physiques VITRIX.</p>
+          <h3 className="local-links-title">Services et pages locales disponibles</h3>
           <div className="seo-link-grid">
             {seoLinks.map((item) => (
               <a href={item.href} key={item.href}>
                 <strong>{item.title}</strong>
                 <span>{item.text}</span>
-                <ArrowRight size={17} aria-hidden="true" />
               </a>
             ))}
           </div>
         </div>
       </section>
 
+      <section className="reviews section" aria-labelledby="reviews-title">
+        <div className="shell reviews-card">
+          <div>
+            <p className="eyebrow blue">AVIS CLIENTS AUTHENTIQUES</p>
+            <h2 id="reviews-title">Consultez les avis publiés sur Google</h2>
+            <p>Les avis et informations publiques de VITRIX sont consultables directement sur sa fiche Google Maps.</p>
+          </div>
+          <a className="button button-secondary" href="https://maps.app.goo.gl/xduL87J6SuBMxeX58" target="_blank" rel="noreferrer">
+            Ouvrir la fiche Google Maps
+          </a>
+        </div>
+      </section>
+
       <section className="quote section" id="devis" aria-labelledby="quote-title">
         <div className="shell quote-grid">
           <div className="quote-copy">
-            <p className="eyebrow blue">DEVIS GRATUIT ET SANS ENGAGEMENT</p>
-            <h2 id="quote-title">Demandez votre estimation</h2>
+            <p className="eyebrow blue">DEMANDE DE DEVIS</p>
+            <h2 id="quote-title">Décrivez votre besoin de nettoyage</h2>
             <p>Indiquez vos besoins ci-dessous. Vous pourrez relire et envoyer votre demande dans WhatsApp.</p>
             <div className="direct-contact">
               <a id="whatsapp_click_form_side" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <MessageCircle size={21} />
-                <span><small>Réponse rapide sur</small><strong>WhatsApp</strong></span>
+                <span><small>Écrire directement sur</small><strong>WhatsApp</strong></span>
               </a>
               <a id="phone_click_form_side" href={`tel:${PHONE_LINK}`}>
                 <Phone size={21} />
@@ -659,22 +754,27 @@ export default function Home() {
               </label>
             </div>
             <label>Service souhaité
-              <select name="service" defaultValue="Pack Complet (Vitres + Façade + Enseigne)" required>
-                <option value="Femme de ménage à domicile">Femme de ménage à domicile</option>
-                <option value="Pack Complet (Vitres + Façade + Enseigne)">Pack Complet (Vitres + Façade + Enseigne)</option>
-                <option value="Nettoyage Vitrines & Baies Vitrées">Nettoyage Vitrines & Baies Vitrées</option>
-                <option value="Façades Commerciales (Alucobond & Devantures)">Façades Commerciales (Alucobond, Bardage)</option>
-                <option value="Enseignes Lumineuses, Logos & Panneaux">Enseignes Lumineuses, Logos & Panneaux</option>
-                <option value="Nettoyage Panneaux Solaires">Nettoyage de panneaux solaires</option>
-                <option value="Contrat d'entretien régulier">Contrat d&apos;entretien régulier (Passages programmés)</option>
+              <select name="service" defaultValue="" required>
+                <option value="" disabled>Choisissez un service</option>
+                <option value="Nettoyage de vitres">Nettoyage de vitres</option>
+                <option value="Nettoyage de panneaux solaires">Nettoyage de panneaux solaires</option>
+                <option value="Nettoyage de fin de chantier">Nettoyage de fin de chantier</option>
+                <option value="Grand ménage">Grand ménage</option>
+                <option value="Nettoyage de canapés, tapis et moquettes">Nettoyage de canapés, tapis et moquettes</option>
+                <option value="Nettoyage et entretien de villas">Nettoyage et entretien de villas</option>
+                <option value="Mise à disposition de femmes de ménage">Mise à disposition de femmes de ménage</option>
+                <option value="Entretien régulier de bureaux et locaux">Entretien régulier de bureaux et locaux professionnels</option>
+                <option value="Nettoyage de façades et Alucobond">Nettoyage de façades et Alucobond</option>
+                <option value="Nettoyage de vitrines et enseignes commerciales">Nettoyage de vitrines et enseignes commerciales</option>
               </select>
             </label>
             <label>Type d&apos;établissement / Propriété
               <select name="business" defaultValue="" required>
                 <option value="" disabled>Sélectionnez</option>
                 <option>Magasin / Boutique commerciale</option>
-                <option>Villa / Résidence (avec panneaux solaires)</option>
+                <option>Villa / Résidence</option>
                 <option>Maison / Appartement</option>
+                <option>Chantier / Logement après travaux</option>
                 <option>Showroom / Espace commercial</option>
                 <option>Restaurant / Café</option>
                 <option>Bureau / Siège d&apos;entreprise</option>
@@ -683,17 +783,24 @@ export default function Home() {
                 <option>Autre établissement</option>
               </select>
             </label>
+            <label>Ville
+              <select name="city" defaultValue="" required autoComplete="address-level2">
+                <option value="" disabled>Choisissez votre ville</option>
+                {serviceAreas.map((area) => <option key={area}>{area}</option>)}
+                <option>Autre ville à proximité</option>
+              </select>
+            </label>
             <label>Quartier / Localisation
-              <input name="location" type="text" placeholder="Ex. Maarif, Bouskoura, Sidi Maârouf, Dar Bouazza..." required />
+              <input name="location" type="text" placeholder="Ex. Maârif, Sidi Maârouf, Ville Verte…" required autoComplete="address-level3" />
             </label>
             <label>Message / Précisions <small>(facultatif)</small>
-              <textarea name="message" rows={3} placeholder="Dimensions, nombre de vitrines, panneaux solaires ou détails de la façade..." />
+              <textarea name="message" rows={3} placeholder="Surface, pièces, tâches, fréquence, dimensions ou conditions d’accès…" />
             </label>
             <button id="quote_form_submit" className="button button-primary form-submit" type="submit">
               Recevoir mon devis sur WhatsApp <Send size={18} />
             </button>
             <p className="form-note">
-              <ShieldCheck size={14} /> Vos informations sont strictement confidentielles.
+              <ShieldCheck size={14} /> Vous pourrez relire le message avant de l’envoyer dans WhatsApp.
             </p>
           </form>
         </div>
@@ -703,25 +810,29 @@ export default function Home() {
         <div className="shell">
           <div className="section-heading centered">
             <p className="eyebrow blue">QUESTIONS FRÉQUENTES</p>
-            <h2 id="faq-title">Nettoyage Vitres, Façades & Panneaux Solaires</h2>
-            <p>Tout ce que vous devez savoir avant de commander votre intervention VITRIX.</p>
+            <h2 id="faq-title">Questions sur les services VITRIX</h2>
+            <p>Les informations utiles avant de demander une prestation de nettoyage.</p>
           </div>
           <div className="faq-grid">
             <article>
-              <h3>Quand envisager le nettoyage de panneaux solaires ?</h3>
-              <p>Lorsque des dépôts restent visibles après la pluie ou s’accumulent sur les modules, indiquez-nous leur nombre et l’accessibilité du toit. Consultez <a href="/nettoyage-panneaux-solaires-casablanca">notre service de nettoyage photovoltaïque</a> pour préparer votre devis.</p>
+              <h3>Quels services de nettoyage propose VITRIX ?</h3>
+              <p>Vous pouvez demander un ménage, une fin de chantier, un entretien de villa ou de locaux, ainsi que le nettoyage de vitres, façades, enseignes, textiles et panneaux solaires.</p>
             </article>
             <article>
-              <h3>Nettoyez-vous les façades Alucobond et les enseignes lumineuses ?</h3>
-              <p>Oui ! Nous sommes équipés pour décrasser les panneaux composites Alucobond, les bardages métalliques, les caissons lumineux, les lettres 3D et les logos de magasins pour redonner un éclat neuf à votre devanture.</p>
+              <h3>Dans quelles villes intervenez-vous ?</h3>
+              <p>Les demandes sont étudiées à Casablanca, Bouskoura, Dar Bouazza, Tamaris, Nouaceur, Médiouna, Tit Mellil, Mohammédia, Aïn Harrouda et Daroua, selon le service et les disponibilités.</p>
             </article>
             <article>
               <h3>Que faut-il envoyer pour un devis ?</h3>
               <p>Indiquez votre ville, le service demandé et les dimensions approximatives. Si l’accès est compliqué, envoyez une photo prise depuis un endroit sûr. Consultez le <a href="/conseils-nettoyage-casablanca">guide de préparation du devis</a> pour les détails propres à chaque service.</p>
             </article>
             <article>
-              <h3>Proposez-vous des passages réguliers avec contrat ?</h3>
-              <p>Oui, nous proposons des formules d&apos;entretien périodique (hebdomadaire, bimensuel ou mensuel) idéales pour garder une vitrine propre et des panneaux solaires au top de leur rendement toute l&apos;année à des tarifs préférentiels.</p>
+              <h3>Peut-on demander un passage ponctuel ou régulier ?</h3>
+              <p>Oui. Indiquez la fréquence souhaitée dans votre demande. VITRIX vous confirme ensuite les tâches, le périmètre et les possibilités de passage.</p>
+            </article>
+            <article>
+              <h3>Où consulter les avis clients ?</h3>
+              <p>Les avis authentiques sont disponibles sur la <a href="https://maps.app.goo.gl/xduL87J6SuBMxeX58" target="_blank" rel="noreferrer">fiche Google Maps de VITRIX</a>.</p>
             </article>
           </div>
         </div>
@@ -731,7 +842,7 @@ export default function Home() {
         <div className="shell final-inner">
           <div>
             <p className="eyebrow">CASABLANCA ET ENVIRONS</p>
-            <h2>Prêt à redonner vie à vos façades et maximiser votre énergie ?</h2>
+            <h2>Un besoin de nettoyage pour votre logement ou votre activité&nbsp;?</h2>
           </div>
           <div className="final-actions">
             <a id="whatsapp_click_final" className="button button-green" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
@@ -747,7 +858,7 @@ export default function Home() {
       <footer>
         <div className="shell footer-inner">
           <Brand />
-          <p>Nettoyage de vitres, façades et panneaux solaires, et ménage à domicile à Casablanca et alentours.</p>
+          <p>Entreprise de nettoyage pour particuliers et professionnels à Casablanca et dans les villes environnantes.</p>
           <a href="/conseils-nettoyage-casablanca">Préparer un devis de nettoyage</a>
         </div>
       </footer>

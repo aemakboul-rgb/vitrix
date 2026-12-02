@@ -17,9 +17,35 @@ const SITE_URL = "https://www.vitres.online";
 const GOOGLE_TAG_MANAGER_ID = "GTM-TSSNX4JW";
 const GOOGLE_ADS_CONVERSION_ID = "AW-18384169283";
 const SEO_TITLE =
-  "Entreprise de nettoyage à Casablanca | VITRIX";
+  "Entreprise de nettoyage à Casablanca et environs | VITRIX";
 const SEO_DESCRIPTION =
-  "Nettoyage de panneaux solaires, vitres et façades, et ménage à domicile à Casablanca et alentours. Consultez les prestations VITRIX et demandez un devis.";
+  "VITRIX, entreprise de nettoyage à Casablanca, Bouskoura et Dar Bouazza : vitres, panneaux solaires, fin de chantier, ménage et entretien professionnel.";
+
+const SERVICE_AREAS = [
+  "Casablanca",
+  "Bouskoura",
+  "Dar Bouazza",
+  "Tamaris",
+  "Nouaceur",
+  "Médiouna",
+  "Tit Mellil",
+  "Mohammédia",
+  "Aïn Harrouda",
+  "Daroua",
+];
+
+const SERVICE_CATALOG: { name: string; path?: string }[] = [
+  { name: "Nettoyage de vitres", path: "/nettoyage-vitres-casablanca" },
+  { name: "Nettoyage de panneaux solaires", path: "/nettoyage-panneaux-solaires-casablanca" },
+  { name: "Nettoyage de fin de chantier" },
+  { name: "Grand ménage", path: "/femme-de-menage-casablanca" },
+  { name: "Nettoyage de canapés, tapis et moquettes" },
+  { name: "Nettoyage et entretien de villas", path: "/femme-de-menage-casablanca" },
+  { name: "Mise à disposition de femmes de ménage", path: "/femme-de-menage-casablanca" },
+  { name: "Entretien régulier de bureaux et locaux professionnels" },
+  { name: "Nettoyage de façades et Alucobond", path: "/nettoyage-facades-alucobond-casablanca" },
+  { name: "Nettoyage de vitrines et enseignes commerciales", path: "/nettoyage-vitrines-magasins-casablanca" },
+];
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -33,13 +59,7 @@ const structuredData = {
       image: `${SITE_URL}/nettoyage-baie-vitree-villa-vitrix.webp`,
       description: SEO_DESCRIPTION,
       telephone: "+212705540864",
-      areaServed: [
-        { "@type": "City", name: "Casablanca" },
-        { "@type": "Place", name: "Bouskoura" },
-        { "@type": "Place", name: "Dar Bouazza" },
-        { "@type": "Place", name: "Nouaceur" },
-        { "@type": "Place", name: "Daroua" },
-      ],
+      areaServed: SERVICE_AREAS.map((name) => ({ "@type": "Place", name })),
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+212705540864",
@@ -60,28 +80,20 @@ const structuredData = {
       "@type": "Service",
       "@id": `${SITE_URL}/#service`,
       name: "Services de nettoyage à Casablanca et alentours",
-      serviceType: "Nettoyage de vitres, de façades, de panneaux solaires et ménage à domicile",
+      serviceType: "Nettoyage professionnel pour particuliers et entreprises",
       url: SITE_URL,
       provider: { "@id": `${SITE_URL}/#organization` },
-      areaServed: [
-        { "@type": "City", name: "Casablanca" },
-        { "@type": "Place", name: "Bouskoura" },
-        { "@type": "Place", name: "Dar Bouazza" },
-        { "@type": "Place", name: "Nouaceur" },
-        { "@type": "Place", name: "Daroua" },
-      ],
+      areaServed: SERVICE_AREAS.map((name) => ({ "@type": "Place", name })),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Services de nettoyage VITRIX",
-        itemListElement: [
-          ["Nettoyage de vitres et baies vitrées", "/nettoyage-vitres-casablanca"],
-          ["Nettoyage de façades de magasins et panneaux Alucobond", "/nettoyage-facades-alucobond-casablanca"],
-          ["Nettoyage d’enseignes lumineuses et logos", "/nettoyage-enseignes-magasins-casablanca"],
-          ["Nettoyage de panneaux solaires photovoltaïques", "/nettoyage-panneaux-solaires-casablanca"],
-          ["Ménage à domicile", "/femme-de-menage-casablanca"],
-        ].map(([name, path]) => ({
+        itemListElement: SERVICE_CATALOG.map(({ name, path }) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name, url: SITE_URL + path },
+          itemOffered: {
+            "@type": "Service",
+            name,
+            ...(path ? { url: SITE_URL + path } : {}),
+          },
         })),
       },
     },

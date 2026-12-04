@@ -28,7 +28,7 @@ export default function Page() {
         { href: "/nettoyage-vitres-casablanca", label: "Prestations de nettoyage de vitres à Casablanca et alentours" },
         { href: "/nettoyage-vitres-restaurants-cafes-casablanca", label: "Nettoyage de vitrages de restaurants et cafés" },
       ]}
-      featurePhotos={[visuals[2], visuals[1], visuals[3], visuals[5]]}
+      featurePhotos={[visuals[2], visuals[1], { src: "/services/nettoyage-vitrines-enseignes-commerciales.webp", alt: "Illustration du lavage d’une devanture commerciale vitrée" }, visuals[5]]}
       areas={["Dar Bouazza", "Tamaris"]}
       details={[
         {
@@ -41,11 +41,11 @@ export default function Page() {
         },
         {
           title: "Vitrages de terrasses de cafés et restaurants",
-          text: "Comptez séparément la vitrine, les portes et les panneaux vitrés de la terrasse. Ajoutez les heures d’ouverture pour organiser un passage qui correspond à vos contraintes.",
+          text: "Le lavage des vitrines, portes et panneaux de terrasse retire les traces qui gênent la visibilité depuis la salle et l’extérieur. Le passage se planifie selon vos horaires d’ouverture.",
         },
         {
           title: "Devis pour votre logement ou commerce",
-          text: "Envoyez votre quartier, une vue d’ensemble et les dimensions approximatives. Mentionnez les parois de balcon ou les autres vitrages à inclure pour vérifier l’accès et le périmètre.",
+          text: "Le devis précise les vitrages et les faces à laver, y compris les parois de balcon si vous le souhaitez. Une vue d’ensemble aide à évaluer les dimensions et l’accès.",
         },
       ]}
       faqs={[

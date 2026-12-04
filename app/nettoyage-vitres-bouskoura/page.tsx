@@ -41,11 +41,11 @@ export default function Page() {
         },
         {
           title: "Préparer l’accès à la résidence",
-          text: "Donnez le nom de votre résidence ou le quartier et signalez les conditions d’entrée si elles s’appliquent. Précisez si les extérieurs sont accessibles sans passer par les pièces du logement.",
+          text: "Nous adaptons le passage à la configuration de la résidence, par exemple lorsque les baies sont accessibles depuis le jardin sans traverser le logement. Les consignes d’entrée se précisent avant le rendez-vous.",
         },
         {
           title: "Définir les surfaces à inclure",
-          text: "Précisez les faces souhaitées, l’état des vitrages et les éventuels rails ou cadres à nettoyer. Ces détails permettent de distinguer le lavage des vitres des travaux complémentaires.",
+          text: "Le lavage cible les faces vitrées convenues. Les rails et encadrements peuvent être précisés au devis pour définir la finition attendue avant l’intervention.",
         },
       ]}
       faqs={[

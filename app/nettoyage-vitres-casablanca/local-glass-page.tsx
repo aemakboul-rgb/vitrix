@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Building2, CalendarCheck, Check, ClipboardList, Ruler, ShieldCheck } from "lucide-react";
 import { GlassQuoteForm } from "./quote-form";
 import { ServiceCTA, ServiceFAQ, ServiceImage, ServiceLayout, ServiceSection, reviews } from "./service-layout";
 import { visuals } from "./visuals";
@@ -22,7 +23,7 @@ type LocalGlassPageProps = {
   intro: string;
   photo: { src: string; alt: string };
   areas: string[];
-  featurePhotos: readonly (typeof visuals)[number][];
+  featurePhotos: readonly { src: string; alt: string }[];
   details: { title: string; text: string }[];
   faqs: { q: string; a: string }[];
   relatedLinks: { href: string; label: string }[];
@@ -33,6 +34,20 @@ const illustratedServices = [
   ["/femme-de-menage-casablanca", "Ménage à domicile, maisons et villas", "/services/nettoyage-entretien-villas.webp", "Illustration de l’entretien d’un salon de villa"],
   ["/nettoyage-facades-alucobond-casablanca", "Nettoyage de façades Alucobond", "/services/nettoyage-facades-alucobond.webp", "Illustration du lavage d’une façade en panneaux composites"],
 ] as const;
+
+const reassurance = [
+  { label: "Logements et locaux professionnels", icon: Building2 },
+  { label: "Matériel adapté au vitrage", icon: ShieldCheck },
+  { label: "Passage ponctuel ou régulier", icon: CalendarCheck },
+  { label: "Devis selon les surfaces et les accès", icon: ClipboardList },
+];
+
+const steps = [
+  { title: "Décrire les surfaces", text: "Indiquez les fenêtres, baies ou vitrines à laver.", icon: ClipboardList },
+  { title: "Évaluer les accès", text: "Nous tenons compte de la hauteur et du dégagement.", icon: Ruler },
+  { title: "Confirmer le devis", text: "Nous convenons du périmètre et du créneau.", icon: CalendarCheck },
+  { title: "Nettoyer les vitrages", text: "L’équipe réalise les tâches convenues.", icon: Check },
+];
 
 export function LocalGlassPage({ city, path, title, description, intro, photo, areas, featurePhotos, details, faqs, relatedLinks }: LocalGlassPageProps) {
   const origin = "https://www.vitres.online";
@@ -88,21 +103,23 @@ export function LocalGlassPage({ city, path, title, description, intro, photo, a
       </div>
     </ServiceSection>
     <ServiceSection id="confiance" title="Pourquoi choisir VITRIX ?">
-      <ul className={styles.highlights}><li>Logements et locaux professionnels</li><li>Matériel adapté au vitrage</li><li>Passage ponctuel ou régulier</li><li>Devis selon les surfaces et les accès</li></ul>
+      <ul className={styles.highlights}>
+        {reassurance.map(({ label, icon: Icon }) => <li key={label}><Icon size={22} aria-hidden="true" /><strong>{label}</strong></li>)}
+      </ul>
     </ServiceSection>
     <ServiceSection id="realisations" title="Voir les réalisations VITRIX">
       <div className={styles.split}>
         <ServiceImage photo={visuals[9]} caption="Passage de la raclette lors d’une intervention VITRIX" />
-        <div><p>Découvrez le nettoyage en cours et les photos avant et après dans la galerie VITRIX. Le lieu de ces interventions reste à confirmer.</p>
+        <div><p>Découvrez en images le savoir-faire de VITRIX à travers nos interventions et nos résultats avant/après.</p>
           <a className="button button-primary" href="/nettoyage-vitres-casablanca#realisations">Voir la galerie des interventions</a></div>
       </div>
     </ServiceSection>
     <ServiceSection id="intervention" title="Déroulement de l’intervention">
-      <ol className={`${styles.highlights} ${styles.process}`}>
-        <li><strong>Décrire les surfaces</strong><p>Indiquez les fenêtres, baies ou vitrines à laver.</p></li>
-        <li><strong>Évaluer les accès</strong><p>Nous tenons compte de la hauteur et du dégagement.</p></li>
-        <li><strong>Confirmer le devis</strong><p>Nous convenons du périmètre et du créneau.</p></li>
-        <li><strong>Nettoyer les vitrages</strong><p>L’équipe réalise les tâches convenues.</p></li>
+      <ol className={`${styles.highlights} ${styles.localProcess}`} role="list">
+        {steps.map(({ title, text, icon: Icon }, index) => <li key={title}>
+          <div className={styles.stepMarker}><span>{String(index + 1).padStart(2, "0")}</span><Icon size={22} aria-hidden="true" /></div>
+          <h3>{title}</h3><p>{text}</p>
+        </li>)}
       </ol>
     </ServiceSection>
     <GlassQuoteForm cities={areas} defaultCity={city} title={`Prix d’un nettoyage de vitres à ${city}`} />
@@ -117,7 +134,7 @@ export function LocalGlassPage({ city, path, title, description, intro, photo, a
       <div className={styles.grid}>{illustratedServices.map(([href, label, src, alt]) => (
         <article key={href} className={styles.card}><ServiceImage photo={{ src, alt }} /><div className={styles.cardBody}><h3><a className={styles.textLink} href={href}>{label}</a></h3></div></article>
       ))}</div>
-      <div className={styles.actions}>{supplementaryLinks.map(link => <a className={styles.textLink} key={link.href} href={link.href}>{link.label}</a>)}</div>
+      <ul className={styles.secondaryLinks}>{supplementaryLinks.map(link => <li key={link.href}><a className={styles.textLink} href={link.href}>{link.label}</a></li>)}</ul>
     </ServiceSection>
     <ServiceCTA contact={contact} />
   </ServiceLayout>;

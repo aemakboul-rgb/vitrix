@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import type { FormEvent } from "react";
+import { useEffect, useRef, type FormEvent } from "react";
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -184,6 +184,23 @@ function Brand() {
 }
 
 export default function Home() {
+  const serviceGrid = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const grid = serviceGrid.current;
+    if (!grid || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("service-card-enter");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+
+    for (const card of grid.children) observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
 
   function handleQuoteSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -299,7 +316,7 @@ export default function Home() {
             <p>Des prestations ponctuelles ou régulières pour votre logement, votre commerce ou vos locaux professionnels.</p>
             <small>Visuels d’illustration des services</small>
           </div>
-          <div className="service-grid">
+          <div className="service-grid" ref={serviceGrid}>
             {services.map(({ title, description, photo, links }) => (
               <article className="service-card" key={title}>
                 <div className="service-media">

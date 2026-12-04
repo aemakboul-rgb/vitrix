@@ -439,7 +439,7 @@ footer { padding: 24px 0; border-top: 1px solid #e6edf2; }
 }
 
 @media (min-width: 761px) {
-  #hero-title { font-size: clamp(36px, 3.6vw, 52px); line-height: 1.04; }
+  #hero-title { font-size: clamp(42px, 3.2vw, 46px); line-height: 1.08; }
   .hero[aria-labelledby="hero-title"] .hero-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .hero[aria-labelledby="hero-title"] .hero-actions .button { width: auto; }
 }
@@ -455,30 +455,71 @@ footer { padding: 24px 0; border-top: 1px solid #e6edf2; }
   .hero[aria-labelledby="hero-title"] { padding-block: 14px 26px; }
 }
 
-.hero[aria-labelledby="hero-title"] { padding-block: clamp(24px, 4vw, 58px); background: linear-gradient(110deg, #fff 40%, #f1f9ff); }
+.hero[aria-labelledby="hero-title"] { padding-block: clamp(20px, 3vw, 42px) clamp(26px, 4vw, 56px); background: linear-gradient(110deg, #fff 40%, #f1f9ff); }
 .hero[aria-labelledby="hero-title"] .hero-grid { align-items: center; }
 #hero-title { margin-top: 0; }
 .hero .hero-illustration { margin: 0; }
-.hero-illustration img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 45%; border-radius: 22px; box-shadow: 0 14px 34px rgba(8, 43, 79, .12); }
+.hero-illustration img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 66% center; border-radius: 22px; box-shadow: 0 14px 34px rgba(8, 43, 79, .12); }
 .hero-illustration figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; text-align: right; }
 .hero-services-link { display: flex; align-items: center; gap: 7px; width: fit-content; margin-top: 14px; color: var(--navy); font-size: 14px; font-weight: 750; }
 .hero-services-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 900px) {
   .hero[aria-labelledby="hero-title"] .hero-grid { max-width: 620px; grid-template-columns: minmax(0, 1fr); }
-  .hero-illustration img { border-radius: 16px; object-position: center top; }
+  .hero-illustration img { border-radius: 16px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy { animation: home-hero-enter 450ms ease-out; }
-  .hero-illustration { animation: home-hero-enter 520ms ease-out; }
+  #hero-title { animation: home-hero-enter 550ms ease-out; --hero-rise: 18px; }
+  .hero-copy .hero-lead { animation: home-hero-enter 560ms ease-out 55ms; }
+  .hero-copy .hero-actions { animation: home-hero-enter 530ms ease-out 95ms; }
+  .hero-illustration { animation: home-hero-image-enter 650ms ease-out; }
+  .hero-services-link span { transition: transform 180ms ease; }
+  .home-services .service-card-enter { animation: service-card-enter 440ms ease-out var(--service-reveal-delay, 0ms) backwards; }
+  .home-services .service-media img { transition: transform 260ms ease-out; }
+
+  @media (min-width: 1024px) {
+    .home-services .service-card:nth-child(3n + 2) { --service-reveal-delay: 55ms; }
+    .home-services .service-card:nth-child(3n) { --service-reveal-delay: 110ms; }
+  }
+
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .home-services .service-card:nth-child(even) { --service-reveal-delay: 55ms; }
+  }
+
+  @media (max-width: 760px) {
+    #hero-title { --hero-rise: 10px; }
+    .hero-illustration { --hero-slide: 10px; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero-services-link:hover span { transform: translateY(3px); }
+    .hero-copy .hero-actions .button:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(8, 43, 79, .21); }
+    .home-services .service-card:hover { transform: translateY(-4px); }
+    .home-services .service-card:hover .service-media img { transform: scale(1.03); }
+  }
 }
 
 @keyframes home-hero-enter {
-  from { opacity: .92; transform: translateY(10px); }
+  from { opacity: .55; transform: translateY(var(--hero-rise, 10px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes home-hero-image-enter {
+  from { transform: translateX(var(--hero-slide, 22px)) scale(.98); }
+  to { transform: translateX(0) scale(1); }
+}
+
+@keyframes service-card-enter {
+  from { opacity: .65; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-actions .button:hover { transform: none; }
+  .hero-actions .button:hover, .home-services .service-card:hover { transform: none; }
+  .home-services .service-card { transition: none; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .home-services .service-card:hover { transform: none; }
 }

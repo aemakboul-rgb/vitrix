@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { SeoServicePage } from "../seo-page";
+import { LocalGlassPage } from "../nettoyage-vitres-casablanca/local-glass-page";
+import { visuals } from "../nettoyage-vitres-casablanca/visuals";
+
+const storefront = { src: "/services/nettoyage-vitrines-enseignes-commerciales.webp", alt: "Lavage illustré d’une devanture de boutique vitrée" };
 
 const path = "/nettoyage-vitrines-magasins-casablanca";
 const title = "Nettoyage de vitrines de magasins à Casablanca | VITRIX";
@@ -14,26 +17,30 @@ export const metadata: Metadata = {
     title,
     description,
     url: path,
-    images: [{ url: "/service-vitrines.jpg", alt: "Vitrine d’un commerce" }],
+    images: [{ url: storefront.src, alt: storefront.alt, width: 1504, height: 940 }],
   },
 };
 
 export default function Page() {
   return (
-    <SeoServicePage
-      eyebrow="VITRINES & DEVANTURES COMMERCIALES"
+    <LocalGlassPage
+      city="Casablanca"
+      path={path}
+      description={description}
+      sectionTitle="Vitrines et devantures de boutiques"
+      quoteTitle="Devis de nettoyage de vitrines de magasins"
+      quoteCities={["Casablanca"]}
+      photo={storefront}
+      photoDimensions={{ width: 1504, height: 940 }}
+      featurePhotos={[storefront, visuals[6], storefront, visuals[4]]}
       title="Nettoyage de vitrines de magasins à Casablanca"
-      intro="VITRIX assure le lavage des vitrines de boutiques, showrooms et commerces. Précisez les surfaces concernées et vos horaires d’ouverture pour organiser un passage ponctuel ou un entretien régulier."
-      image="/service-vitrines.jpg"
-      imageAlt="Devanture vitrée d’un commerce"
-      whatsappMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage de la vitrine de mon magasin à Casablanca."
-      canonicalPath={path}
+      intro="VITRIX lave les vitrines, portes vitrées et panneaux fixes des magasins et showrooms de Casablanca. Le lavage retire les traces qui gênent la visibilité des produits depuis la rue. Les passages s’organisent selon les horaires d’ouverture et l’accès à la devanture."
+      quoteMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage de la vitrine de mon magasin à Casablanca."
       relatedLinks={[
         { href: "/nettoyage-vitres-casablanca", label: "Nettoyage de vitres et baies vitrées à Casablanca" },
         { href: "/nettoyage-facades-alucobond-casablanca", label: "Nettoyage de façades commerciales en Alucobond" },
         { href: "/nettoyage-enseignes-magasins-casablanca", label: "Nettoyage d’enseignes de magasins" },
       ]}
-      benefits={["Boutiques, commerces et showrooms", "Entretien ponctuel ou régulier", "Devis sur WhatsApp"]}
       areas={["Maarif", "Gauthier", "Centre-ville", "Bourgogne", "Ain Sebaa", "Sidi Maârouf", "Casablanca"]}
       details={[
         {

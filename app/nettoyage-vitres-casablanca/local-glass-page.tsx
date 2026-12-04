@@ -21,6 +21,11 @@ type LocalGlassPageProps = {
   title: string;
   description: string;
   intro: string;
+  sectionTitle?: string;
+  quoteTitle?: string;
+  quoteMessage?: string;
+  quoteCities?: string[];
+  photoDimensions?: { width: number; height: number };
   photo: { src: string; alt: string };
   areas: string[];
   featurePhotos: readonly { src: string; alt: string }[];
@@ -49,13 +54,13 @@ const steps = [
   { title: "Nettoyer les vitrages", text: "L’équipe réalise les tâches convenues.", icon: Check },
 ];
 
-export function LocalGlassPage({ city, path, title, description, intro, photo, areas, featurePhotos, details, faqs, relatedLinks }: LocalGlassPageProps) {
+export function LocalGlassPage({ city, path, title, description, intro, sectionTitle = `Vos vitrages à ${city}`, quoteTitle = `Prix d’un nettoyage de vitres à ${city}`, quoteMessage = `Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes vitres à ${city}.`, photoDimensions = { width: 1280, height: 853 }, photo, areas, quoteCities = areas, featurePhotos, details, faqs, relatedLinks }: LocalGlassPageProps) {
   const origin = "https://www.vitres.online";
   const url = origin + path;
   const supplementaryLinks = serviceLinks.filter(link =>
-    !relatedLinks.some(local => local.href === link.href) && !illustratedServices.some(([href]) => href === link.href)
+    link.href !== path && !relatedLinks.some(local => local.href === link.href) && !illustratedServices.some(([href]) => href === link.href)
   );
-  const contact = "https://wa.me/212705540864?text=" + encodeURIComponent(`Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes vitres à ${city}.`);
+  const contact = "https://wa.me/212705540864?text=" + encodeURIComponent(quoteMessage);
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -82,12 +87,12 @@ export function LocalGlassPage({ city, path, title, description, intro, photo, a
           <a className={styles.textLink} href={reviews} target="_blank" rel="noreferrer">Lire les avis clients sur Google</a>
         </div>
         <figure className={styles.figure}>
-          <Image {...photo} className={styles.heroImage} width={1280} height={853} sizes="(max-width: 760px) 94vw, (max-width: 1200px) 48vw, 570px" loading="eager" fetchPriority="high" />
+          <Image {...photo} {...photoDimensions} className={styles.heroImage} sizes="(max-width: 760px) 94vw, (max-width: 1200px) 48vw, 570px" loading="eager" fetchPriority="high" />
           <figcaption>Illustration du service de nettoyage de vitres</figcaption>
         </figure>
       </div>
     </section>
-    <ServiceSection id="prestations" title={`Vos vitrages à ${city}`}>
+    <ServiceSection id="prestations" title={sectionTitle}>
       <p>Visuels d’illustration des prestations.</p>
       <div className={styles.localGrid}>
         {details.map((detail, index) => <article key={detail.title} className={styles.card}>
@@ -122,7 +127,7 @@ export function LocalGlassPage({ city, path, title, description, intro, photo, a
         </li>)}
       </ol>
     </ServiceSection>
-    <GlassQuoteForm cities={areas} defaultCity={city} title={`Prix d’un nettoyage de vitres à ${city}`} />
+    <GlassQuoteForm cities={quoteCities} defaultCity={city} title={quoteTitle} messageIntro={quoteMessage} />
     <ServiceSection id="zones" title="Zones d’intervention">
       <p>Les demandes à {areas.join(" et ")} sont étudiées selon votre quartier, l’accès et les disponibilités.</p>
       <ul className={styles.highlights}>{areas.map(area => <li key={area}>{area}</li>)}</ul>

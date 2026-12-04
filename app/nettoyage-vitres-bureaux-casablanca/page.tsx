@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SeoServicePage } from "../seo-page";
+import { LocalGlassPage } from "../nettoyage-vitres-casablanca/local-glass-page";
+import { visuals } from "../nettoyage-vitres-casablanca/visuals";
 
 const path = "/nettoyage-vitres-bureaux-casablanca";
 const title = "Nettoyage de vitres de bureaux à Casablanca | VITRIX";
@@ -14,25 +15,29 @@ export const metadata: Metadata = {
     title,
     description,
     url: path,
-    images: [{ url: "/clean-office-cafe-glass.webp", alt: "Cloisons vitrées et fenêtres d’un espace professionnel" }],
+    images: [{ url: visuals[3].src, alt: visuals[3].alt, width: 1280, height: 960 }],
   },
 };
 
 export default function Page() {
   return (
-    <SeoServicePage
-      eyebrow="BUREAUX, AGENCES & SIÈGES SOCIAUX"
+    <LocalGlassPage
+      city="Casablanca"
+      path={path}
+      description={description}
+      sectionTitle="Lavage des vitrages de bureaux et salles de réunion"
+      quoteTitle="Devis de nettoyage de vitres de bureaux"
+      quoteCities={["Casablanca"]}
+      photo={visuals[3]}
+      photoDimensions={{ width: 1280, height: 960 }}
+      featurePhotos={[visuals[3], visuals[5], visuals[0], visuals[6]]}
       title="Nettoyage de vitres de bureaux à Casablanca"
-      intro="VITRIX nettoie les cloisons vitrées, portes et fenêtres de bureaux, agences et sièges sociaux. Préparez un devis en précisant les étages, les vitrages concernés et les créneaux possibles."
-      image="/clean-office-cafe-glass.webp"
-      imageAlt="Vitrages d’un espace professionnel"
-      whatsappMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage des vitres de mes bureaux à Casablanca."
-      canonicalPath={path}
+      intro="VITRIX entretient les cloisons vitrées, portes et fenêtres des bureaux à Casablanca. Le lavage retire les traces de passage sur les séparations et les portes. Le périmètre et le créneau se définissent selon l’occupation des salles et les accès de l’immeuble."
+      quoteMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage des vitres de mes bureaux à Casablanca."
       relatedLinks={[
         { href: "/nettoyage-vitres-casablanca", label: "Nettoyage de vitres à Casablanca" },
         { href: "/nettoyage-vitrines-magasins-casablanca", label: "Lavage de vitrines de commerces" },
       ]}
-      benefits={["Cloisons et fenêtres", "Passages ponctuels ou réguliers", "Périmètre défini avec votre équipe"]}
       areas={["Sidi Maârouf", "Casanearshore", "Maarif", "Ain Sebaa", "Anfa", "Gauthier", "Casablanca"]}
       details={[
         {

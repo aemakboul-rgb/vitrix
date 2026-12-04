@@ -4,13 +4,13 @@ import type { FormEvent } from "react";
 import { MessageCircle } from "lucide-react";
 import styles from "./service.module.css";
 
-export function GlassQuoteForm({ cities, defaultCity = "", title = "Prix d’un nettoyage de vitres à Casablanca" }: { cities: string[]; defaultCity?: string; title?: string }) {
+export function GlassQuoteForm({ cities, defaultCity = "", title = "Prix d’un nettoyage de vitres à Casablanca", messageIntro = "Bonjour VITRIX, je souhaite un devis pour un nettoyage de vitres." }: { cities: string[]; defaultCity?: string; title?: string; messageIntro?: string }) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
     const details = String(fields.get("details") ?? "").trim();
     const message = [
-      "Bonjour VITRIX, je souhaite un devis pour un nettoyage de vitres.",
+      messageIntro,
       `Ville : ${fields.get("ville")}`,
       `Quartier : ${fields.get("quartier")}`,
       `Nom : ${fields.get("nom")}`,

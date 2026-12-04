@@ -91,72 +91,77 @@ type ServiceCard = {
   title: string;
   description: string;
   icon: LucideIcon;
-  photo?: { src: string; alt: string };
+  photo: { src: string; alt: string };
   links: { href: string; label: string }[];
 };
 
 const services: ServiceCard[] = [
   {
     title: "Nettoyage de vitres",
-    photo: { src: "/nettoyage-baie-vitree-villa-vitrix.webp", alt: "Technicien passant une raclette sur la baie vitrée d’une villa" },
+    photo: { src: "/services/nettoyage-vitres.webp", alt: "Raclette passée sur une grande fenêtre depuis un escabeau" },
     description: "Fenêtres, baies vitrées, cloisons et surfaces vitrées de logements ou de locaux professionnels.",
     icon: Store,
     links: [{ href: "/nettoyage-vitres-casablanca", label: "Découvrir le service" }],
   },
   {
     title: "Nettoyage de panneaux solaires",
-    photo: { src: "/service-panneaux-solaires.jpg", alt: "Rangées de panneaux photovoltaïques sur une toiture" },
+    photo: { src: "/services/nettoyage-panneaux-solaires.webp", alt: "Brosse de lavage rouge sur des modules photovoltaïques" },
     description: "Entretien des modules photovoltaïques selon leur état, leur nombre et les conditions d’accès.",
     icon: Sun,
     links: [{ href: "/nettoyage-panneaux-solaires-casablanca", label: "Découvrir le service" }],
   },
   {
     title: "Nettoyage de fin de chantier",
+    photo: { src: "/services/nettoyage-fin-chantier.webp", alt: "Monobrosse utilisée sur le sol d’un logement après travaux" },
     description: "Remise en propreté après travaux pour préparer un logement, une villa ou un local avant son utilisation.",
     icon: FileCheck2,
     links: [{ href: "#devis", label: "Demander un devis" }],
   },
   {
     title: "Grand ménage",
+    photo: { src: "/services/grand-menage.webp", alt: "Équipe nettoyant les vitrages, le salon et la terrasse d’une maison" },
     description: "Nettoyage approfondi ponctuel d’une maison, d’un appartement ou d’une villa selon les pièces prioritaires.",
     icon: Sparkles,
     links: [{ href: "#devis", label: "Demander un devis" }],
   },
   {
     title: "Canapés, tapis et moquettes",
+    photo: { src: "/services/nettoyage-canapes-tapis-moquettes.webp", alt: "Embout d’injection-extraction sur l’assise d’un canapé en tissu" },
     description: "Demande de nettoyage textile étudiée selon le type de support, ses dimensions et son état.",
     icon: GalleryVerticalEnd,
     links: [{ href: "#devis", label: "Demander un devis" }],
   },
   {
     title: "Nettoyage et entretien de villas",
+    photo: { src: "/services/nettoyage-entretien-villas.webp", alt: "Dépoussiérage du mobilier et aspiration du tapis dans un salon de villa" },
     description: "Entretien intérieur et besoins complémentaires d’une villa, avec périmètre défini avant l’intervention.",
     icon: House,
     links: [{ href: "#devis", label: "Demander un devis" }],
   },
   {
     title: "Mise à disposition de femmes de ménage",
-    photo: { src: "/femme-menage-vitrix.png", alt: "Professionnelle passant la serpillière dans un salon" },
+    photo: { src: "/services/femmes-de-menage.webp", alt: "Personne essuyant une table basse avec un chiffon en microfibre" },
     description: "Ménage à domicile ponctuel ou régulier pour maisons, appartements et villas.",
     icon: House,
     links: [{ href: "/femme-de-menage-casablanca", label: "Découvrir le service" }],
   },
   {
     title: "Entretien de bureaux et locaux professionnels",
+    photo: { src: "/services/entretien-bureaux-locaux-professionnels.webp", alt: "Équipe nettoyant un poste de travail, le sol et les cloisons d’un bureau" },
     description: "Passages planifiés selon les espaces, les tâches demandées et les contraintes de votre activité.",
     icon: RefreshCw,
     links: [{ href: "#devis", label: "Demander un devis" }],
   },
   {
     title: "Nettoyage de façades et Alucobond",
-    photo: { src: "/service-facades-alucobond.jpg", alt: "Façade commerciale en panneaux composites" },
+    photo: { src: "/services/nettoyage-facades-alucobond.webp", alt: "Nettoyage à la brosse d’une façade en panneaux composites depuis une nacelle" },
     description: "Entretien de façades commerciales, bardages et panneaux Alucobond selon le revêtement et l’accès.",
     icon: Building2,
     links: [{ href: "/nettoyage-facades-alucobond-casablanca", label: "Découvrir le service" }],
   },
   {
     title: "Vitrines et enseignes commerciales",
-    photo: { src: "/service-vitrines.jpg", alt: "Vitrines d’un local commercial" },
+    photo: { src: "/services/nettoyage-vitrines-enseignes-commerciales.webp", alt: "Lavage à la raclette d’une vitrine et brossage de l’enseigne d’un commerce" },
     description: "Nettoyage de vitrines, devantures, enseignes et logos pour magasins, showrooms et restaurants.",
     icon: ShoppingBag,
     links: [
@@ -366,22 +371,19 @@ export default function Home() {
           <div className="section-heading">
             <h2 id="services-title">Nos services de nettoyage</h2>
             <p>Des prestations ponctuelles ou régulières pour votre logement, votre commerce ou vos locaux professionnels.</p>
+            <small>Visuels d’illustration des services</small>
           </div>
           <div className="service-grid">
-            {services.map(({ title, description, icon: Icon, photo, links }) => (
+            {services.map(({ title, description, photo, links }) => (
               <article className="service-card" key={title}>
                 <div className="service-media">
-                  {photo ? (
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 599px) calc(100vw - 28px), (max-width: 1023px) 50vw, (max-width: 1200px) 33vw, 375px"
-                    />
-                  ) : (
-                    <Icon size={48} strokeWidth={1.35} aria-hidden="true" />
-                  )}
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 599px) calc(100vw - 28px), (max-width: 1023px) 50vw, (max-width: 1200px) 33vw, 375px"
+                  />
                 </div>
                 <div className="service-content">
                   <h3>{title}</h3>

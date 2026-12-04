@@ -58,9 +58,9 @@ test("priority pages expose service links, contact paths and forms in initial HT
   assert.match(home, /<select\b[^>]*name="city"[\s\S]*Mohammédia[\s\S]*Aïn Harrouda/i);
   assert.match(home, /https:\/\/maps\.app\.goo\.gl\/xduL87J6SuBMxeX58/);
   assert.match(home, /GTM-TSSNX4JW/);
-  for (const image of ["nettoyage-baie-vitree-villa-vitrix.webp", "service-panneaux-solaires.jpg", "service-facades-alucobond.jpg"]) {
+  for (const image of ["nettoyage-vitres.webp","nettoyage-panneaux-solaires.webp","nettoyage-fin-chantier.webp","grand-menage.webp","nettoyage-canapes-tapis-moquettes.webp","nettoyage-entretien-villas.webp","femmes-de-menage.webp","entretien-bureaux-locaux-professionnels.webp","nettoyage-facades-alucobond.webp","nettoyage-vitrines-enseignes-commerciales.webp"]) {
     const tag = [...home.matchAll(/<img\b[^>]*>/g)].map(([img]) => img).find((img) =>
-      img.includes("url=%2F" + image) && img.includes('loading="lazy"'),
+      img.includes("url=%2Fservices%2F" + image) && img.includes('loading="lazy"'),
     );
     assert.ok(tag?.match(/\bsrcset="[^"]+"/i) && tag.includes('sizes="'), "Responsive card missing: " + image);
   }

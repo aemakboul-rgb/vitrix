@@ -1,0 +1,68 @@
+.hero { padding-block: clamp(22px, 4vw, 54px); background: linear-gradient(110deg, white 45%, #eff8ff); }
+.hero h1 { margin: 12px 0 16px; font-size: clamp(32px, 4vw, 50px); line-height: 1.07; }
+.hero p, .section p { color: var(--muted); line-height: 1.65; }
+.breadcrumb { font-size: 14px; color: var(--muted); }
+.breadcrumb a, .textLink { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
+.textLink { display: inline-block; margin-top: 8px; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 16px 8px; }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 48px); align-items: center; }
+.heroImage { width: 100%; height: auto; border-radius: 20px; box-shadow: var(--shadow); }
+.section { padding-block: clamp(28px, 5vw, 64px); }
+.section:nth-of-type(even) { background: var(--surface); }
+.section h2 { margin: 0 0 20px; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; color: var(--navy-deep); font-weight: 750; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card, .highlights li, .faq details { border: 1px solid var(--line); background: white; border-radius: 14px; }
+.card { overflow: hidden; box-shadow: 0 8px 22px rgba(8, 43, 79, .06); }
+.cardBody { padding: 16px; }
+.cardBody h3 { margin: 0 0 8px; color: var(--navy); font-size: 18px; font-weight: 750; }
+.figure { margin: 0; min-width: 0; }
+.figure figcaption { padding: 8px 12px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.photo { display: block; position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface); }
+.photo img { object-fit: cover; }
+.gallery { margin-top: 18px; }
+.gallery .figure { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.gallery .photo { aspect-ratio: 3 / 4; }
+.gallery .photo img { object-fit: contain; }
+.gallery .photo:focus-visible { outline-offset: -4px; }
+.highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; }
+.highlights li { padding: 16px; list-style-position: inside; }
+ul.highlights li { display: flex; gap: 8px; align-items: center; }
+.highlights svg { flex: none; color: var(--blue); }
+.faq { display: grid; gap: 10px; }
+.faq summary { padding: 14px 16px; cursor: pointer; font-weight: 750; color: var(--navy); }
+.faq p { padding: 0 16px 14px; margin: 0; }
+.mobileMenu { display: none; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .2s ease, box-shadow .2s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .card, .gallery .figure { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes arrive { from { translate: 0 8px; opacity: .85; } to { translate: 0 0; opacity: 1; } }
+  }
+}
+
+@media (max-width: 1023px) {
+  .grid, .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .page { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .page :is(section, a, input, select, textarea, button) { scroll-margin-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .header { padding-block: 8px; min-height: 62px; align-items: center; }
+  .header :global(.home-nav), .header :global(.header-actions) { display: none; }
+  .mobileMenu { display: block; position: relative; }
+  .mobileMenu summary { display: flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; list-style: none; }
+  .mobileMenu summary::-webkit-details-marker { display: none; }
+  .mobileMenu nav { position: absolute; right: 0; top: calc(100% + 6px); min-width: 158px; padding: 4px; background: white; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+  .mobileMenu nav a { display: flex; align-items: center; min-height: 44px; padding-inline: 12px; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 599px) {
+  .grid, .highlights { grid-template-columns: minmax(0, 1fr); }
+  .actions .button { width: 100%; min-height: 44px; }
+}

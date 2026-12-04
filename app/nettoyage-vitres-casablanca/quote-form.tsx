@@ -24,7 +24,8 @@ export function GlassQuoteForm({ cities }: { cities: string[] }) {
     <section id="demande" className="section" aria-labelledby="devis-vitres">
       <div className="shell quote-grid">
         <div className="quote-copy">
-          <h2 id="devis-vitres">Votre devis de nettoyage de vitres</h2>
+          <h2 id="devis-vitres">Prix d’un nettoyage de vitres à Casablanca</h2>
+          <p>Le tarif dépend du nombre et des dimensions des vitrages, des faces à laver, de l’état du verre, de la hauteur, des accès et de la fréquence souhaitée.</p>
           <p>Indiquez où se trouvent les vitres. Vous pourrez ajouter des photos et envoyer votre demande dans WhatsApp.</p>
         </div>
         <form className="quote-form" method="post" onSubmit={submit}>

@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useState, type FormEvent } from "react";
+import type { FormEvent } from "react";
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -47,45 +47,6 @@ type CardItem = {
 type GoogleAdsWindow = Window & {
   gtag_report_conversion?: (url?: string) => boolean;
 };
-
-const heroServices = [
-  {
-    id: "menage",
-    tabTitle: "Ménage & entretien",
-    icon: House,
-    image: "/femme-menage-vitrix.png",
-    alt: "Professionnelle VITRIX réalisant un ménage dans une villa",
-    width: 1122,
-    height: 1402,
-  },
-  {
-    id: "vitrines",
-    tabTitle: "Vitres & vitrines",
-    icon: Store,
-    image: "/nettoyage-baie-vitree-villa-vitrix.webp",
-    alt: "Technicien VITRIX nettoyant la baie vitrée d’une villa",
-    width: 1254,
-    height: 1254,
-  },
-  {
-    id: "facades",
-    tabTitle: "Façades & enseignes",
-    icon: Building2,
-    image: "/service-facades-alucobond.jpg",
-    alt: "Nettoyage de façade alucobond et enseignes à Casablanca",
-    width: 1200,
-    height: 896,
-  },
-  {
-    id: "solaire",
-    tabTitle: "Panneaux solaires",
-    icon: Sun,
-    image: "/service-panneaux-solaires.jpg",
-    alt: "Nettoyage de panneaux solaires photovoltaïques à Casablanca",
-    width: 1200,
-    height: 896,
-  },
-];
 
 type ServiceCard = {
   title: string;
@@ -223,7 +184,6 @@ function Brand() {
 }
 
 export default function Home() {
-  const [activeHeroTab, setActiveHeroTab] = useState<number>(0);
 
   function handleQuoteSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -280,19 +240,12 @@ export default function Home() {
       <section className="hero section" aria-labelledby="hero-title">
         <div className="shell hero-grid">
           <div className="hero-copy">
-            <div className="badge">Particuliers • Professionnels • Casablanca et environs</div>
             <h1 id="hero-title">
               Entreprise de nettoyage professionnel <em>à Casablanca et ses environs</em>
             </h1>
             <p className="hero-lead">
               VITRIX accompagne les particuliers et les professionnels pour le ménage, l’entretien des locaux, la fin de chantier, les vitres, les façades et les panneaux solaires.
             </p>
-            <div className="hero-tags">
-              <a className="hero-tag" href="/femme-de-menage-casablanca"><House size={14} /> Ménage & villas</a>
-              <a className="hero-tag" href="#devis"><FileCheck2 size={14} /> Fin de chantier</a>
-              <a className="hero-tag" href="/nettoyage-vitres-casablanca"><Store size={14} /> Vitres & vitrines</a>
-              <a className="hero-tag highlight" href="/nettoyage-panneaux-solaires-casablanca"><Sun size={14} /> Panneaux solaires</a>
-            </div>
             <div className="hero-actions">
               <a
                 id="quote_click_hero"
@@ -311,58 +264,31 @@ export default function Home() {
                 <MessageCircle size={20} aria-hidden="true" />
                 Nous contacter sur WhatsApp
               </a>
-              <a
-                id="services_click_hero"
-                className="button button-secondary"
-                href="#nos-services"
-              >
-                Découvrir nos services
-              </a>
             </div>
+            <a id="services_click_hero" className="hero-services-link" href="#nos-services">
+              Découvrir nos services <span aria-hidden="true">↓</span>
+            </a>
             <a className="hero-reviews" href="https://maps.app.goo.gl/xduL87J6SuBMxeX58" target="_blank" rel="noreferrer">
               Lire les avis clients de VITRIX sur Google
             </a>
             <div className="trust-row" aria-label="Nos engagements">
               <span><Timer size={17} /> Créneau confirmé selon disponibilité</span>
-              <span><ShieldCheck size={17} /> Particuliers et professionnels</span>
               <span><Check size={17} /> Besoin ponctuel ou entretien régulier</span>
             </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="hero-tabs" role="tablist" aria-label="Choisir un service à afficher">
-              {heroServices.map((item, idx) => {
-                const TabIcon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeHeroTab === idx}
-                    className={`hero-tab-btn ${activeHeroTab === idx ? "active" : ""} ${item.id === "solaire" ? "tab-solaire" : ""}`}
-                    onClick={() => setActiveHeroTab(idx)}
-                  >
-                    <TabIcon size={15} />
-                    <span>{item.tabTitle}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="image-frame" data-service={heroServices[activeHeroTab].id}>
-              <Image
-                key={heroServices[activeHeroTab].image}
-                src={heroServices[activeHeroTab].image}
-                alt={heroServices[activeHeroTab].alt}
-                width={heroServices[activeHeroTab].width}
-                height={heroServices[activeHeroTab].height}
-                sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1200px) 50vw, 560px"
-                loading="eager"
-                fetchPriority={activeHeroTab === 0 ? "high" : "auto"}
-                decoding="async"
-              />
-            </div>
-          </div>
+          <figure className="hero-visual hero-illustration">
+            <Image
+              src="/entreprise-nettoyage-professionnel-vitrix.webp"
+              alt="Illustration d’une équipe de nettoyage avec raclette, aspirateur et chariot dans un salon"
+              width={1600}
+              height={900}
+              sizes="(max-width: 620px) calc(100vw - 28px), (max-width: 900px) 620px, (max-width: 1200px) 49vw, 570px"
+              loading="eager"
+              fetchPriority="high"
+            />
+            <figcaption>Illustration des services VITRIX</figcaption>
+          </figure>
         </div>
       </section>
 

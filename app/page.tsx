@@ -231,6 +231,22 @@ export default function Home() {
           <a href="#difference-title">Réalisations</a>
           <a href="#devis">Contact</a>
         </nav>
+        <details className="home-mobile-menu">
+          <summary>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            Menu
+          </summary>
+          <nav aria-label="Navigation mobile" onClick={(event) => {
+            if (event.target instanceof HTMLAnchorElement) event.currentTarget.closest("details")?.removeAttribute("open");
+          }}>
+            <a href="#top">Accueil</a>
+            <a href="#nos-services">Services</a>
+            <a href="#difference-title">Réalisations</a>
+            <a href="#devis">Contact</a>
+          </nav>
+        </details>
         <div className="header-actions">
           <a
             id="phone_click_header"

@@ -129,14 +129,14 @@ export default function Page() {
         <p>La même baie vitrée avant et après lavage, photographiée sous deux angles. La troisième photo montre le passage de la raclette en cours d’intervention.</p>
         <div className={`${styles.grid} ${styles.gallery}`}>
           <div className={styles.comparison} role="group" aria-label="Baie d’angle avant et après le lavage">
-            <ServiceImage photo={visuals[7]} caption="Traces visibles sur la baie d’angle" badge="Avant" enlarge />
-            <ServiceImage photo={visuals[8]} caption="La baie d’angle vue depuis le salon" badge="Après" enlarge />
+            <ServiceImage photo={visuals[7]} caption="Avant — traces visibles sur la baie d’angle" enlarge />
+            <ServiceImage photo={visuals[8]} caption="Après — la même baie vue depuis le salon" enlarge />
           </div>
           <ServiceImage photo={visuals[9]} caption="Passage de la raclette sur une baie depuis la terrasse" badge="En cours" enlarge />
         </div>
-        <div className={styles.actions}>
-          <a className="button button-secondary" href="https://www.instagram.com/vitrix.ma/reel/DcnJ9Eqslo5/" target="_blank" rel="noreferrer">Nettoyage de vitres en vidéo sur Instagram</a>
-          <a className="button button-secondary" href="https://www.instagram.com/vitrix.ma/reel/Ddr51OkMrsb/" target="_blank" rel="noreferrer">Autre intervention VITRIX sur Instagram</a>
+        <div className={styles.reels}>
+          <iframe src="https://www.instagram.com/reel/DcnJ9Eqslo5/embed/" title="Nettoyage de vitres VITRIX — vidéo Instagram" loading="lazy" allowFullScreen />
+          <iframe src="https://www.instagram.com/reel/Ddr51OkMrsb/embed/" title="Autre intervention VITRIX — vidéo Instagram" loading="lazy" allowFullScreen />
         </div>
       </ServiceSection>
       <ServiceSection id="intervention" title="Comment se déroule une intervention ?">

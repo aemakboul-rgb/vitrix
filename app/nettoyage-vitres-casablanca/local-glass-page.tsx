@@ -3,6 +3,16 @@ import { GlassQuoteForm } from "./quote-form";
 import { ServiceCTA, ServiceFAQ, ServiceLayout, ServiceSection, reviews } from "./service-layout";
 import styles from "./service.module.css";
 
+const serviceLinks = [
+  { href: "/conseils-nettoyage-casablanca", label: "Conseils et préparation du devis" },
+  { href: "/femme-de-menage-casablanca", label: "Femme de ménage à domicile" },
+  { href: "/nettoyage-facades-alucobond-casablanca", label: "Nettoyage de façades Alucobond" },
+  { href: "/nettoyage-panneaux-solaires-casablanca", label: "Nettoyage de panneaux solaires" },
+  { href: "/nettoyage-enseignes-magasins-casablanca", label: "Nettoyage d’enseignes" },
+  { href: "/nettoyage-vitrines-magasins-casablanca", label: "Nettoyage de vitrines" },
+  { href: "/nettoyage-vitres-bureaux-casablanca", label: "Nettoyage des vitres de bureaux" },
+];
+
 type LocalGlassPageProps = {
   city: string;
   path: string;
@@ -20,6 +30,7 @@ type LocalGlassPageProps = {
 export function LocalGlassPage({ city, path, title, description, intro, photo, areas, benefits, details, faqs, relatedLinks }: LocalGlassPageProps) {
   const origin = "https://www.vitres.online";
   const url = origin + path;
+  const supplementaryLinks = serviceLinks.filter(link => !relatedLinks.some(local => local.href === link.href));
   const contact = "https://wa.me/212705540864?text=" + encodeURIComponent(`Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes vitres à ${city}.`);
   const schema = {
     "@context": "https://schema.org",
@@ -64,6 +75,9 @@ export function LocalGlassPage({ city, path, title, description, intro, photo, a
       <ul>{relatedLinks.map(link => <li key={link.href}><a className={styles.textLink} href={link.href}>{link.label}</a></li>)}</ul>
     </ServiceSection>
     <ServiceFAQ items={faqs.map(({ q, a }) => [q, a])} />
+    <ServiceSection id="autres-services" title="Autres prestations et conseils VITRIX">
+      <ul>{supplementaryLinks.map(link => <li key={link.href}><a className={styles.textLink} href={link.href}>{link.label}</a></li>)}</ul>
+    </ServiceSection>
     <ServiceCTA contact={contact} />
   </ServiceLayout>;
 }

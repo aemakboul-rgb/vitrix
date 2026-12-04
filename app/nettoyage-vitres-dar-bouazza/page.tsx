@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SeoServicePage } from "../seo-page";
+import { LocalGlassPage } from "../nettoyage-vitres-casablanca/local-glass-page";
+import { visuals } from "../nettoyage-vitres-casablanca/visuals";
 
 const path = "/nettoyage-vitres-dar-bouazza";
 const title = "Nettoyage de vitres et baies à Dar Bouazza | VITRIX";
@@ -14,20 +15,15 @@ export const metadata: Metadata = {
     title,
     description,
     url: path,
-    images: [{ url: "/service-vitrines.jpg", alt: "Exemple de surface vitrée" }],
+    images: [{ url: visuals[2].src, alt: visuals[2].alt }],
   },
 };
 
 export default function Page() {
   return (
-    <SeoServicePage
-      eyebrow="DAR BOUAZZA & TAMARIS"
+    <LocalGlassPage city="Dar Bouazza" photo={visuals[2]} path={path} description={description}
       title="Nettoyage de vitres à Dar Bouazza"
       intro="VITRIX reçoit vos demandes pour le lavage de fenêtres, baies vitrées et vitrines à Dar Bouazza et Tamaris. Pour les vitrages exposés au bord de mer, signalez le sable ou les traces d’embruns dans votre demande."
-      image="/service-vitrines.jpg"
-      imageAlt="Exemple de vitrage pour la prestation de lavage"
-      whatsappMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage de vitres / baies à Dar Bouazza."
-      canonicalPath={path}
       relatedLinks={[
         { href: "/nettoyage-vitres-casablanca", label: "Prestations de nettoyage de vitres à Casablanca et alentours" },
         { href: "/nettoyage-vitres-restaurants-cafes-casablanca", label: "Nettoyage de vitrages de restaurants et cafés" },

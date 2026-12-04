@@ -3,7 +3,7 @@
 import type { FormEvent } from "react";
 import { MessageCircle } from "lucide-react";
 
-export function GlassQuoteForm({ cities }: { cities: string[] }) {
+export function GlassQuoteForm({ cities, defaultCity = "", title = "Prix d’un nettoyage de vitres à Casablanca" }: { cities: string[]; defaultCity?: string; title?: string }) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
@@ -24,14 +24,14 @@ export function GlassQuoteForm({ cities }: { cities: string[] }) {
     <section id="demande" className="section" aria-labelledby="devis-vitres">
       <div className="shell quote-grid">
         <div className="quote-copy">
-          <h2 id="devis-vitres">Prix d’un nettoyage de vitres à Casablanca</h2>
+          <h2 id="devis-vitres">{title}</h2>
           <p>Le tarif dépend du nombre et des dimensions des vitrages, des faces à laver, de l’état du verre, de la hauteur, des accès et de la fréquence souhaitée.</p>
           <p>Indiquez où se trouvent les vitres. Vous pourrez ajouter des photos et envoyer votre demande dans WhatsApp.</p>
         </div>
         <form className="quote-form" method="post" onSubmit={submit}>
           <div className="field-row">
             <label>Ville
-              <select name="ville" required defaultValue="" autoComplete="address-level2">
+              <select name="ville" required defaultValue={defaultCity} autoComplete="address-level2">
                 <option value="" disabled>Choisissez votre ville</option>
                 {cities.map(city => <option key={city}>{city}</option>)}
               </select>

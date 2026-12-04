@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SeoServicePage } from "../seo-page";
+import { LocalGlassPage } from "../nettoyage-vitres-casablanca/local-glass-page";
+import { visuals } from "../nettoyage-vitres-casablanca/visuals";
 
 const path = "/nettoyage-vitres-bouskoura";
 const title = "Nettoyage de vitres et baies à Bouskoura | VITRIX";
@@ -14,20 +15,15 @@ export const metadata: Metadata = {
     title,
     description,
     url: path,
-    images: [{ url: "/service-vitrines.jpg", alt: "Exemple de surface vitrée" }],
+    images: [{ url: visuals[1].src, alt: visuals[1].alt }],
   },
 };
 
 export default function Page() {
   return (
-    <SeoServicePage
-      eyebrow="BOUSKOURA & VILLE VERTE"
+    <LocalGlassPage city="Bouskoura" photo={visuals[1]} path={path} description={description}
       title="Nettoyage de vitres à Bouskoura"
       intro="Vous cherchez à faire nettoyer les fenêtres ou les grandes baies vitrées de votre villa à Bouskoura ? Indiquez votre résidence, notamment à Ville Verte, et l’accès aux vitrages pour préparer votre devis."
-      image="/service-vitrines.jpg"
-      imageAlt="Exemple de surface vitrée pour la prestation de lavage"
-      whatsappMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes fenêtres ou baies vitrées à Bouskoura."
-      canonicalPath={path}
       relatedLinks={[
         { href: "/nettoyage-vitres-casablanca", label: "Prestations de nettoyage de vitres à Casablanca et alentours" },
         { href: "/nettoyage-panneaux-solaires-casablanca", label: "Demander un devis pour des panneaux solaires" },

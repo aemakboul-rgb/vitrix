@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CalendarCheck, Check, ClipboardList, ShieldCheck } from "lucide-react";
 import { GlassQuoteForm } from "./quote-form";
-import { ServiceImage, ServiceLayout, ServiceSection, phone, reviews, whatsapp } from "./service-layout";
+import { ServiceCTA, ServiceFAQ, ServiceImage, ServiceLayout, ServiceSection, reviews, whatsapp } from "./service-layout";
 import { visuals } from "./visuals";
 import styles from "./service.module.css";
 
@@ -22,9 +22,8 @@ const features = [
   { title: "Fenêtres de maisons et appartements", text: "Précisez le nombre de fenêtres, les faces à laver et l’accès extérieur, notamment pour les châssis fixes.", photo: visuals[2] },
   { title: "Baies vitrées de villas", text: "Le devis tient compte des dimensions, des panneaux fixes ou coulissants et de l’accès depuis le jardin ou la terrasse.", photo: visuals[1], href: "/nettoyage-vitres-dar-bouazza", link: "Lavage de baies à Dar Bouazza" },
   { title: "Vitres et cloisons de bureaux", text: "Identifiez les portes vitrées, cloisons et fenêtres à traiter, puis indiquez les créneaux compatibles avec votre activité.", photo: visuals[3], href: "/nettoyage-vitres-bureaux-casablanca", link: "Nettoyage des vitres de bureaux" },
-  { title: "Vitrines et locaux professionnels", text: "Indiquez la largeur de la devanture, les portes vitrées et les horaires d’ouverture du commerce ou du cabinet.", photo: visuals[4], href: "/nettoyage-vitrines-magasins-casablanca", link: "Entretien des vitrines de magasins" },
+  { title: "Vitrines et locaux professionnels", text: "Le lavage des vitrines et des portes vitrées retire les traces de passage et les dépôts extérieurs. Le créneau tient compte des horaires d’ouverture.", photo: { src: "/services/nettoyage-vitrines-enseignes-commerciales.webp", alt: "Illustration du lavage d’une devanture vitrée" }, href: "/nettoyage-vitrines-magasins-casablanca", link: "Entretien des vitrines de magasins" },
   { title: "Vitrages difficiles d’accès", text: "Une perche peut convenir selon la hauteur, le dégagement au sol et la configuration. L’accès est évalué avant de confirmer la prestation.", photo: visuals[5] },
-  { title: "Entretien ponctuel ou régulier", text: "Un passage ponctuel répond à un besoin précis. Pour une vitrine ou des bureaux, convenez d’une fréquence selon l’exposition et l’usage.", href: "#demande", link: "Préciser la fréquence souhaitée" },
 ];
 
 const faq = [
@@ -81,10 +80,11 @@ function ServiceHero() {
 function ServiceFeatures() {
   return (
     <ServiceSection id="prestations" title="Nos prestations de nettoyage de vitres">
+      <p>Les visuels de cette section illustrent les prestations.</p>
       <div className={styles.grid}>
         {features.map(item => (
           <article key={item.title} className={styles.card}>
-            {item.photo && <ServiceImage photo={item.photo} caption="Illustration de la prestation" />}
+            <ServiceImage photo={item.photo} />
             <div className={styles.cardBody}>
               <h3>{item.title}</h3><p>{item.text}</p>
               {item.href && <a className={styles.textLink} href={item.href}>{item.link}</a>}
@@ -92,6 +92,11 @@ function ServiceFeatures() {
           </article>
         ))}
       </div>
+      <article className={`${styles.card} ${styles.cardBody} ${styles.frequency}`}>
+        <h3>Entretien ponctuel ou régulier</h3>
+        <p>Un passage ponctuel répond à un besoin précis. Pour une vitrine ou des bureaux, convenez d’une fréquence selon l’exposition et l’usage.</p>
+        <a className={styles.textLink} href="#demande">Préciser la fréquence souhaitée</a>
+      </article>
     </ServiceSection>
   );
 }
@@ -104,7 +109,7 @@ export default function Page() {
       <ServiceFeatures />
       <ServiceSection id="methodes" title="Notre matériel et nos méthodes">
         <div className={styles.split}>
-          <ServiceImage photo={visuals[6]} caption="Illustration du matériel de nettoyage de vitres" />
+          <ServiceImage photo={visuals[6]} caption="Illustration du matériel de nettoyage de vitres" sizes="(max-width: 760px) 94vw, (max-width: 1200px) 48vw, 560px" />
           <div>
             <p>Selon la surface et l’accès, le lavage intérieur ou extérieur peut associer mouilleur, raclette et microfibres. Une perche télescopique peut être utilisée pour certains vitrages hauts.</p>
             <p>Signalez les films, traitements ou dépôts particuliers. Le devis précise les faces concernées et, selon la prestation, le nettoyage des encadrements et des rails. Les finitions se concentrent sur les bords et les coulures.</p>
@@ -123,21 +128,23 @@ export default function Page() {
       <ServiceSection id="realisations" title="Nos réalisations de nettoyage de vitres">
         <p>La même baie vitrée avant et après lavage, photographiée sous deux angles. La troisième photo montre le passage de la raclette en cours d’intervention.</p>
         <div className={`${styles.grid} ${styles.gallery}`}>
-          <ServiceImage photo={visuals[7]} caption="Avant — traces visibles sur la baie d’angle" enlarge />
-          <ServiceImage photo={visuals[8]} caption="Après — la baie d’angle vue depuis le salon" enlarge />
-          <ServiceImage photo={visuals[9]} caption="Pendant — passage de la raclette sur la terrasse" enlarge />
+          <div className={styles.comparison} role="group" aria-label="Baie d’angle avant et après le lavage">
+            <ServiceImage photo={visuals[7]} caption="Traces visibles sur la baie d’angle" badge="Avant" enlarge />
+            <ServiceImage photo={visuals[8]} caption="La baie d’angle vue depuis le salon" badge="Après" enlarge />
+          </div>
+          <ServiceImage photo={visuals[9]} caption="Passage de la raclette sur une baie depuis la terrasse" badge="En cours" enlarge />
         </div>
         <div className={styles.actions}>
-          <a className="button button-secondary" href="https://www.instagram.com/vitrix.ma/reel/DcnJ9Eqslo5/" target="_blank" rel="noreferrer">Première vidéo sur Instagram</a>
-          <a className="button button-secondary" href="https://www.instagram.com/vitrix.ma/reel/Ddr51OkMrsb/" target="_blank" rel="noreferrer">Deuxième vidéo sur Instagram</a>
+          <a className="button button-secondary" href="https://www.instagram.com/vitrix.ma/reel/DcnJ9Eqslo5/" target="_blank" rel="noreferrer">Nettoyage de vitres en vidéo sur Instagram</a>
+          <a className="button button-secondary" href="https://www.instagram.com/vitrix.ma/reel/Ddr51OkMrsb/" target="_blank" rel="noreferrer">Autre intervention VITRIX sur Instagram</a>
         </div>
       </ServiceSection>
       <ServiceSection id="intervention" title="Comment se déroule une intervention ?">
-        <ol className={styles.highlights}>
-          <li>Décrivez votre besoin et joignez des photos si vous en avez.</li>
-          <li>Nous évaluons les surfaces, les dimensions et les accès.</li>
-          <li>Nous convenons du devis et du créneau avec vous.</li>
-          <li>L’équipe réalise le nettoyage convenu.</li>
+        <ol className={`${styles.highlights} ${styles.process}`}>
+          <li><ClipboardList aria-hidden="true" /><strong>Description du besoin</strong><p>Indiquez les surfaces et joignez des photos si vous en avez.</p></li>
+          <li><ShieldCheck aria-hidden="true" /><strong>Évaluation des vitrages et des accès</strong><p>Nous vérifions les dimensions, la hauteur et les accès.</p></li>
+          <li><CalendarCheck aria-hidden="true" /><strong>Validation du devis et du créneau</strong><p>Nous convenons avec vous du périmètre et de la date.</p></li>
+          <li><Check aria-hidden="true" /><strong>Réalisation de la prestation</strong><p>L’équipe lave les surfaces convenues.</p></li>
         </ol>
       </ServiceSection>
       <GlassQuoteForm cities={cities} />
@@ -152,11 +159,7 @@ export default function Page() {
         <p>Retrouvez les avis publiés par les clients sur la fiche Google de VITRIX.</p>
         <a className={styles.textLink} href={reviews} target="_blank" rel="noreferrer">Consulter la fiche Google</a>
       </ServiceSection>
-      <ServiceSection id="questions" title="Questions fréquentes sur le nettoyage de vitres">
-        <div className={styles.faq}>
-          {faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
-        </div>
-      </ServiceSection>
+      <ServiceFAQ items={faq.map(([q, a]) => [q, a])} />
       <ServiceSection id="autres-services" title="Découvrez également nos services">
         <div className={styles.grid}>
           {related.map(([href, label, src, alt]) => (
@@ -167,16 +170,7 @@ export default function Page() {
           ))}
         </div>
       </ServiceSection>
-      <section className="final-cta section">
-        <div className="shell final-inner">
-          <h2>Besoin d’un nettoyage professionnel de vos vitres ?</h2>
-          <div className={styles.actions}>
-            <a className="button button-white" href="#demande">Demander un devis</a>
-            <a className="button button-green" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>
-            <a className="button button-outline-white" href={phone}>Appeler</a>
-          </div>
-        </div>
-      </section>
+      <ServiceCTA />
     </ServiceLayout>
   );
 }

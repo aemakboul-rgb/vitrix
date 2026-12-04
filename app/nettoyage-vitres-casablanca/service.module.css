@@ -17,23 +17,35 @@
 .cardBody h3 { margin: 0 0 8px; color: var(--navy); font-size: 18px; font-weight: 750; }
 .figure { margin: 0; min-width: 0; }
 .figure figcaption { padding: 8px 12px; color: var(--muted); font-size: 13px; line-height: 1.5; }
-.photo { display: block; position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface); }
+.photo { display: block; position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 14px; background: var(--surface); }
+.card .photo { border-radius: 0; }
+.photoBadge { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 20px; color: white; background: var(--navy); font-size: 13px; font-weight: 750; }
+.frequency { margin-top: 16px; }
 .photo img { object-fit: cover; }
 .gallery { margin-top: 18px; }
 .gallery .figure { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .gallery .photo { aspect-ratio: 3 / 4; }
 .gallery .photo img { object-fit: contain; }
+.comparison { grid-column: span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; }
 .gallery .photo:focus-visible { outline-offset: -4px; }
 .highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; }
 .highlights li { padding: 16px; list-style-position: inside; }
 ul.highlights li { display: flex; gap: 8px; align-items: center; }
 .highlights svg { flex: none; color: var(--blue); }
+.process { counter-reset: step; }
+.process li { list-style: none; counter-increment: step; }
+.process li::before { content: counter(step, decimal-leading-zero); color: var(--navy); font-weight: 800; }
+.process svg { display: block; margin-block: 10px; }
 .faq { display: grid; gap: 10px; }
-.faq summary { padding: 14px 16px; cursor: pointer; font-weight: 750; color: var(--navy); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; padding: 14px 16px; cursor: pointer; font-weight: 750; color: var(--navy); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; width: 8px; height: 8px; flex: none; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.faq details[open] summary::after { transform: rotate(225deg); }
 .faq p { padding: 0 16px 14px; margin: 0; }
 .mobileMenu { display: none; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .faq summary::after { transition: transform .2s ease; }
   .card { transition: transform .2s ease, box-shadow .2s ease; }
   .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 }
@@ -64,5 +76,6 @@ ul.highlights li { display: flex; gap: 8px; align-items: center; }
 
 @media (max-width: 599px) {
   .grid, .highlights { grid-template-columns: minmax(0, 1fr); }
+  .comparison { grid-column: auto; gap: 8px; }
   .actions .button { width: 100%; min-height: 44px; }
 }

@@ -34,7 +34,7 @@ const glassCta = {
   quoteHref: service + "#demande",
 };
 
-export function ArticleLayout({ data, intro, contents, children, cta = glassCta }: { data: ArticleData; intro: string; contents?: Contents; children: ReactNode; cta?: typeof glassCta }) {
+export function ArticleLayout({ data, intro, contents, children, cta = glassCta }: { data: ArticleData; intro: string; contents?: Contents; children: ReactNode; cta?: typeof glassCta & { quoteLabel?: string } }) {
   const url = origin + data.path;
   const guide = "/conseils-nettoyage-casablanca";
   const breadcrumbs = [
@@ -78,7 +78,7 @@ export function ArticleLayout({ data, intro, contents, children, cta = glassCta 
           <h2 id="article-devis">{cta.heading}</h2>
           <div>
             <a className="button button-white" href={cta.serviceHref}>{cta.serviceLabel}</a>
-            <a className="button button-green" href={cta.quoteHref}>Demander un devis</a>
+            <a className="button button-green" href={cta.quoteHref}>{cta.quoteLabel ?? "Demander un devis"}</a>
           </div>
         </section>
       </article>

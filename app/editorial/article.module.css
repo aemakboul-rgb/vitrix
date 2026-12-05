@@ -1,0 +1,35 @@
+.article { width: min(860px, calc(100% - 32px)); margin: 0 auto; padding: clamp(24px, 5vw, 64px) 0; color: var(--navy); }
+.header, .body, .contents, .cta { max-width: 720px; margin-inline: auto; }
+.header nav { font-size: 14px; }
+.article a:not(:global(.button)) { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.header h1 { margin: 16px 0; font-size: clamp(29px, 5vw, 48px); line-height: 1.1; }
+.header p { font-size: clamp(16px, 2vw, 19px); line-height: 1.65; color: var(--muted); }
+.cover { margin: 24px 0; }
+.cover img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 35%; border-radius: 18px; }
+.cover figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.contents { padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.contents ul { margin: 8px 0 0; padding-left: 20px; }
+.contents li + li { margin-top: 8px; }
+.article h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; font-weight: 750; }
+.body section { margin-top: 32px; scroll-margin-top: 20px; }
+.body p { margin: 10px 0; line-height: 1.7; color: var(--muted); }
+.steps { display: grid; gap: 10px; padding: 0; margin-top: 16px; list-style: none; }
+.steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+.steps li > span { align-self: start; padding: 4px 8px; font-weight: 800; background: var(--blue-soft); border-radius: 6px; }
+.steps h3 { font-size: 17px; font-weight: 750; }
+.steps p { margin-bottom: 0; }
+.cta { margin-top: 32px; padding: clamp(16px, 4vw, 28px); border-radius: 16px; background: var(--navy); color: white; }
+.cta > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.header .date { font-size: 14px; }
+.portrait { width: min(100%, 380px); margin-inline: auto; }
+.portrait img { display: block; aspect-ratio: auto; height: auto; }
+.body h3 { margin-top: 16px; font-size: 18px; }
+.steps h3 { margin-top: 0; }
+.tip { margin-top: 16px; padding: 14px 18px; background: var(--blue-soft); border-radius: 12px; }
+.tip p { margin-bottom: 0; }
+.tableWrap { margin-top: 12px; }
+.table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.table th, .table td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.table th { background: var(--blue-soft); }
+.faq details { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.faq summary { cursor: pointer; font-weight: 650; }

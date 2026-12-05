@@ -71,5 +71,8 @@
   </url>
   <url>
     <loc>https://www.vitres.online/nettoyer-vitres-sans-traces</loc>
+    <image:image>
+      <image:loc>https://www.vitres.online/vitres-casablanca/baie-vitree-raclette.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

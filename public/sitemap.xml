@@ -47,9 +47,15 @@
   </url>
   <url>
     <loc>https://www.vitres.online/nettoyage-vitres-bouskoura</loc>
+    <image:image>
+      <image:loc>https://www.vitres.online/vitres-casablanca/baies-vitrees-villa-piscine.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vitres.online/nettoyage-vitres-dar-bouazza</loc>
+    <image:image>
+      <image:loc>https://www.vitres.online/vitres-casablanca/fenetre-maison.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.vitres.online/femme-de-menage-casablanca</loc>

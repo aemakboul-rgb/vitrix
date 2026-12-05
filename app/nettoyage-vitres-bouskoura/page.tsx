@@ -3,9 +3,9 @@ import { LocalGlassPage } from "../nettoyage-vitres-casablanca/local-glass-page"
 import { visuals } from "../nettoyage-vitres-casablanca/visuals";
 
 const path = "/nettoyage-vitres-bouskoura";
-const title = "Nettoyage de vitres et baies à Bouskoura | VITRIX";
+const title = "Nettoyage de vitres à Bouskoura et Ville Verte | VITRIX";
 const description =
-  "Lavage de fenêtres et grandes baies vitrées à Bouskoura, notamment à Ville Verte. Devis selon la surface, les faces et l’accès aux vitrages.";
+  "Lavage de vitres à Bouskoura et Ville Verte pour villas et résidences : grandes baies vitrées, fenêtres à l’étage et accès côté jardin. Demandez un devis.";
 
 export const metadata: Metadata = {
   title,
@@ -23,9 +23,10 @@ export default function Page() {
   return (
     <LocalGlassPage city="Bouskoura" photo={visuals[1]} path={path} description={description}
       title="Nettoyage de vitres à Bouskoura"
-      intro="VITRIX lave les fenêtres et les grandes baies vitrées des villas et résidences de Bouskoura, notamment à Ville Verte. Le lavage des faces accessibles améliore la transparence des vitrages donnant sur le jardin ou la terrasse. Le devis tient compte de la configuration de votre résidence."
+      intro="VITRIX lave les fenêtres et les grandes baies vitrées des villas et résidences de Bouskoura, notamment à Ville Verte. Le lavage des faces accessibles améliore la transparence des vitrages donnant sur le jardin ou la terrasse. Nous proposons un passage ponctuel ou un entretien régulier selon les vitrages à nettoyer et les accès disponibles."
       relatedLinks={[
         { href: "/nettoyage-vitres-casablanca", label: "Prestations de nettoyage de vitres à Casablanca et alentours" },
+        { href: "/nettoyer-vitres-sans-traces", label: "Conseils pour entretenir vos vitrages entre deux passages" },
         { href: "/nettoyage-panneaux-solaires-casablanca", label: "Demander un devis pour des panneaux solaires" },
       ]}
       featurePhotos={[visuals[1], visuals[5], visuals[2], visuals[6]]}
@@ -40,8 +41,8 @@ export default function Page() {
           text: "Pour les fenêtres hautes et les verrières, nous évaluons la possibilité d’un lavage à la perche depuis le sol. Une vue d’ensemble aide à repérer les obstacles.",
         },
         {
-          title: "Préparer l’accès à la résidence",
-          text: "Nous adaptons le passage à la configuration de la résidence, par exemple lorsque les baies sont accessibles depuis le jardin sans traverser le logement. Les consignes d’entrée se précisent avant le rendez-vous.",
+          title: "Lavage de vitres côté jardin",
+          text: "Pour les villas et résidences avec jardin, un accès extérieur indépendant peut faciliter le lavage des baies donnant sur la terrasse. Nous convenons à l’avance du chemin d’accès et des faces à traiter.",
         },
         {
           title: "Définir les surfaces à inclure",
@@ -50,7 +51,7 @@ export default function Page() {
       ]}
       faqs={[
         { q: "Lavez-vous les panneaux fixes et coulissants ?", a: "Oui, selon l’accès aux faces souhaitées. Précisez aussi si vous souhaitez inclure les rails." },
-        { q: "Comment préparer un passage dans une résidence ?", a: "Donnez le nom de la résidence et les éventuelles consignes d’entrée. Signalez les accès extérieurs indépendants." },
+        { q: "Pouvez-vous laver les fenêtres à l’étage depuis le jardin ?", a: "Cela dépend de la hauteur, du recul disponible et des obstacles au pied de la façade. Une photo prise depuis le sol aide à évaluer l’accès." },
         { q: "Puis-je prévoir un entretien régulier ?", a: "Oui, indiquez le rythme souhaité et les vitrages prioritaires. La fréquence peut être ajustée selon l’exposition." },
         {
           q: "Comment est calculé le devis pour les baies d’une villa à Bouskoura ?",

@@ -3,9 +3,9 @@ import { LocalGlassPage } from "../nettoyage-vitres-casablanca/local-glass-page"
 import { visuals } from "../nettoyage-vitres-casablanca/visuals";
 
 const path = "/nettoyage-vitres-dar-bouazza";
-const title = "Nettoyage de vitres et baies à Dar Bouazza | VITRIX";
+const title = "Nettoyage de vitres à Dar Bouazza et Tamaris | VITRIX";
 const description =
-  "Lavage de fenêtres, baies et vitrines à Dar Bouazza et Tamaris. Signalez les dépôts de sable et d’embruns, les surfaces et l’accès pour votre devis.";
+  "Lavage de vitres à Dar Bouazza et Tamaris : baies vitrées de villas, terrasses et vitrines de commerces exposées au sable et aux embruns. Demandez un devis.";
 
 export const metadata: Metadata = {
   title,
@@ -23,9 +23,10 @@ export default function Page() {
   return (
     <LocalGlassPage city="Dar Bouazza" photo={visuals[2]} path={path} description={description}
       title="Nettoyage de vitres à Dar Bouazza"
-      intro="À Dar Bouazza et Tamaris, VITRIX entretient les fenêtres, les baies côté terrasse et les vitrines de commerces. Le lavage aide à retirer les traces d’eau et les dépôts de sable ou d’embruns sur les vitrages exposés. Nous adaptons la prestation aux faces accessibles et à l’état du verre."
+      intro="À Dar Bouazza et Tamaris, VITRIX entretient les fenêtres, les baies côté terrasse et les vitrines de commerces. Le lavage aide à retirer les traces d’eau et les dépôts de sable ou d’embruns sur les vitrages exposés. Un passage ponctuel ou régulier permet de retrouver une vue dégagée depuis la villa ou une devanture plus lisible, selon l’exposition et les faces accessibles."
       relatedLinks={[
         { href: "/nettoyage-vitres-casablanca", label: "Prestations de nettoyage de vitres à Casablanca et alentours" },
+        { href: "/nettoyage-vitrines-magasins-casablanca", label: "Entretien des vitrines de magasins" },
         { href: "/nettoyage-vitres-restaurants-cafes-casablanca", label: "Nettoyage de vitrages de restaurants et cafés" },
       ]}
       featurePhotos={[visuals[2], visuals[1], { src: "/services/nettoyage-vitrines-enseignes-commerciales.webp", alt: "Illustration du lavage d’une devanture commerciale vitrée" }, visuals[5]]}
@@ -37,7 +38,7 @@ export default function Page() {
         },
         {
           title: "Grandes baies et accès côté terrasse",
-          text: "Le lavage des grandes baies dégage la vue depuis les pièces donnant sur la terrasse. Les surfaces à l’étage sont évaluées selon leur accès extérieur.",
+          text: "Le lavage intérieur et extérieur des baies de villas dégage la vue depuis les pièces qui ouvrent sur la terrasse. Pour les baies ou garde-corps vitrés en hauteur, nous évaluons les faces accessibles avant de confirmer la prestation.",
         },
         {
           title: "Vitrages de terrasses de cafés et restaurants",

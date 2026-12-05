@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "vitrix-self\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://www.vitres.online/:path*",
+      "permanent": true
+    }
+  ]
+}

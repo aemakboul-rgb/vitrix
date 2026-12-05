@@ -5,7 +5,7 @@ import { visuals } from "../nettoyage-vitres-casablanca/visuals";
 const path = "/nettoyage-vitres-bureaux-casablanca";
 const title = "Nettoyage de vitres de bureaux à Casablanca | VITRIX";
 const description =
-  "Lavage de fenêtres, baies et cloisons vitrées de bureaux à Casablanca. Devis ponctuel ou régulier selon la surface, l’accès et vos contraintes.";
+  "VITRIX, nettoyage de vitres de bureaux à Casablanca : fenêtres, cloisons vitrées et salles de réunion. Entretien ponctuel ou régulier, devis personnalisé.";
 
 export const metadata: Metadata = {
   title,
@@ -26,35 +26,38 @@ export default function Page() {
       path={path}
       description={description}
       sectionTitle="Lavage des vitrages de bureaux et salles de réunion"
-      quoteTitle="Devis de nettoyage de vitres de bureaux"
+      quoteTitle="Prix et devis pour le nettoyage de vitres de bureaux"
       quoteCities={["Casablanca"]}
       photo={visuals[3]}
       photoDimensions={{ width: 1280, height: 960 }}
-      featurePhotos={[visuals[3], visuals[5], visuals[0], visuals[6]]}
+      featurePhotos={[visuals[4], visuals[5], visuals[0], visuals[6]]}
       title="Nettoyage de vitres de bureaux à Casablanca"
-      intro="VITRIX entretient les cloisons vitrées, portes et fenêtres des bureaux à Casablanca. Le lavage retire les traces de passage sur les séparations et les portes. Le périmètre et le créneau se définissent selon l’occupation des salles et les accès de l’immeuble."
+      intro="VITRIX lave les fenêtres, portes et cloisons vitrées des bureaux et locaux professionnels à Casablanca. Le nettoyage retire les traces de passage sur les séparations et les portes des salles de réunion. Entreprises, syndics et gestionnaires d’immeubles peuvent demander un passage ponctuel ou un entretien régulier, pour un bureau ou plusieurs étages."
       quoteMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage des vitres de mes bureaux à Casablanca."
       relatedLinks={[
         { href: "/nettoyage-vitres-casablanca", label: "Nettoyage de vitres à Casablanca" },
         { href: "/nettoyage-vitrines-magasins-casablanca", label: "Lavage de vitrines de commerces" },
+        { href: "/nettoyage-vitres-restaurants-cafes-casablanca", label: "Nettoyage des vitrages de restaurants et cafés" },
+        { href: "/nettoyage-facades-alucobond-casablanca", label: "Nettoyage des façades en Alucobond" },
+        { href: "/nettoyer-vitres-sans-traces", label: "Guide pour entretenir les vitres sans traces" },
       ]}
-      areas={["Sidi Maârouf", "Casanearshore", "Maarif", "Ain Sebaa", "Anfa", "Gauthier", "Casablanca"]}
+      areas={["Sidi Maârouf", "Casanearshore", "Maârif", "Aïn Sebaâ", "Anfa", "Gauthier", "Casablanca"]}
       details={[
         {
           title: "Cloisons intérieures et salles de réunion",
-          text: "Comptez les cloisons, portes et panneaux vitrés accessibles des deux côtés. Signalez les films dépolis ou décoratifs et les zones occupées pendant la journée.",
+          text: "Le nettoyage des cloisons vitrées retire les traces de doigts sur les portes et séparations des salles de réunion. Le devis distingue les faces souhaitées et tient compte des films dépolis ou décoratifs.",
         },
         {
           title: "Fenêtres et baies extérieures",
-          text: "Indiquez l’étage, les fenêtres ouvrantes et les vitrages fixes. Une photo prise depuis un endroit sûr permet de distinguer les surfaces accessibles des vitrages à évaluer séparément.",
+          text: "Le lavage peut couvrir les faces intérieures et extérieures selon leur accessibilité. Précisez l’étage, les fenêtres ouvrantes, les panneaux fixes et les consignes de sécurité. Une photo prise depuis un endroit sûr aide à évaluer les vitrages difficiles d’accès.",
         },
         {
-          title: "Organisation du passage avec votre équipe",
-          text: "Précisez les périodes d’occupation des bureaux et les règles d’accès de l’immeuble. Pour plusieurs espaces, indiquez les étages et les salles prioritaires.",
+          title: "Organisation du passage par espace et par étage",
+          text: "Pour plusieurs étages, indiquez les salles prioritaires, leurs plages d’occupation et les accès communs. Précisez les règles d’accueil, les badges ou l’accompagnement requis pour convenir de l’ordre de passage.",
         },
         {
           title: "Informations à inclure dans le devis",
-          text: "Envoyez l’adresse du site, un nombre approximatif de vitrages ou quelques photos, les faces souhaitées et la fréquence. Mentionnez les contraintes de badge ou d’accueil si elles s’appliquent.",
+          text: "Envoyez l’adresse du site, le nombre approximatif de fenêtres et de cloisons par étage, quelques photos et les faces souhaitées. Les dimensions, l’accès et la fréquence aident à chiffrer le devis.",
         },
       ]}
       faqs={[
@@ -64,7 +67,11 @@ export default function Page() {
         },
         {
           q: "Pouvez-vous organiser un passage en dehors des heures de bureau ?",
-          a: "Indiquez les jours et les plages qui conviennent à votre entreprise. VITRIX vous confirme les possibilités selon le site et les disponibilités.",
+          a: "Indiquez les plages souhaitées, les heures d’ouverture de l’accueil et les salles à libérer. Les créneaux sont confirmés selon les accès et les disponibilités.",
+        },
+        {
+          q: "Que peut couvrir un contrat d’entretien régulier des vitrages ?",
+          a: "Le devis peut préciser les cloisons, portes et fenêtres à traiter, les faces à laver et la fréquence par zone ou étage. Les créneaux, le périmètre et les conditions d’accès sont définis avant tout engagement.",
         },
       ]}
     />

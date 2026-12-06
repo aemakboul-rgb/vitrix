@@ -1,0 +1,63 @@
+.section {
+  padding-block: clamp(36px, 6vw, 70px);
+  background: #f1f7fd;
+  border-block: 1px solid #dbe8f5;
+  scroll-margin-top: 16px;
+}
+.heading { max-width: 660px; margin-block-end: 22px; }
+.heading h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.16; letter-spacing: -.027em; }
+.heading p { color: #465d73; margin-top: 9px; line-height: 1.55; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(9px, 1.5vw, 16px); }
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(10px, 1.55vw, 18px);
+  border: 1px solid #d5e3f0;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 14px #1029430c;
+}
+.featured { border-color: #93bce5; background: #fff; }
+.icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #eaf4fd;
+  color: #07519b;
+}
+.featured .icon { color: #fff; background: #07519b; }
+.card h3 { font-size: clamp(14px, 1.4vw, 17px); line-height: 1.25; }
+.rate { margin-block: auto 0; padding-top: 12px; color: #102943; font-weight: 750; line-height: 1.2; }
+.rate span { display: block; font-size: 12px; font-weight: 650; color: #465d73; }
+.rate strong { font-size: clamp(18px, 1.9vw, 23px); color: #07519b; }
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 11px;
+  padding: 5px 7px;
+  border: 1px solid #aac6e2;
+  border-radius: 9px;
+  color: #0c4378;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.link:hover { background: #eaf4fd; }
+.featured .link { border-color: #07519b; background: #07519b; color: #fff; }
+.featured .link:hover { background: #063c73; }
+.section a:focus-visible, .footerLinks a:focus-visible, .navigation a:focus-visible { outline: 3px solid #1874cc; outline-offset: 3px; }
+.footerLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1120px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 349px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 901px) and (max-width: 1100px) { .navigation.navigation { gap: 11px; } }

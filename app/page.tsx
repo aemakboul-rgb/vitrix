@@ -28,6 +28,9 @@ import {
   Timer,
 } from "lucide-react";
 
+import { amountTtc, pricing } from "./prix-nettoyage-vitres-casablanca/options";
+import tariffStyles from "./home-tariffs.module.css";
+
 const PHONE_DISPLAY = "07 05 54 08 64";
 const PHONE_LINK = "+212705540864";
 const WHATSAPP_MESSAGE =
@@ -53,12 +56,14 @@ type ServiceCard = {
   description: string;
   icon: LucideIcon;
   photo: { src: string; alt: string };
+  tariff?: { fromTtc: number; href: string };
   links: { href: string; label: string }[];
 };
 
 const services: ServiceCard[] = [
   {
     title: "Nettoyage de vitres",
+    tariff: { fromTtc: pricing.base.essentiel, href: "/prix-nettoyage-vitres-casablanca" },
     photo: { src: "/services/nettoyage-vitres.webp", alt: "Raclette passée sur une grande fenêtre depuis un escabeau" },
     description: "Fenêtres, baies vitrées, cloisons et surfaces vitrées de logements ou de locaux professionnels.",
     icon: Store,
@@ -225,9 +230,10 @@ export default function Home() {
     <main id="top">
       <header className="topbar shell home-topbar">
         <Brand />
-        <nav className="home-nav" aria-label="Navigation principale">
+        <nav className={`home-nav ${tariffStyles.navigation}`} aria-label="Navigation principale">
           <a href="#top">Accueil</a>
           <a href="#nos-services">Services</a>
+          <a href="#tarifs">Tarifs</a>
           <a href="#difference-title">Réalisations</a>
           <a href="#devis">Contact</a>
         </nav>
@@ -243,6 +249,7 @@ export default function Home() {
           }}>
             <a href="#top">Accueil</a>
             <a href="#nos-services">Services</a>
+          <a href="#tarifs">Tarifs</a>
             <a href="#difference-title">Réalisations</a>
             <a href="#devis">Contact</a>
           </nav>
@@ -353,6 +360,27 @@ export default function Home() {
                     ))}
                   </div>
                 </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={tariffStyles.section} id="tarifs" aria-labelledby="tarifs-title">
+        <div className="shell">
+          <div className={tariffStyles.heading}>
+            <h2 id="tarifs-title">Nos tarifs de nettoyage à Casablanca</h2>
+            <p>Le montant du devis dépend des surfaces, de leur état et des conditions d’accès.</p>
+          </div>
+          <div className={tariffStyles.grid}>
+            {services.map(({ title, icon: Icon, tariff }) => (
+              <article key={title} className={tariff ? `${tariffStyles.card} ${tariffStyles.featured}` : tariffStyles.card}>
+                <div className={tariffStyles.icon}><Icon size={19} aria-hidden="true" /></div>
+                <h3>{title}</h3>
+                <p className={tariffStyles.rate}>{tariff ? <><span>À partir de</span> <strong>{amountTtc(tariff.fromTtc)}</strong></> : "Sur devis"}</p>
+                <a className={tariffStyles.link} href={tariff?.href ?? "#devis"} aria-label={tariff ? `Voir les tarifs – ${title}` : `Demander un devis – ${title}`}>
+                  {tariff ? "Voir les tarifs" : "Demander un devis"}
+                </a>
               </article>
             ))}
           </div>
@@ -643,7 +671,10 @@ export default function Home() {
         <div className="shell footer-inner">
           <Brand />
           <p>Entreprise de nettoyage pour particuliers et professionnels à Casablanca et dans les villes environnantes.</p>
-          <a href="/conseils-nettoyage-casablanca">Préparer un devis de nettoyage</a>
+          <nav className={tariffStyles.footerLinks} aria-label="Tarifs et devis">
+            <a href="#tarifs">Tarifs de nettoyage</a>
+            <a href="/conseils-nettoyage-casablanca">Préparer un devis de nettoyage</a>
+          </nav>
         </div>
       </footer>
 

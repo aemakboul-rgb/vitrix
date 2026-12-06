@@ -15,7 +15,7 @@ const path = "/nettoyage-vitres-domicile-casablanca";
 const main = "/nettoyage-vitres-casablanca";
 const tariffs = "/prix-nettoyage-vitres-casablanca";
 const title = "Nettoyage de vitres à domicile à Casablanca | VITRIX";
-const description = "VITRIX lave les fenêtres et baies vitrées des appartements, maisons et villas à Casablanca. Entretien des faces accessibles dès 290 DH TTC, devis gratuit.";
+const description = `VITRIX lave les fenêtres et baies vitrées des appartements, maisons et villas à Casablanca. Entretien des faces accessibles dès ${amountTtc(pricing.base.essentiel)}, devis gratuit.`;
 const cover = visuals[9];
 
 const areas = ["Casablanca", "Bouskoura", "Ville Verte", "Dar Bouazza", "Tamaris", "Nouaceur", "Médiouna", "Tit Mellil", "Mohammedia", "Aïn Harrouda"];
@@ -42,6 +42,8 @@ const faq = [
   ["Intervenez-vous à Bouskoura et Dar Bouazza ?", "Oui. VITRIX intervient notamment à Bouskoura, y compris Ville Verte, et à Dar Bouazza et Tamaris."],
   ["Nettoyez-vous les grandes baies vitrées ?", "Oui, selon le volume et l’accès. Précisez les panneaux fixes ou coulissants, les dimensions approximatives et les faces à laver."],
   ["Comment sont traitées les vitres en hauteur ?", `Un supplément de ${pricing.accessPercent.high} % est prévu quand le vitrage en hauteur reste accessible avec un matériel adapté. Les accès particulièrement difficiles nécessitent un devis personnalisé.`],
+  ["Comment sont traitées les traces de calcaire ?", `Les traces courantes sont traitées pendant l’entretien. En cas de calcaire important ou de vitres très sales, le barème prévoit un supplément de ${pricing.conditionPercent.dirty} %. Signalez les dépôts visibles sur les photos pour confirmer le devis.`],
+  ["Nettoyez-vous les vitres après travaux ?", "Oui, sur devis spécifique pour les dépôts de peinture, de ciment ou de colle. Précisez le type de résidu, l’état du vitrage et l’accès avant de convenir d’une intervention."],
   ["Proposez-vous un entretien régulier ?", `Oui. L’avantage peut aller jusqu’à ${pricing.potentialSavings.monthly} % en mensuel, ${pricing.potentialSavings.twice} % pour deux passages par mois et ${pricing.potentialSavings.weekly} % en hebdomadaire, selon le devis validé.`],
   ["Puis-je obtenir un devis à partir de photos ?", "Des photos prises depuis un endroit sûr permettent de commencer l’évaluation. Ajoutez votre quartier, les dimensions approximatives et les contraintes d’accès. VITRIX vous indique si un complément est nécessaire."],
   ["Le déplacement est-il inclus ?", `Il est inclus à Casablanca, Bouskoura, Dar Bouazza, Tamaris, Nouaceur, Médiouna et Tit Mellil. Mohammedia et Aïn Harrouda entraînent un supplément de ${amountTtc(pricing.travel.mohammedia)}. Les autres zones sont sur devis.`],
@@ -98,6 +100,14 @@ export default function Page() {
           <h3>{plan.name}</h3><p className={layout.price}><span>À partir de</span><strong>{pricing.base[plan.id]}</strong> DH TTC</p>
           <p>{plan.description}</p><a className="button button-primary" href={tariffs + "?formule=" + plan.id + "#demande"}>Estimer {plan.name}</a>
         </div></article>)}</div>
+        <div className={styles.rateTable}>
+          <table className={layout.tariffs}>
+            <caption>Prix de départ TTC pour l’entretien courant des vitrages accessibles</caption>
+            <thead><tr><th scope="col">Forfait résidentiel</th><th scope="col">À partir de</th></tr></thead>
+            <tbody>{residentialPlans.map(plan => <tr key={plan.id}><th scope="row">{plan.name}</th><td>{amountTtc(pricing.base[plan.id])}</td></tr>)}</tbody>
+          </table>
+          <p>Barème TTC validé le <time dateTime="2026-12-06">6 décembre 2026</time>. Montants à confirmer sur devis.</p>
+        </div>
         <p>Comparez les <a href={tariffs}>tarifs du nettoyage de vitres à Casablanca</a> et les conditions de chaque forfait.</p>
       </section>
 

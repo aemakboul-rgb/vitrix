@@ -10,3 +10,7 @@ a.whatsapp:hover, a.whatsapp:focus-visible { color: white; background: #0f643a; 
 a.whatsapp:focus-visible { outline: 3px solid #438de0; outline-offset: 3px; }
 @media (max-width: 950px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 540px) { .cards, .rhythms { grid-template-columns: minmax(0, 1fr); } }
+
+.rateTable { max-width: 700px; margin-top: 20px; padding: clamp(12px, 3vw, 22px); border: 1px solid #d6e4f1; border-radius: 16px; background: #f6faff; }
+.rateTable caption { font-weight: 700; }
+.rateTable p { font-size: 14px; }

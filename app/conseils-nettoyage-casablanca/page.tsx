@@ -1,4 +1,7 @@
-import { ArticleLayout, articleMetadata } from "../editorial/article-layout";
+import Image from "next/image";
+import { Building2, ClipboardList, House, MapPin, MessageCircle } from "lucide-react";
+import { amountTtc, plans, pricing } from "../prix-nettoyage-vitres-casablanca/options";
+import { ArticleLayout, ArticleSteps, articleMetadata } from "../editorial/article-layout";
 import styles from "../editorial/article.module.css";
 
 const data = {
@@ -29,6 +32,18 @@ const contents = [
   ["faq", "Questions fréquentes"],
 ] as const;
 
+const tariffs = "/prix-nettoyage-vitres-casablanca";
+const takeaways = [
+  "Envoyez la zone, les surfaces, les accès et des photos prises en sécurité.",
+  "Comparez les devis sur les mêmes tâches, les mêmes faces et le même nombre de passages.",
+  "Vérifiez le montant total et les éléments à confirmer avant de choisir un créneau.",
+] as const;
+const related = [
+  { href: "/nettoyer-vitres-sans-traces", title: "Nettoyer les vitres sans traces", description: "Matériel, technique à la raclette et erreurs courantes.", category: "Guide pratique" },
+  { href: "/nettoyage-vitres-casablanca", title: "Nettoyage professionnel des vitres", description: "Fenêtres, baies et vitrages accessibles de logements ou de locaux professionnels.", category: "Service" },
+  { href: tariffs, title: "Tarifs et calculateur vitres", description: "Six forfaits TTC et une estimation selon vos conditions.", category: "Tarifs" },
+] as const;
+
 const message = "Bonjour VITRIX, je souhaite un devis pour [prestation] à [ville, quartier]. Il s’agit de [type de lieu, surfaces ou pièces]. Je souhaite [un passage ponctuel ou une fréquence]. L’accès se fait par [étage, côté intérieur ou extérieur, contraintes]. Je peux joindre des photos et je suis disponible [créneaux]. Pouvez-vous préciser les tâches comprises et me dire si une visite est nécessaire ?";
 
 const faq = [
@@ -44,7 +59,7 @@ export const metadata = articleMetadata(data);
 
 export default function Page() {
   return (
-    <ArticleLayout data={data} contents={contents}
+    <ArticleLayout data={data} contents={contents} takeaways={takeaways} related={related} wideCover
       intro="Un devis de nettoyage se compare plus facilement quand chaque entreprise reçoit les mêmes informations. Ce guide vous aide à décrire les surfaces, les accès et le résultat attendu, puis à vérifier ce qui est compris avant de réserver."
       cta={{ heading: "Envoyer votre demande à VITRIX", serviceHref: "#message-whatsapp", serviceLabel: "Relire le modèle de message", quoteHref: "https://wa.me/212705540864?text=" + encodeURIComponent(message), quoteLabel: "Demander un devis sur WhatsApp" }}>
       <section id="preparer">
@@ -55,6 +70,11 @@ export default function Page() {
           <li>Dimensions approximatives, photos d’ensemble et détails des zones difficiles.</li>
           <li>Étage, accès, horaires possibles et passage ponctuel ou fréquence souhaitée.</li>
         </ul>
+        <ArticleSteps steps={[
+          ["Décrivez le lieu", "Indiquez le quartier et les surfaces ou pièces qui comptent le plus.", MapPin],
+          ["Précisez le périmètre", "Notez les faces à laver, la fréquence et les conditions d’accès.", ClipboardList],
+          ["Joignez les photos", "Prenez une vue d’ensemble et montrez les zones difficiles depuis un endroit sûr.", MessageCircle],
+        ]} />
       </section>
       <section id="devis-vitres">
         <h2>Comment préparer un devis de nettoyage de vitres</h2>
@@ -64,6 +84,10 @@ export default function Page() {
       <section id="fenetres-et-vitrines">
         <h2>Fenêtres, baies vitrées et vitrines commerciales</h2>
         <p>Pour des fenêtres et baies, distinguez les panneaux fixes des ouvrants. Pour une <a href="/nettoyage-vitrines-magasins-casablanca">vitrine de magasin</a>, comptez aussi les portes vitrées et indiquez vos heures d’ouverture. Pour des <a href="/nettoyage-vitres-bureaux-casablanca">cloisons de bureaux</a>, précisez les salles, étages et règles d’accès. En <a href="/nettoyage-vitres-restaurants-cafes-casablanca">restaurant ou café</a>, signalez les pare-vent, le mobilier et les heures de service.</p>
+        <figure className={styles.figure}>
+          <Image src="/vitres-casablanca/materiel-nettoyage-vitres.webp" width={1280} height={801} alt="Raclette, mouilleur et microfibres disposés près d’un vitrage" sizes="(max-width: 790px) calc(100vw - 32px), 810px" loading="lazy" />
+          <figcaption>Illustration du matériel de lavage des vitres.</figcaption>
+        </figure>
         <p>Pour les surfaces accessibles entre deux passages, consultez le <a href="/nettoyer-vitres-sans-traces">guide pour nettoyer les vitres sans traces</a>.</p>
       </section>
       <section id="acces">
@@ -73,6 +97,13 @@ export default function Page() {
       <section id="prix">
         <h2>Les critères qui influencent le prix</h2>
         <p>La quantité de travail, l’état des surfaces, l’accès et la fréquence influencent le prix. Une baie à laver sur deux faces avec des rails à nettoyer demande un périmètre différent d’un passage sur la face intérieure seule. Demandez comment les options et les tâches supplémentaires sont chiffrées. Pour les vitrages, vous pouvez aussi <a href="/prix-nettoyage-vitres-casablanca#forfaits">consulter les forfaits VITRIX</a> avant de comparer les périmètres.</p>
+        <div className={styles.rates}>
+          {plans.filter(plan => plan.id === "essentiel" || plan.id === "confort" || plan.id === "villa" || plan.id === "prestige").map(plan => {
+            const Icon = plan.id === "villa" || plan.id === "prestige" ? House : Building2;
+            return <article key={plan.id}><Icon size={22} aria-hidden="true" /><h3>{plan.name}</h3><p className={styles.ratePrice}>À partir de <strong>{amountTtc(pricing.base[plan.id])}</strong></p><p>{plan.description}</p></article>;
+          })}
+        </div>
+        <aside className={styles.tip}><strong>Prix de départ pour l’entretien courant</strong><p>Les montants TTC concernent les faces accessibles, selon le périmètre convenu. L’état du verre et l’accès peuvent modifier le devis.</p><a className="button button-primary" href={tariffs + "#demande"}>Estimer le prix de mon nettoyage</a></aside>
       </section>
       <section id="autres-prestations">
         <h2>Les informations utiles pour les autres prestations</h2>

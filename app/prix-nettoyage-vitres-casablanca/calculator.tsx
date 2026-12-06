@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Building2, Check, Grid2X2, House, MapPin, MessageCircle, RotateCw, Store } from "lucide-react";
 import { amountTtc, estimateTtc, fields, plans, pricing, quoteUrl, type Selection } from "./options";
 import styles from "./page.module.css";
@@ -16,6 +16,12 @@ function trackQuoteClick() {
 export function Calculator({ images }: { images: ReactNode[] }) {
   const [selection, setSelection] = useState<Selection>({ plan: "", zone: "casa", condition: "", access: "", frequency: "" });
   const [locality, setLocality] = useState("");
+  useEffect(() => {
+    const requestedPlan = new URLSearchParams(window.location.search).get("formule");
+    const plan = plans.find(option => option.id === requestedPlan);
+    if (plan) setSelection(previous => previous.plan ? previous : { ...previous, plan: plan.id });
+  }, []);
+
   const heading = useRef<HTMLHeadingElement>(null);
   const complete = fields.every(({ key }) => selection[key]) && (selection.zone !== "other" || locality.trim());
   const estimate = complete ? estimateTtc(selection) : null;

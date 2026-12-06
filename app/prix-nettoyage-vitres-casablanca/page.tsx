@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { ArrowRight, Camera, Check, ChevronRight, ClipboardCheck, MapPin, MessageCircle, RotateCw, Star } from "lucide-react";
 import { ServiceLayout, ServiceImage, ServiceFAQ, reviews, whatsapp } from "../nettoyage-vitres-casablanca/service-layout";
 import { visuals } from "../nettoyage-vitres-casablanca/visuals";
 import { Calculator } from "./calculator";
@@ -47,49 +49,68 @@ export default function Page() {
   return <ServiceLayout gallery={service + "#realisations"}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <div className={`shell ${styles.content}`}>
-      <section className={styles.hero}>
-        <nav aria-label="Fil d’Ariane"><a href="/">Accueil</a> / <a href={service}>Nettoyage de vitres</a> / <span aria-current="page">Prix et devis</span></nav>
-        <h1>Prix du nettoyage de vitres à Casablanca : tarifs et devis VITRIX</h1>
-        <p><strong>Des vitres impeccables. Un prix transparent.</strong></p>
-        <p>Découvrez nos forfaits de nettoyage professionnel pour appartements, villas, bureaux et commerces à Casablanca et ses environs. Obtenez une estimation personnalisée en quelques clics.</p>
-        <div className={styles.actions}><a className="button button-primary" href="#demande">Estimer mon tarif</a><a className="button button-green" href={whatsapp} target="_blank" rel="noreferrer">Demander un devis gratuit</a></div>
-        <p><a href={reviews} target="_blank" rel="noreferrer">Lire les avis Google sur VITRIX</a> · Matériel professionnel adapté à l’accès · Périmètre confirmé au devis</p>
-        <p>Conditions mises à jour le <time dateTime="2026-12-06">6 décembre 2026</time>.</p>
+      <nav className={styles.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><ChevronRight size={14} aria-hidden="true" /><a href={service}>Nettoyage de vitres</a><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">Prix et devis</span></nav>
+      <section className={styles.hero} aria-labelledby="pricing-title">
+        <div className={styles.heroCopy}>
+          <h1 id="pricing-title">Prix du nettoyage de vitres à Casablanca : tarifs et devis VITRIX</h1>
+          <p className={styles.tagline}>Des vitres impeccables. Un prix transparent.</p>
+          <p>Appartements, villas, bureaux et commerces à Casablanca et ses environs. Estimez le coût de votre entretien en quelques clics.</p>
+          <p className={styles.heroPrice}>À partir de <strong>{amountTtc(pricing.base.essentiel)}</strong></p>
+          <div className={styles.actions}><a className="button button-primary" href="#demande">Estimer mon tarif <ArrowRight size={18} aria-hidden="true" /></a><a className="button button-green" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" /> Demander un devis gratuit</a></div>
+          <ul className={styles.trust}><li><Star size={18} aria-hidden="true" /><a href={reviews} target="_blank" rel="noreferrer">Avis Google VITRIX</a></li><li><Check size={18} aria-hidden="true" />Matériel adapté à l’accès</li><li><ClipboardCheck size={18} aria-hidden="true" />Périmètre confirmé au devis</li></ul>
+        </div>
+        <figure className={styles.heroVisual}>
+          <div><Image src={visuals[9].src} alt={visuals[9].alt} fill preload sizes="(max-width: 760px) 90vw, 45vw" /></div>
+          <figcaption>Intervention VITRIX à la raclette sur une baie vitrée</figcaption>
+        </figure>
       </section>
-      <section className={styles.quote}>
-        <h2>Tarifs de départ TTC à Casablanca</h2>
+      <Calculator images={plans.map(plan => <ServiceImage key={plan.id} photo={visuals[plan.photo]} caption={plan.photo === 9 ? "Intervention VITRIX à la raclette" : "Illustration de la prestation"} />)} />
+      <section className={styles.tariffPanel}>
+        <div className={styles.sectionHeading}><h2>Tarifs de départ TTC à Casablanca</h2><p>Barème mis à jour le <time dateTime="2026-12-06">6 décembre 2026</time>.</p></div>
         <table className={styles.tariffs}><caption>Forfaits d’entretien courant des vitres accessibles</caption>
           <thead><tr><th scope="col">Formule</th><th scope="col">À partir de</th></tr></thead>
           <tbody>{plans.map(plan => <tr key={plan.id}><th scope="row">{plan.name}</th><td>{amountTtc(pricing.base[plan.id])}</td></tr>)}</tbody>
         </table>
         <p>Les prix s’appliquent sous réserve du volume et des conditions confirmés au devis. Aucune TVA supplémentaire n’est ajoutée à ces montants.</p>
       </section>
-      <Calculator images={plans.map(plan => <ServiceImage key={plan.id} photo={visuals[plan.photo]} caption={plan.photo === 9 ? "Intervention VITRIX à la raclette" : "Illustration de la prestation"} />)} />
       <section>
-        <h2>Ce qui détermine le prix d’un lavage de vitres</h2>
-        <ul>
-          <li><strong>Surfaces et volume.</strong> Précisez les panneaux, leurs dimensions et les faces à laver.</li>
-          <li><strong>État et hauteur.</strong> Le calcaire important ou un accès en hauteur peuvent modifier le devis. Le nettoyage après travaux est évalué séparément.</li>
-          <li><strong>Déplacement.</strong> Il est inclus dans sept zones, avec un supplément à Mohammedia et Aïn Harrouda. Les autres zones sont étudiées sur devis.</li>
-          <li><strong>Fréquence.</strong> Les passages mensuels, bimensuels ou hebdomadaires peuvent donner lieu à un avantage confirmé sur devis.</li>
-        </ul>
+        <div className={styles.sectionHeading}><h2>Ce qui détermine le prix d’un lavage de vitres</h2></div>
+        <div className={styles.infoGrid}>
+          <article><ClipboardCheck aria-hidden="true" /><h3>Surfaces et volume</h3><p>Précisez le nombre de panneaux, leurs dimensions et les faces à laver.</p></article>
+          <article><Check aria-hidden="true" /><h3>État et hauteur</h3><p>Le calcaire important ou un accès en hauteur peuvent modifier le devis. Les résidus après travaux sont évalués séparément.</p></article>
+          <article><MapPin aria-hidden="true" /><h3>Déplacement</h3><p>Inclus dans sept zones. Supplément de {amountTtc(pricing.travel.mohammedia)} à Mohammedia et Aïn Harrouda. Autres zones sur devis.</p></article>
+          <article><RotateCw aria-hidden="true" /><h3>Fréquence</h3><p>Les passages mensuels, deux fois par mois ou hebdomadaires peuvent donner lieu à un avantage confirmé au devis.</p></article>
+        </div>
       </section>
       <section>
-        <h2>Offres et contrats d’entretien</h2>
+        <div className={styles.sectionHeading}><h2>Offres et contrats d’entretien</h2></div>
         <dl className={styles.offers}>
-          <div><dt>VITRIX Découverte</dt><dd>Dès {amountTtc(pricing.base.essentiel)} pour un appartement.</dd></div>
-          <div><dt>VITRIX Villa</dt><dd>Dès {amountTtc(pricing.base.villa)} pour les vitrages accessibles d’une villa.</dd></div>
-          <div><dt>VITRIX Fidélité</dt><dd>Jusqu’à {pricing.potentialSavings.weekly} % d’économie selon le devis.</dd></div>
-          <div><dt>VITRIX Business</dt><dd>Contrats personnalisés pour bureaux et commerces.</dd></div>
+          <div><dt>VITRIX Découverte</dt><dd><strong>Dès {amountTtc(pricing.base.essentiel)}</strong>Premier entretien pour un appartement.</dd></div>
+          <div><dt>VITRIX Villa</dt><dd><strong>Dès {amountTtc(pricing.base.villa)}</strong>Entretien des vitrages accessibles d’une villa.</dd></div>
+          <div><dt>VITRIX Fidélité</dt><dd><strong>Jusqu’à {pricing.potentialSavings.weekly} %</strong>Économie selon la fréquence et le devis validé.</dd></div>
+          <div><dt>VITRIX Business</dt><dd><strong>Contrat personnalisé</strong>Passages adaptés aux bureaux et commerces.</dd></div>
         </dl>
-        <p>Demandez un devis groupé avec les autres services VITRIX pour obtenir un périmètre et un montant détaillés.</p>
+        <p>Vous pouvez demander un devis groupé avec les autres services VITRIX pour obtenir le détail des prestations et du montant.</p>
+      </section>
+      <section className={styles.proof}>
+        <div className={styles.sectionHeading}><h2>Pourquoi choisir VITRIX pour vos vitrages ?</h2><p>L’équipe adapte le matériel à l’accès et précise au devis les vitrages, les faces et le périmètre de l’entretien.</p></div>
+        <div className={styles.proofGrid}>
+          <article><Camera aria-hidden="true" /><h3>Des interventions en images</h3><p>Découvrez les photos avant et après d’une baie vitrée et le passage de la raclette.</p><a href={service + "#realisations"}>Voir les réalisations VITRIX <ArrowRight size={16} aria-hidden="true" /></a></article>
+          <article><Star aria-hidden="true" /><h3>Des avis consultables sur Google</h3><p>Retrouvez les avis et les coordonnées de VITRIX sur sa fiche Google.</p><a href={reviews} target="_blank" rel="noreferrer">Consulter les avis Google <ArrowRight size={16} aria-hidden="true" /></a></article>
+        </div>
       </section>
       <section>
-        <h2>Prestations et conseils VITRIX</h2>
-        <p>VITRIX intervient sur les <a href={service}>vitres à Casablanca</a>, <a href="/nettoyage-vitres-bouskoura">à Bouskoura</a> et <a href="/nettoyage-vitres-dar-bouazza">à Dar Bouazza</a>. Retrouvez les prestations pour <a href="/nettoyage-vitres-bureaux-casablanca">bureaux</a>, <a href="/nettoyage-vitrines-magasins-casablanca">vitrines de magasins</a> et <a href="/nettoyage-vitres-restaurants-cafes-casablanca">restaurants et cafés</a>.</p>
-        <p>Pour <a href="/conseils-nettoyage-casablanca">préparer et comparer un devis</a> ou <a href="/nettoyer-vitres-sans-traces">nettoyer des vitres accessibles sans traces</a>, consultez les guides VITRIX.</p>
+        <div className={styles.sectionHeading}><h2>Prestations et conseils VITRIX</h2></div>
+        <div className={styles.related}>
+          {[
+            [service, "Vitres à Casablanca"], ["/nettoyage-vitres-bouskoura", "Vitres à Bouskoura"], ["/nettoyage-vitres-dar-bouazza", "Vitres à Dar Bouazza"],
+            ["/nettoyage-vitres-bureaux-casablanca", "Vitres de bureaux"], ["/nettoyage-vitrines-magasins-casablanca", "Vitrines de magasins"], ["/nettoyage-vitres-restaurants-cafes-casablanca", "Restaurants et cafés"],
+            ["/conseils-nettoyage-casablanca", "Préparer et comparer un devis"], ["/nettoyer-vitres-sans-traces", "Nettoyer des vitres accessibles sans traces"],
+          ].map(([href, label]) => <a href={href} key={href}>{label}<ArrowRight size={17} aria-hidden="true" /></a>)}
+        </div>
       </section>
     </div>
     <ServiceFAQ items={faq} />
+    <section className={`shell ${styles.final}`}><h2>Un devis adapté à vos vitrages</h2><p>Choisissez votre formule ou envoyez quelques photos prises depuis un endroit sûr.</p><div className={styles.actions}><a className="button button-white" href="#demande">Estimer mon tarif</a><a className="button button-green" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden="true" /> Demander un devis sur WhatsApp</a></div></section>
   </ServiceLayout>;
 }

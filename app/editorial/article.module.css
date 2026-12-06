@@ -95,3 +95,5 @@
   .related > div { grid-template-columns: minmax(0, 1fr); }
   .cta :global(.button) { width: 100%; }
 }
+/* Avoid turning the body into a scroll container on editorial pages. */
+:global(body):has(.article) { overflow-x: clip; }

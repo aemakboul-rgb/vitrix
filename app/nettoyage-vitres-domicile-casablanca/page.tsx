@@ -50,7 +50,7 @@ const faq = [
 ] as const;
 
 export const metadata: Metadata = {
-  title, description, alternates: { canonical: origin + path }, robots: { index: false, follow: true },
+  title, description, alternates: { canonical: origin + path }, robots: { index: true, follow: true },
   openGraph: { title, description, url: origin + path, images: [{ url: origin + cover.src, alt: cover.alt, width: 774, height: 1450 }] },
 };
 

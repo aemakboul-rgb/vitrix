@@ -25,6 +25,7 @@ export default function Page() {
       title="Nettoyage de vitres à Bouskoura"
       intro="VITRIX lave les fenêtres et les grandes baies vitrées des villas et résidences de Bouskoura, notamment à Ville Verte. Le lavage des faces accessibles améliore la transparence des vitrages donnant sur le jardin ou la terrasse. Nous proposons un passage ponctuel ou un entretien régulier selon les vitrages à nettoyer et les accès disponibles."
       relatedLinks={[
+        { href: "/nettoyage-vitres-domicile-casablanca", label: "Nettoyage des fenêtres et baies de votre logement" },
         { href: "/prix-nettoyage-vitres-casablanca#forfaits", label: "Consulter les forfaits de nettoyage de vitres pour Bouskoura" },
         { href: "/nettoyage-vitres-casablanca", label: "Prestations de nettoyage de vitres à Casablanca et alentours" },
         { href: "/nettoyer-vitres-sans-traces", label: "Conseils pour entretenir vos vitrages entre deux passages" },

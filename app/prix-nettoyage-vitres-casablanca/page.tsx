@@ -109,7 +109,7 @@ export default function Page() {
         <div className={styles.sectionHeading}><h2>Prestations et conseils VITRIX</h2></div>
         <div className={styles.related}>
           {[
-            [service, "Vitres à Casablanca"], ["/nettoyage-vitres-bouskoura", "Vitres à Bouskoura"], ["/nettoyage-vitres-dar-bouazza", "Vitres à Dar Bouazza"],
+            [service, "Vitres à Casablanca"], ["/nettoyage-vitres-domicile-casablanca", "Lavage de vitres à domicile"], ["/nettoyage-vitres-bouskoura", "Vitres à Bouskoura"], ["/nettoyage-vitres-dar-bouazza", "Vitres à Dar Bouazza"],
             ["/nettoyage-vitres-bureaux-casablanca", "Vitres de bureaux"], ["/nettoyage-vitrines-magasins-casablanca", "Vitrines de magasins"], ["/nettoyage-vitres-restaurants-cafes-casablanca", "Restaurants et cafés"],
             ["/conseils-nettoyage-casablanca", "Préparer et comparer un devis"], ["/nettoyer-vitres-sans-traces", "Nettoyer des vitres accessibles sans traces"],
           ].map(([href, label]) => <a href={href} key={href}>{label}<ArrowRight size={17} aria-hidden="true" /></a>)}

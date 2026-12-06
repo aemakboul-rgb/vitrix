@@ -113,6 +113,7 @@ export default function Page() {
           <div>
             <p>Le lavage intérieur et extérieur peut être demandé dans le même devis. Selon le verre et l’accès, le nettoyage peut associer mouilleur, raclette et microfibres. Pour les vitrages hauts, l’accès est évalué avant de confirmer la méthode.</p>
             <p>Le devis précise les faces, les encadrements et les rails à inclure. Signalez les films et traitements du verre ainsi que les dépôts particuliers. Pour comparer les forfaits TTC, consultez le <a href="/prix-nettoyage-vitres-casablanca">prix du nettoyage de vitres à Casablanca</a>.</p>
+            <p>Pour les fenêtres et baies de votre appartement ou villa, découvrez le <a href="/nettoyage-vitres-domicile-casablanca">nettoyage de vitres à domicile à Casablanca</a>.</p>
             <h3>Vitrages après travaux</h3>
             <p>Si les vitres portent des traces de peinture, de colle ou de ciment, indiquez la nature et l’étendue des résidus. Des photos prises depuis un endroit sûr aident à évaluer le verre et à confirmer ce qui peut être traité.</p>
             <a className={styles.textLink} href="/nettoyer-vitres-sans-traces">Comment laver une vitre sans laisser de traces</a>

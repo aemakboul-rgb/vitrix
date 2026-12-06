@@ -88,6 +88,7 @@ export default function Page() {
           <Image src="/vitres-casablanca/materiel-nettoyage-vitres.webp" width={1280} height={801} alt="Raclette, mouilleur et microfibres disposés près d’un vitrage" sizes="(max-width: 790px) calc(100vw - 32px), 810px" loading="lazy" />
           <figcaption>Illustration du matériel de lavage des vitres.</figcaption>
         </figure>
+        <p>Pour un logement, vérifiez aussi les conditions du <a href="/nettoyage-vitres-domicile-casablanca">nettoyage des vitres à domicile</a>, notamment pour les baies et les fenêtres en hauteur.</p>
         <p>Pour les surfaces accessibles entre deux passages, consultez le <a href="/nettoyer-vitres-sans-traces">guide pour nettoyer les vitres sans traces</a>.</p>
       </section>
       <section id="acces">

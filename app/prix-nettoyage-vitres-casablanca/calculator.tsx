@@ -14,7 +14,7 @@ function trackQuoteClick() {
 }
 
 export function Calculator({ images }: { images: ReactNode[] }) {
-  const [selection, setSelection] = useState<Selection>({ plan: "", zone: "", condition: "", access: "", frequency: "" });
+  const [selection, setSelection] = useState<Selection>({ plan: "", zone: "casa", condition: "", access: "", frequency: "" });
   const [locality, setLocality] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const complete = fields.every(({ key }) => selection[key]) && (selection.zone !== "other" || locality.trim());
@@ -28,7 +28,7 @@ export function Calculator({ images }: { images: ReactNode[] }) {
     <section id="forfaits" aria-labelledby="forfaits-title">
       <div className={styles.sectionHeading}><h2 id="forfaits-title">Choisissez votre formule</h2>
         <p>Six forfaits pour l’entretien courant des vitrages accessibles, selon le périmètre confirmé au devis.</p></div>
-      <div className={styles.grid}>{plans.map((plan, index) => <article className={styles.card} key={plan.id}>
+      <div className={styles.grid}>{plans.map((plan, index) => <article className={styles.card} id={`formule-${plan.id}`} key={plan.id}>
         {images[index]}
         <div className={styles.cardBody}>
           <h3>{plan.name}</h3>
@@ -49,7 +49,7 @@ export function Calculator({ images }: { images: ReactNode[] }) {
         <p>Renseignez les cinq étapes pour obtenir une estimation TTC ou préparer un devis personnalisé.</p>
       </div>
       <div className={styles.calculatorGrid}>
-        <div className={styles.fields}>{fields.map(({ key, title, options }, index) => <fieldset key={key}>
+        <div className={styles.fields}>{fields.map(({ key, title, options }, index) => <fieldset key={key} id={key === "frequency" ? "tarif-frequence" : undefined}>
           <legend><span>{index + 1}</span> {title}</legend>
           {key === "zone" ? <div className={styles.city}>
             <label htmlFor="tarif-zone">Ville ou zone d’intervention</label>

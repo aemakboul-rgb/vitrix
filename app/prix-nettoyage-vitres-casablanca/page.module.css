@@ -111,3 +111,13 @@
   .card:hover { box-shadow: 0 10px 28px #14395521; }
   .choice:hover, .related a:hover { background-color: var(--soft); }
 }
+
+.card[id], .fields fieldset { scroll-margin-top: 24px; }
+.offers > div { display: flex; flex-direction: column; }
+.offers dd { display: flex; flex: 1; flex-direction: column; }
+.offers a { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; margin-top: auto; padding-block: 12px 2px; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.offers a svg { flex-shrink: 0; }
+.comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); max-width: 800px; margin: 0 auto 18px; }
+.comparison figure { min-width: 0; }
+.comparison figure > a { aspect-ratio: 4 / 5; }
+.comparison img { object-position: center 58%; }

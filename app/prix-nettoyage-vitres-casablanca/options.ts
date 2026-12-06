@@ -1,10 +1,10 @@
 export const plans = [
-  { id: "essentiel", name: "Appartement Essentiel", description: "Fenêtres d’un appartement, pour un entretien courant.", photo: 2 },
-  { id: "confort", name: "Appartement Confort", description: "Appartement avec plusieurs fenêtres ou une baie vitrée.", photo: 0 },
-  { id: "villa", name: "Villa Confort", description: "Fenêtres et baies accessibles d’une villa.", photo: 1 },
-  { id: "prestige", name: "Villa Prestige", description: "Villa avec plusieurs grandes surfaces vitrées.", photo: 9 },
-  { id: "bureau", name: "Bureau Pro", description: "Fenêtres et cloisons vitrées de locaux professionnels.", photo: 3 },
-  { id: "vitrine", name: "Vitrine Business", description: "Vitrine et portes vitrées de magasin.", photo: 4 },
+  { id: "essentiel", name: "Appartement Essentiel", description: "Lavage courant des fenêtres accessibles d’un appartement.", photo: 2 },
+  { id: "confort", name: "Appartement Confort", description: "Pour un appartement avec plusieurs fenêtres ou une baie donnant sur le balcon.", photo: 0 },
+  { id: "villa", name: "Villa Confort", description: "Entretien intérieur et extérieur des fenêtres et baies accessibles d’une villa.", photo: 1 },
+  { id: "prestige", name: "Villa Prestige", description: "Pour une villa avec de grandes baies ou plusieurs pièces vitrées, selon le volume.", photo: 9 },
+  { id: "bureau", name: "Bureau Pro", description: "Pour les fenêtres, portes vitrées et cloisons accessibles de vos bureaux.", photo: 3 },
+  { id: "vitrine", name: "Vitrine Business", description: "Entretien de la devanture et des portes vitrées accessibles d’un commerce.", photo: 4 },
 ] as const;
 
 export const pricing = {

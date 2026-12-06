@@ -37,6 +37,7 @@ export default function Page() {
       intro="VITRIX lave les vitrines, portes d’entrée, baies de salle et pare-vent vitrés des restaurants, cafés et brasseries à Casablanca. L’entretien ponctuel ou régulier vise les faces accessibles, à l’intérieur comme à l’extérieur, selon l’agencement de la salle, de la terrasse et les heures de service."
       quoteMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage des vitres de mon restaurant / café à Casablanca."
       relatedLinks={[
+        { href: "/prix-nettoyage-vitres-casablanca#forfaits", label: "Voir nos tarifs de nettoyage de vitres" },
         { href: "/nettoyage-vitres-casablanca", label: "Toutes les prestations de nettoyage de vitres à Casablanca" },
         { href: "/nettoyage-vitrines-magasins-casablanca", label: "Lavage de vitrines de boutiques et showrooms" },
         { href: "/nettoyage-vitres-bureaux-casablanca", label: "Entretien des vitres et cloisons de bureaux" },

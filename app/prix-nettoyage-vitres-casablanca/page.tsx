@@ -17,7 +17,7 @@ const description = "Comparez les formules VITRIX pour appartements, villas, bur
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: origin + path },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   openGraph: { title, description, url: origin + path },
 };
 

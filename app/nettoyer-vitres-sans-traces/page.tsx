@@ -13,7 +13,7 @@ const data = {
     height: 1450,
   },
   imageCaption: "Passage de la raclette lors d’une intervention VITRIX.",
-  dateModified: "2026-12-05",
+  dateModified: "2026-12-06",
 };
 
 const contents = [
@@ -94,7 +94,7 @@ export default function Page() {
       </section>
       <section id="professionnel">
         <h2>Quand faire appel à une entreprise professionnelle</h2>
-        <p>Faites évaluer les vitrages fixes à l’étage, les faces extérieures inaccessibles ou les dépôts persistants sur un support fragile. Pour un devis, indiquez le nombre de panneaux, les faces à traiter et l’accès. Une photo prise depuis le sol aide à situer la difficulté.</p>
+        <p>Faites évaluer les vitrages fixes à l’étage, les faces extérieures inaccessibles ou les dépôts persistants sur un support fragile. Pour un devis, indiquez le nombre de panneaux, les faces à traiter et l’accès. Une photo prise depuis le sol aide à situer la difficulté. Renseignez les conditions d’accès pour <a href="/prix-nettoyage-vitres-casablanca#demande">estimer le prix de votre nettoyage</a>.</p>
         <p>Consultez nos interventions de <a href="/nettoyage-vitres-casablanca">nettoyage de vitres à Casablanca</a>, <a href="/nettoyage-vitres-bouskoura">à Bouskoura</a> et <a href="/nettoyage-vitres-dar-bouazza">à Dar Bouazza</a>, ou revenez au <a href="/conseils-nettoyage-casablanca">guide de préparation d’un devis de nettoyage</a>.</p>
       </section>
       <section id="faq" className={styles.faq}>

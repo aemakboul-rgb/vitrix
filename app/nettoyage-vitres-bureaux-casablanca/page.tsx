@@ -35,6 +35,7 @@ export default function Page() {
       intro="VITRIX lave les fenêtres, portes et cloisons vitrées des bureaux et locaux professionnels à Casablanca. Le nettoyage retire les traces de passage sur les séparations et les portes des salles de réunion. Entreprises, syndics et gestionnaires d’immeubles peuvent demander un passage ponctuel ou un entretien régulier, pour un bureau ou plusieurs étages."
       quoteMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage des vitres de mes bureaux à Casablanca."
       relatedLinks={[
+        { href: "/prix-nettoyage-vitres-casablanca#demande", label: "Calculer une estimation pour les vitrages de vos bureaux" },
         { href: "/nettoyage-vitres-casablanca", label: "Nettoyage de vitres à Casablanca" },
         { href: "/nettoyage-vitrines-magasins-casablanca", label: "Lavage de vitrines de commerces" },
         { href: "/nettoyage-vitres-restaurants-cafes-casablanca", label: "Nettoyage des vitrages de restaurants et cafés" },

@@ -13,7 +13,7 @@ const data = {
     height: 1450,
   },
   imageCaption: "Baie vitrée après le lavage, photographiée lors d’une intervention VITRIX.",
-  dateModified: "2026-12-05",
+  dateModified: "2026-12-06",
 };
 
 const contents = [
@@ -72,7 +72,7 @@ export default function Page() {
       </section>
       <section id="prix">
         <h2>Les critères qui influencent le prix</h2>
-        <p>La quantité de travail, l’état des surfaces, l’accès et la fréquence influencent le prix. Une baie à laver sur deux faces avec des rails à nettoyer demande un périmètre différent d’un passage sur la face intérieure seule. Demandez comment les options et les tâches supplémentaires sont chiffrées.</p>
+        <p>La quantité de travail, l’état des surfaces, l’accès et la fréquence influencent le prix. Une baie à laver sur deux faces avec des rails à nettoyer demande un périmètre différent d’un passage sur la face intérieure seule. Demandez comment les options et les tâches supplémentaires sont chiffrées. Pour les vitrages, vous pouvez aussi <a href="/prix-nettoyage-vitres-casablanca#forfaits">consulter les forfaits VITRIX</a> avant de comparer les périmètres.</p>
       </section>
       <section id="autres-prestations">
         <h2>Les informations utiles pour les autres prestations</h2>

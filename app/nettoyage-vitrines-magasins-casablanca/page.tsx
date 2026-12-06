@@ -37,6 +37,7 @@ export default function Page() {
       intro="VITRIX lave les vitrines, portes vitrées et panneaux fixes des magasins et showrooms de Casablanca. Le lavage intérieur et extérieur retire les traces de doigts, la poussière et les dépôts de pollution qui gênent la visibilité des produits depuis la rue. Demandez un nettoyage ponctuel ou un entretien régulier adapté aux horaires de votre commerce."
       quoteMessage="Bonjour VITRIX, je souhaite un devis pour le nettoyage de la vitrine de mon magasin à Casablanca."
       relatedLinks={[
+        { href: "/prix-nettoyage-vitres-casablanca#formule-vitrine", label: "Voir le tarif du forfait Vitrine Business" },
         { href: "/nettoyage-vitres-casablanca", label: "Nettoyage de vitres et baies vitrées à Casablanca" },
         { href: "/nettoyage-vitres-bureaux-casablanca", label: "Nettoyage des cloisons et vitres de bureaux" },
         { href: "/nettoyage-vitres-restaurants-cafes-casablanca", label: "Lavage des vitrages de restaurants et cafés" },

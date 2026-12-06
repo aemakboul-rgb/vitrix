@@ -121,3 +121,7 @@
 .comparison figure { min-width: 0; }
 .comparison figure > a { aspect-ratio: 4 / 5; }
 .comparison img { object-position: center 58%; }
+
+.hero .actions :global(.button-green) { color: #fff; background: #137444; }
+.hero .actions :global(.button-green:hover) { color: #fff; background: #0f643a; }
+.hero .actions :global(.button-green:focus-visible) { color: #fff; background: #0f643a; outline: 3px solid #07519b; outline-offset: 3px; }

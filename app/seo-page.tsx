@@ -238,14 +238,6 @@ export function SeoServicePage({
         </div>
       </section>
 
-      <footer>
-        <div className="shell footer-inner">
-          <a className="brand" href="/" aria-label="VITRIX - accueil">
-            <img className="brand-logo" src="/vitrix-logo-transparent.png" alt="VITRIX" width="900" height="166" />
-          </a>
-          <p>Nettoyage professionnel de vitres, façades & panneaux solaires à Casablanca.</p>
-        </div>
-      </footer>
 
       <nav className="mobile-sticky" aria-label="Contact rapide">
         <a href={whatsappUrl} target="_blank" rel="noreferrer">

@@ -1,3 +1,4 @@
+import { SiteFooter } from "./site-footer";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -208,6 +209,7 @@ function gtag_report_conversion(url) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

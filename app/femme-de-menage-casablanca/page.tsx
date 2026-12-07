@@ -163,14 +163,6 @@ export default function Page() {
         </div>
       </section>
 
-      <footer className="mg-footer">
-        <div className="mg-shell">
-          <a href="/">Accueil VITRIX</a>
-          <a href="/nettoyage-vitres-casablanca">Nettoyage de vitres</a>
-          <a href="/nettoyage-panneaux-solaires-casablanca">Nettoyage de panneaux solaires</a>
-          <a href="/conseils-nettoyage-casablanca">Guide pour préparer un devis</a>
-        </div>
-      </footer>
     </main>
   );
 }

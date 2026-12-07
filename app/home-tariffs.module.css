@@ -54,8 +54,7 @@
 .link:hover { background: #eaf4fd; }
 .featured .link { border-color: #07519b; background: #07519b; color: #fff; }
 .featured .link:hover { background: #063c73; }
-.section a:focus-visible, .footerLinks a:focus-visible, .navigation a:focus-visible { outline: 3px solid #1874cc; outline-offset: 3px; }
-.footerLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.section a:focus-visible, .navigation a:focus-visible { outline: 3px solid #1874cc; outline-offset: 3px; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1120px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

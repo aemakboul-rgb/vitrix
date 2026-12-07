@@ -38,7 +38,6 @@ export function ServiceLayout({ children, gallery, contact = whatsapp }: { child
         </div>
       </header>
       {children}
-      <footer><div className="shell footer-inner"><Brand /><p>Nettoyage professionnel pour particuliers et entreprises.</p><a href="/conseils-nettoyage-casablanca">Préparer un devis de nettoyage</a></div></footer>
       <nav className="mobile-sticky" aria-label="Contact rapide"><a href={contact} target="_blank" rel="noreferrer">WhatsApp</a><a href={phone}>Appeler</a></nav>
     </main>
   );

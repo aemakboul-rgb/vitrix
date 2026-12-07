@@ -667,16 +667,6 @@ export default function Home() {
         </div>
       </section>
 
-      <footer>
-        <div className="shell footer-inner">
-          <Brand />
-          <p>Entreprise de nettoyage pour particuliers et professionnels à Casablanca et dans les villes environnantes.</p>
-          <nav className={tariffStyles.footerLinks} aria-label="Tarifs et devis">
-            <a href="#tarifs">Tarifs de nettoyage</a>
-            <a href="/conseils-nettoyage-casablanca">Préparer un devis de nettoyage</a>
-          </nav>
-        </div>
-      </footer>
 
       <nav className="mobile-sticky" aria-label="Contact rapide">
         <a id="whatsapp_click_sticky" href={WHATSAPP_URL} target="_blank" rel="noreferrer">

@@ -46,7 +46,7 @@ export function InterventionGallery() {
     </ServiceSection>
     <ServiceSection id="video" title="Découvrez VITRIX en pleine intervention">
       <div className={styles.video}>
-        <video controls playsInline preload="none" width="720" height="1280" aria-label="Intervention VITRIX sur des baies vitrées et des vitres en hauteur" aria-describedby="video-description"
+        <video controls playsInline preload="none" width="720" height="1280" aria-describedby="video-description"
           poster="/vitres-casablanca/intervention-vitrix.webp" src="/vitres-casablanca/intervention-vitrix.mp4" />
         <div>
           <p id="video-description">Dans cette vidéo sans son, suivez le lavage d’une baie coulissante côté terrasse, puis le passage de la perche sur un vitrage en hauteur. Les dernières vues montrent les reflets des palmiers sur la façade vitrée.</p>

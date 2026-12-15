@@ -1,0 +1,19 @@
+.panel { background: #edf7ff; padding: clamp(14px, 3vw, 32px); border-radius: 20px; color: #082b4f; }
+.top, .top span, .controls, .actions, .cards figcaption, .stars { display: flex; align-items: center; gap: 10px; }
+.top { justify-content: space-between; flex-wrap: wrap; font-weight: 700; }
+.controls button { background: white; border: 1px solid #bbd6eb; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+.controls button:hover { background: #082b4f; color: white; }
+.panel :focus-visible { outline: 3px solid #085b93; outline-offset: 2px; }
+.cards { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 18px; }
+.cards figure { background: white; margin: 0; padding: 20px; border: 1px solid #d6e6f2; border-radius: 16px; scroll-snap-align: start; min-width: 0; }
+.avatar { display: grid; place-items: center; background: #082b4f; color: white; border-radius: 50%; width: 44px; height: 44px; font-weight: 700; }
+.cards small { display: block; color: #455e77; }
+.stars { gap: 3px; color: #c58a0a; margin: 14px 0; }
+.cards blockquote { margin: 0; line-height: 1.65; }
+.cards blockquote[lang="ar"] { font-size: 1.18rem; text-align: right; }
+.cards img { width: 100%; height: auto; border-radius: 10px; margin-top: 16px; }
+.actions { flex-wrap: wrap; margin-top: 16px; }
+.actions a { white-space: normal; text-align: center; }
+.actions a:last-child { background: white; color: #082b4f; border: 1px solid #bbd6eb; }
+@media (min-width: 900px) { .cards { grid-auto-columns: calc((100% - 32px) / 3); } }
+@media (prefers-reduced-motion: no-preference) { .cards { scroll-behavior: smooth; } }

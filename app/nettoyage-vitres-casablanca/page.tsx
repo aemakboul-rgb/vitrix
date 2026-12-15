@@ -1,3 +1,4 @@
+import { GoogleSelection } from "./google-selection";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -227,9 +228,8 @@ export default function Page() {
           </article>)}
         </div>
       </ServiceSection>
-      <ServiceSection id="avis" title="Les avis clients VITRIX">
-        <p>Retrouvez les avis publiés par les clients sur la fiche Google de VITRIX.</p>
-        <a className={styles.textLink} href={reviews} target="_blank" rel="noreferrer">Lire les avis VITRIX sur Google →</a>
+      <ServiceSection id="avis" title="Ce que nos clients disent de VITRIX">
+        <GoogleSelection reviewsUrl={reviews} />
       </ServiceSection>
       <ServiceFAQ items={faq.map(([q, a]) => [q, a])} />
       <ServiceSection id="autres-services" title="Découvrez également nos services">

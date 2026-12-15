@@ -49,7 +49,17 @@ test("priority pages expose service links, contact paths and forms in initial HT
   for (const path of priorityPaths) {
     const html = await renderedPage(path);
     for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
-      assert.ok(paths.has(new URL(href, origin).pathname), "Unknown link on " + path + ": " + href);
+      const target = new URL(href, origin);
+      if (target.pathname.startsWith("/vitres-casablanca/") && target.pathname.endsWith(".webp")) {
+        await readFile(new URL("../public" + target.pathname, import.meta.url));
+        if (process.env.VITRIX_TEST_PRODUCTION === "1") {
+          const image = await fetch(target, { method: "HEAD" });
+          assert.equal(image.status, 200, href);
+          assert.equal(image.headers.get("content-type"), "image/webp");
+        }
+        continue;
+      }
+      assert.ok(paths.has(target.pathname), "Unknown link on " + path + ": " + href);
     }
     assert.match(html, /href="https:\/\/wa\.me\/212705540864\b/, path);
     if (path !== "/conseils-nettoyage-casablanca") assert.match(html, /href="tel:\+212705540864"/, path);

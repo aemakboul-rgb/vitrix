@@ -1,0 +1,35 @@
+.grid, .plans {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+.plans { margin-block: 18px; }
+.grid article, .plans article, .grid li {
+  min-width: 0;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.grid article { display: flex; flex-direction: column; box-shadow: var(--shadow); }
+.grid li { display: flex; gap: 12px; }
+.grid svg { color: #07679e; flex: none; }
+.grid h3, .plans h3 { font-size: 1.1rem; line-height: 1.3; margin: 0; }
+.grid p, .plans p { margin: 6px 0 0; font-size: .94rem; }
+.grid figure { text-align: center; min-height: 174px; margin: 0 0 10px; }
+.grid img { display: block; margin: auto; border-radius: 50%; }
+.grid figcaption { margin-top: 6px; font-size: .8rem; color: #43586e; }
+.emails { margin-top: auto; padding-top: 12px; }
+.emails a { display: block; width: fit-content; padding-block: 9px; color: #07578c; text-decoration: underline; overflow-wrap: anywhere; }
+.emails a:focus-visible { outline: 3px solid #07578c; outline-offset: 2px; }
+.plans strong { display: block; color: var(--navy-deep); font-size: 1.32rem; }
+@media (min-width: 600px) {
+  .grid, .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 940px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid article:last-child:nth-child(odd) { grid-column: auto; }
+  .plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

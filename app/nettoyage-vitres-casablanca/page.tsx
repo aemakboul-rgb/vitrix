@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CalendarCheck, Check, ClipboardList, ShieldCheck } from "lucide-react";
+import { CalendarCheck, Check, ClipboardList, ShieldCheck, House, MessagesSquare, Sparkles, Brush } from "lucide-react";
+import trust from "./trust.module.css";
 import { GlassQuoteForm } from "./quote-form";
 import { ServiceCTA, ServiceFAQ, ServiceImage, ServiceLayout, ServiceSection, phone, reviews, whatsapp } from "./service-layout";
 import { visuals } from "./visuals";
-import { amountTtc, pricing } from "../prix-nettoyage-vitres-casablanca/options";
+import { amountTtc, plans, pricing } from "../prix-nettoyage-vitres-casablanca/options";
 import { InterventionGallery } from "./intervention-gallery";
 import styles from "./service.module.css";
 
@@ -35,8 +36,43 @@ const features = [
   { title: "Nettoyage de vitres en hauteur", text: "Votre laveur de vitres évalue la hauteur, le recul et les obstacles au sol pour déterminer si une perche permet d’atteindre la surface depuis un point stable.", photo: visuals[0] },
 ];
 
+const contacts = [
+  {
+    name: "Youssef, Responsable VITRIX",
+    image: "youssef-responsable-vitrix",
+    alt: "Youssef, responsable VITRIX à Casablanca.",
+    description: "Youssef assure la relation client, la préparation des interventions, l'organisation des prestations et le suivi des demandes de nettoyage de vitres.",
+    emails: ["contact@vitres.online"],
+    portrait: true,
+  },
+  {
+    name: "Service Qualité & Réclamations",
+    image: "service-qualite-vitrix",
+    alt: "Illustration du contrôle qualité des vitrages après nettoyage.",
+    description: "Le service qualité VITRIX assure le suivi après intervention et reste à votre écoute pour toute remarque ou réclamation concernant une prestation réalisée.",
+    emails: ["qualite@vitres.online", "reclamation@vitres.online"],
+  },
+  {
+    name: "Service Devis & Facturation",
+    image: "devis-facturation-vitrix",
+    alt: "Illustration du service devis et facturation VITRIX.",
+    description: "VITRIX prépare des devis adaptés aux surfaces, à l'accessibilité et aux besoins de chaque client, et assure le suivi administratif et la facturation des prestations.",
+    emails: ["devis@vitres.online"],
+  },
+];
+
+const commitments = [
+  [Sparkles, "Expertise pratique", "Nous examinons les traces et le type de verre avant de choisir la méthode de lavage."],
+  [Brush, "Matériel adapté", "Nous choisissons les outils selon la surface, sa hauteur et son accessibilité."],
+  [ClipboardList, "Devis transparent", "Le devis précise les faces à laver et les finitions convenues avec vous."],
+  [House, "Particuliers et professionnels", "Nous organisons le passage selon les contraintes de votre logement ou de votre activité."],
+  [CalendarCheck, "À votre rythme", "Choisissez un nettoyage ponctuel ou convenez d’une fréquence d’entretien."],
+  [MessagesSquare, "Suivi après intervention", "Notre service qualité recueille vos remarques et suit vos réclamations."],
+] as const;
+
 const faq = [
-  ["Quel est le prix d’un nettoyage de vitres à Casablanca ?", "Le devis dépend du nombre de vitrages, de leurs dimensions, des faces à laver, de l’état du verre, de la hauteur, de l’accès et de la fréquence souhaitée."],
+  ["Quel est le prix d’un nettoyage de vitres à Casablanca ?", `L’entretien courant des fenêtres accessibles d’un appartement commence à ${amountTtc(pricing.base.essentiel)}. Le devis dépend du nombre de vitrages, de leurs dimensions, des faces à laver, de l’état du verre, de la hauteur, de l’accès et de la fréquence souhaitée.`],
+  ["Comment signaler un problème après le passage ?", "Écrivez à reclamation@vitres.online en précisant la date du passage et les vitrages concernés. Une photo peut aider le service qualité à comprendre votre remarque."],
   ["Nettoyez-vous les vitres intérieures et extérieures ?", "Vous pouvez demander une face ou les deux. Nous confirmons les surfaces et l’accès lors de l’évaluation."],
   ["Intervenez-vous dans les villas et appartements ?", "Oui. Distinguez les fenêtres ouvrantes, les baies coulissantes et les vitrages fixes, et précisez l’étage."],
   ["Proposez-vous le nettoyage régulier des vitrines commerciales ?", "Oui. Indiquez la fréquence souhaitée, les horaires d’ouverture et les surfaces à entretenir."],
@@ -120,26 +156,38 @@ export default function Page() {
         <div className={styles.split}>
           <ServiceImage photo={visuals[6]} caption="Illustration du matériel de nettoyage de vitres" sizes="(max-width: 760px) 94vw, (max-width: 1200px) 48vw, 560px" />
           <div>
-            <p>Le lavage intérieur et extérieur peut être demandé dans le même devis. Selon le verre et l’accès, le nettoyage peut associer mouilleur, raclette et microfibres. Pour les vitrages hauts, l’accès est évalué avant de confirmer la méthode.</p>
+            <p>Le <strong>mouilleur professionnel</strong> répartit le produit de nettoyage professionnel adapté au verre. La <strong>raclette professionnelle</strong> retire l’eau, puis les chiffons microfibres absorbent les gouttes sur les bords.</p>
+            <p>Lorsque le recul au sol le permet, la <strong>perche télescopique</strong> aide à atteindre les parties hautes. La brosse sur perche décolle les salissures sur les surfaces compatibles. <a href="#realisations">Voir ces gestes en intervention</a>.</p>
+            <p>Vous pouvez inclure le lavage intérieur et extérieur dans un même devis.</p>
             <p>Le devis précise les faces, les encadrements et les rails à inclure. Signalez les films et traitements du verre ainsi que les dépôts particuliers. Pour comparer les forfaits TTC, consultez le <a href="/prix-nettoyage-vitres-casablanca">prix du nettoyage de vitres à Casablanca</a>.</p>
             <p>Pour les fenêtres et baies de votre appartement ou villa, découvrez le <a href="/nettoyage-vitres-domicile-casablanca">nettoyage de vitres à domicile à Casablanca</a>.</p>
             <h3>Vitrages après travaux</h3>
+            <p>Pour éviter les rayures, le grattoir professionnel s’utilise uniquement après vérification de la compatibilité du vitrage, de son traitement et de tout film de protection.</p>
             <p>Si les vitres portent des traces de peinture, de colle ou de ciment, indiquez la nature et l’étendue des résidus. Des photos prises depuis un endroit sûr aident à évaluer le verre et à confirmer ce qui peut être traité.</p>
             <a className={styles.textLink} href="/nettoyer-vitres-sans-traces">Comment laver une vitre sans laisser de traces</a>
           </div>
         </div>
       </ServiceSection>
       <ServiceSection id="confiance" title="Pourquoi choisir VITRIX ?">
-        <ul className={styles.highlights}>
-          <li><ShieldCheck aria-hidden="true" /> Particuliers et professionnels</li>
-          <li><Check aria-hidden="true" /> Matériel adapté aux vitrages</li>
-          <li><CalendarCheck aria-hidden="true" /> Passages ponctuels ou réguliers</li>
-          <li><ClipboardList aria-hidden="true" /> Devis selon les surfaces et l’accès</li>
+        <ul className={trust.grid}>
+          {commitments.map(([Icon, name, text]) => <li key={name}>
+            <Icon size={22} aria-hidden="true" /><div><h3>{name}</h3><p>{text}</p></div>
+          </li>)}
         </ul>
       </ServiceSection>
       <InterventionGallery />
       <ServiceSection id="tarifs-vitres" title="Quel budget prévoir pour vos vitres ?">
-        <p>À partir de <strong>{amountTtc(pricing.base.essentiel)}</strong> avec le forfait Appartement Essentiel pour l’entretien courant des fenêtres accessibles, faces intérieure et extérieure. Le volume, l’état des vitres, l’accès et le déplacement déterminent le prix final. Les résidus de travaux font l’objet d’un devis personnalisé.</p>
+        <p>Les forfaits couvrent l’entretien courant des faces intérieures et extérieures accessibles. Le nombre et les dimensions des vitres, leur état, la hauteur, l’accès, la fréquence et le déplacement déterminent le devis.</p>
+        <div className={trust.plans}>
+          {plans.filter(plan => plan.id !== "bureau" && plan.id !== "vitrine").map(plan =>
+            <article key={plan.id}>
+              <h3>{plan.name}</h3>
+              <p>À partir de <strong>{amountTtc(pricing.base[plan.id])}</strong></p>
+              <p>{plan.description}</p>
+            </article>
+          )}
+        </div>
+        <p>Vitres très sales ou calcaire important : +{pricing.conditionPercent.dirty} %. Hauteur accessible avec matériel adapté : +{pricing.accessPercent.high} %. Les accès particulièrement difficiles et les résidus de travaux nécessitent un devis personnalisé.</p>
         <div className={styles.actions}>
           <a className="button button-primary" href="/prix-nettoyage-vitres-casablanca">Estimer mon tarif</a>
           <a className="button button-green" href={phone}>Appeler le 07 05 54 08 64</a>
@@ -162,9 +210,25 @@ export default function Page() {
           <a className={styles.textLink} href="/nettoyage-vitres-dar-bouazza">Nettoyage des vitrages à Dar Bouazza et Tamaris</a>
         </div>
       </ServiceSection>
+      <ServiceSection id="interlocuteurs" title="Vos interlocuteurs VITRIX">
+        <div className={trust.grid}>
+          {contacts.map(contact => <article key={contact.image}>
+            <figure>
+              <Image src={`/vitres-casablanca/${contact.image}.webp`} alt={contact.alt}
+                width={144} height={144} sizes="144px" loading="lazy" />
+              {!contact.portrait && <figcaption>Illustration générée par IA</figcaption>}
+            </figure>
+            <h3>{contact.name}</h3>
+            <p>{contact.description}</p>
+            <div className={trust.emails}>
+              {contact.emails.map(email => <a key={email} href={`mailto:${email}`}>{email}</a>)}
+            </div>
+          </article>)}
+        </div>
+      </ServiceSection>
       <ServiceSection id="avis" title="Les avis clients VITRIX">
         <p>Retrouvez les avis publiés par les clients sur la fiche Google de VITRIX.</p>
-        <a className={styles.textLink} href={reviews} target="_blank" rel="noreferrer">Consulter la fiche Google</a>
+        <a className={styles.textLink} href={reviews} target="_blank" rel="noreferrer">Lire les avis VITRIX sur Google →</a>
       </ServiceSection>
       <ServiceFAQ items={faq.map(([q, a]) => [q, a])} />
       <ServiceSection id="autres-services" title="Découvrez également nos services">

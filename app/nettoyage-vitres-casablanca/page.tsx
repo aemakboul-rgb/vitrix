@@ -2,20 +2,29 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CalendarCheck, Check, ClipboardList, ShieldCheck } from "lucide-react";
 import { GlassQuoteForm } from "./quote-form";
-import { ServiceCTA, ServiceFAQ, ServiceImage, ServiceLayout, ServiceSection, reviews, whatsapp } from "./service-layout";
+import { ServiceCTA, ServiceFAQ, ServiceImage, ServiceLayout, ServiceSection, phone, reviews, whatsapp } from "./service-layout";
 import { visuals } from "./visuals";
+import { amountTtc, pricing } from "../prix-nettoyage-vitres-casablanca/options";
+import { InterventionGallery } from "./intervention-gallery";
 import styles from "./service.module.css";
 
 const url = "https://www.vitres.online/nettoyage-vitres-casablanca";
-const title = "Nettoyage de vitres à Casablanca | VITRIX";
-const description = "VITRIX, entreprise de nettoyage de vitres à Casablanca. Fenêtres, baies vitrées, villas, bureaux et vitrines. Demandez votre devis personnalisé.";
+const title = "Nettoyage de vitres à Casablanca – Devis gratuit | VITRIX";
+const description = "Nettoyage professionnel de vitres à Casablanca : fenêtres, baies vitrées, villas, bureaux et vitrines. Demandez votre devis gratuit sur WhatsApp.";
+const hero = {
+  src: "/vitres-casablanca/hero-nettoyage-vitres-vitrix.webp",
+  alt: "Illustration du nettoyage professionnel de vitres en hauteur avec une perche télescopique VITRIX.",
+  width: 1440,
+  height: 960,
+};
 const heading = "Nettoyage de vitres professionnel à Casablanca";
 const cities = ["Casablanca", "Bouskoura", "Dar Bouazza", "Tamaris", "Nouaceur", "Mohammédia", "Médiouna", "Tit Mellil", "Aïn Harrouda", "Daroua"];
 
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: url },
-  openGraph: { type: "website", locale: "fr_MA", siteName: "VITRIX", title, description, url, images: [{ url: visuals[0].src, alt: visuals[0].alt, width: 1587, height: 991 }] },
+  openGraph: { type: "website", locale: "fr_MA", siteName: "VITRIX", title, description, url, images: [{ url: hero.src, alt: hero.alt, width: hero.width, height: hero.height }] },
+  twitter: { card: "summary_large_image", title, description, images: [hero.src] },
 };
 
 const features = [
@@ -23,7 +32,7 @@ const features = [
   { title: "Nettoyage de baies vitrées de villas", text: "Le lavage des panneaux fixes et coulissants dégage la vue vers le jardin ou la terrasse. Indiquez les faces à laver et, si besoin, les rails à inclure dans le devis.", photo: visuals[1], href: "/nettoyage-vitres-dar-bouazza", link: "Lavage de baies à Dar Bouazza et Tamaris" },
   { title: "Vitres et cloisons de bureaux", text: "Le lavage des portes, des cloisons de salles de réunion et des fenêtres retire les traces de passage. Le créneau tient compte des salles occupées et des consignes d’accès au bâtiment.", photo: visuals[3], href: "/nettoyage-vitres-bureaux-casablanca", link: "Nettoyage des vitres de bureaux" },
   { title: "Vitrines et locaux professionnels", text: "Le lavage des vitrines et des portes vitrées retire les traces de passage et les dépôts extérieurs. Le créneau tient compte des horaires d’ouverture.", photo: { src: "/services/nettoyage-vitrines-enseignes-commerciales.webp", alt: "Illustration du lavage d’une devanture vitrée" }, href: "/nettoyage-vitrines-magasins-casablanca", link: "Entretien des vitrines de magasins" },
-  { title: "Vitrages difficiles d’accès", text: "Une perche peut convenir selon la hauteur, le dégagement au sol et la configuration. L’accès est évalué avant de confirmer la prestation.", photo: visuals[5] },
+  { title: "Nettoyage de vitres en hauteur", text: "Votre laveur de vitres évalue la hauteur, le recul et les obstacles au sol pour déterminer si une perche permet d’atteindre la surface depuis un point stable.", photo: visuals[0] },
 ];
 
 const faq = [
@@ -69,8 +78,8 @@ function ServiceHero() {
           <a className={styles.textLink} href={reviews} target="_blank" rel="noreferrer">Lire les avis clients sur Google</a>
         </div>
         <figure className={styles.figure}>
-          <Image className={styles.heroImage} {...visuals[0]} width={1587} height={991} sizes="(max-width: 760px) 94vw, (max-width: 1200px) 48vw, 570px" loading="eager" fetchPriority="high" />
-          <figcaption>Illustration du service de nettoyage de vitres</figcaption>
+          <Image className={styles.heroImage} {...hero} sizes="(max-width: 760px) 94vw, (max-width: 1200px) 48vw, 570px" preload />
+          <figcaption>Illustration générée par IA</figcaption>
         </figure>
       </div>
     </section>
@@ -128,18 +137,12 @@ export default function Page() {
           <li><ClipboardList aria-hidden="true" /> Devis selon les surfaces et l’accès</li>
         </ul>
       </ServiceSection>
-      <ServiceSection id="realisations" title="Nos réalisations de nettoyage de vitres">
-        <p>La même baie vitrée avant et après lavage, photographiée sous deux angles. La troisième photo montre le passage de la raclette en cours d’intervention.</p>
-        <div className={`${styles.grid} ${styles.gallery}`}>
-          <div className={styles.comparison} role="group" aria-label="Baie d’angle avant et après le lavage">
-            <ServiceImage photo={visuals[7]} caption="Avant — traces visibles sur la baie d’angle" enlarge />
-            <ServiceImage photo={visuals[8]} caption="Après — la même baie vue depuis le salon" enlarge />
-          </div>
-          <ServiceImage photo={visuals[9]} caption="Passage de la raclette sur une baie depuis la terrasse" badge="En cours" enlarge />
-        </div>
-        <div className={styles.reels}>
-          <iframe src="https://www.instagram.com/reel/DcnJ9Eqslo5/embed/" title="Nettoyage de vitres VITRIX — vidéo Instagram" loading="lazy" allowFullScreen />
-          <iframe src="https://www.instagram.com/reel/Ddr51OkMrsb/embed/" title="Autre intervention VITRIX — vidéo Instagram" loading="lazy" allowFullScreen />
+      <InterventionGallery />
+      <ServiceSection id="tarifs-vitres" title="Quel budget prévoir pour vos vitres ?">
+        <p>À partir de <strong>{amountTtc(pricing.base.essentiel)}</strong> avec le forfait Appartement Essentiel pour l’entretien courant des fenêtres accessibles, faces intérieure et extérieure. Le volume, l’état des vitres, l’accès et le déplacement déterminent le prix final. Les résidus de travaux font l’objet d’un devis personnalisé.</p>
+        <div className={styles.actions}>
+          <a className="button button-primary" href="/prix-nettoyage-vitres-casablanca">Estimer mon tarif</a>
+          <a className="button button-green" href={phone}>Appeler le 07 05 54 08 64</a>
         </div>
       </ServiceSection>
       <ServiceSection id="intervention" title="Comment se déroule une intervention ?">

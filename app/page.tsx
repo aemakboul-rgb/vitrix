@@ -67,7 +67,7 @@ const services: ServiceCard[] = [
     photo: { src: "/services/nettoyage-vitres.webp", alt: "Raclette passée sur une grande fenêtre depuis un escabeau" },
     description: "Fenêtres, baies vitrées, cloisons et surfaces vitrées de logements ou de locaux professionnels.",
     icon: Store,
-    links: [{ href: "/nettoyage-vitres-casablanca", label: "Découvrir le service" }],
+    links: [{ href: "/nettoyage-vitres-casablanca", label: "Nettoyage de vitres à Casablanca" }],
   },
   {
     title: "Nettoyage de panneaux solaires",

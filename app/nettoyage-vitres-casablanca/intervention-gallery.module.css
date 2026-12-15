@@ -1,0 +1,31 @@
+.methods, .results, .pair, .video {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.methods, .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pair { gap: 3px; margin-top: 10px; }
+.methods figure, .pair figure { margin: 0; text-align: center; }
+.methods a, .pair a {
+  display: block;
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: #edf5fb;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.methods img, .pair img { object-fit: contain; }
+.methods a { aspect-ratio: 3 / 4; }
+.methods figcaption, .pair figcaption { margin-top: 8px; font-size: .92rem; font-weight: 600; }
+.results article { padding: 12px; border: 1px solid var(--line); border-radius: 16px; }
+.results h3 { font-size: 1rem; line-height: 1.4; }
+.video { align-items: center; }
+.video video { width: min(100%, 300px); height: auto; border-radius: 16px; justify-self: center; }
+.video a { display: inline-block; color: #07568c; text-decoration: underline; padding-block: 10px; }
+@media (min-width: 760px) {
+  .methods { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .results h3 { min-height: 2.8em; }
+  .video { grid-template-columns: minmax(230px, 300px) 1fr; gap: 40px; max-width: 920px; margin-inline: auto; }
+}

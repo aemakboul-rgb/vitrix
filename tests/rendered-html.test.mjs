@@ -15,7 +15,12 @@ const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url)
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => new URL(loc));
 const paths = new Set(urls.map((url) => url.pathname));
 
-function renderedPage(path) {
+async function renderedPage(path) {
+  if (process.env.VITRIX_TEST_PRODUCTION === '1') {
+    const response = await fetch(new URL(path, origin), { redirect: 'manual' });
+    assert.equal(response.status, 200, path);
+    return response.text();
+  }
   const artifact = "../.next/server/app" + (path === "/" ? "/index" : path) + ".html";
   return readFile(new URL(artifact, import.meta.url), "utf8");
 }
@@ -53,7 +58,7 @@ test("priority pages expose service links, contact paths and forms in initial HT
   const home = await renderedPage("/");
   assert.match(home, /<title>Entreprise de nettoyage à Casablanca et environs \| VITRIX<\/title>/);
   assert.match(home, /Entreprise de nettoyage professionnel[\s\S]*à Casablanca et ses environs/);
-  assert.match(home, /href="\/nettoyage-vitres-casablanca"[^>]*>Découvrir le service/);
+  assert.match(home, /href="\/nettoyage-vitres-casablanca"[^>]*>Nettoyage de vitres à Casablanca/);
   assert.match(home, /<form\b[\s\S]*id="quote_form_submit"/);
   assert.match(home, /<select\b[^>]*name="city"[\s\S]*Mohammédia[\s\S]*Aïn Harrouda/i);
   assert.match(home, /https:\/\/maps\.app\.goo\.gl\/xduL87J6SuBMxeX58/);

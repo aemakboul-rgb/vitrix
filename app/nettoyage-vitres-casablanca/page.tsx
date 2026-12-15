@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CalendarCheck, Check, ClipboardList, ShieldCheck, House, MessagesSquare, Sparkles, Brush } from "lucide-react";
@@ -104,7 +105,7 @@ function ServiceHero() {
     <section className={styles.hero} aria-labelledby="vitres-title">
       <div className={`shell ${styles.split}`}>
         <div>
-          <nav className={styles.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a> / <span aria-current="page">Nettoyage de vitres</span></nav>
+          <nav className={styles.breadcrumb} aria-label="Fil d’Ariane"><Link href="/">Accueil</Link> / <span aria-current="page">Nettoyage de vitres</span></nav>
           <h1 id="vitres-title">{heading}</h1>
           <p>VITRIX est une entreprise de nettoyage de vitres à Casablanca. Notre service couvre les fenêtres et baies vitrées de villas et d’appartements, ainsi que les vitrines, portes et cloisons vitrées des locaux professionnels. Le lavage de vitres peut être ponctuel ou régulier, selon les surfaces et leur accès.</p>
           <div className={styles.actions}>
@@ -114,7 +115,7 @@ function ServiceHero() {
           <a className={styles.textLink} href={reviews} target="_blank" rel="noreferrer">Lire les avis clients sur Google</a>
         </div>
         <figure className={styles.figure}>
-          <Image className={styles.heroImage} {...hero} sizes="(max-width: 760px) 94vw, (max-width: 1200px) 48vw, 570px" preload />
+          <Image className={styles.heroImage} {...hero} alt={hero.alt} sizes="(max-width: 760px) 94vw, (max-width: 1200px) 48vw, 570px" preload />
           <figcaption>Illustration générée par IA</figcaption>
         </figure>
       </div>

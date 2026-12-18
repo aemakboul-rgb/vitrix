@@ -53,7 +53,7 @@ export function SiteFooter() {
                   Nettoyage de villas et appartements
                   <a href="/nettoyage-vitres-domicile-casablanca">Vitres à domicile</a>
                 </li>
-                <li>Nettoyage de fin de chantier</li>
+                <li><a href="/nettoyage-fin-de-chantier">Nettoyage de fin de chantier</a></li>
                 <li>
                   Nettoyage et entretien de bureaux
                   <a href="/nettoyage-vitres-bureaux-casablanca">Vitres de bureaux</a>

@@ -89,4 +89,32 @@
       <image:loc>https://www.vitres.online/vitres-casablanca/baie-vitree-raclette.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.vitres.online/nettoyage-fin-de-chantier</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://www.vitres.online/fin-de-chantier/aspiration-poussiere-chantier-vitrix.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.vitres.online/nettoyage-fin-de-chantier-casablanca</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://www.vitres.online/fin-de-chantier/nettoyage-sol-monobrosse-fin-chantier-vitrix.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.vitres.online/nettoyage-fin-de-chantier-bouskoura</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://www.vitres.online/fin-de-chantier/equipe-vitrix-nettoyage-fin-de-chantier.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.vitres.online/nettoyage-fin-de-chantier-dar-bouazza</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://www.vitres.online/fin-de-chantier/villa-avant-nettoyage-fin-de-chantier.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>

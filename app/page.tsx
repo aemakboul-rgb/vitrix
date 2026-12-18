@@ -56,6 +56,7 @@ type ServiceCard = {
   description: string;
   icon: LucideIcon;
   photo: { src: string; alt: string };
+  quotePath?: string;
   tariff?: { fromTtc: number; href: string };
   links: { href: string; label: string }[];
 };
@@ -78,10 +79,11 @@ const services: ServiceCard[] = [
   },
   {
     title: "Nettoyage de fin de chantier",
+    quotePath: "/nettoyage-fin-de-chantier#demande",
     photo: { src: "/services/nettoyage-fin-chantier.webp", alt: "Monobrosse utilisée sur le sol d’un logement après travaux" },
     description: "Remise en propreté après travaux pour préparer un logement, une villa ou un local avant son utilisation.",
     icon: FileCheck2,
-    links: [{ href: "#devis", label: "Demander un devis" }],
+    links: [{ href: "/nettoyage-fin-de-chantier", label: "Nettoyage après travaux" }],
   },
   {
     title: "Grand ménage",
@@ -373,12 +375,12 @@ export default function Home() {
             <p>Le montant du devis dépend des surfaces, de leur état et des conditions d’accès.</p>
           </div>
           <div className={tariffStyles.grid}>
-            {services.map(({ title, icon: Icon, tariff }) => (
+            {services.map(({ title, icon: Icon, tariff, quotePath }) => (
               <article key={title} className={tariff ? `${tariffStyles.card} ${tariffStyles.featured}` : tariffStyles.card}>
                 <div className={tariffStyles.icon}><Icon size={19} aria-hidden="true" /></div>
                 <h3>{title}</h3>
                 <p className={tariffStyles.rate}>{tariff ? <><span>À partir de</span> <strong>{amountTtc(tariff.fromTtc)}</strong></> : "Sur devis"}</p>
-                <a className={tariffStyles.link} href={tariff?.href ?? "#devis"} aria-label={tariff ? `Voir les tarifs – ${title}` : `Demander un devis – ${title}`}>
+                <a className={tariffStyles.link} href={tariff?.href ?? quotePath ?? "#devis"} aria-label={tariff ? `Voir les tarifs – ${title}` : `Demander un devis – ${title}`}>
                   {tariff ? "Voir les tarifs" : "Demander un devis"}
                 </a>
               </article>

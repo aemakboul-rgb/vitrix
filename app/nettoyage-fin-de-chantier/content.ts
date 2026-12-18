@@ -1,0 +1,103 @@
+export const base = "/nettoyage-fin-de-chantier";
+export const cities = ["Casablanca", "Bouskoura", "Dar Bouazza", "Tamaris", "Mohammedia", "Nouaceur", "Daroua", "Médiouna", "Tit Mellil", "Aïn Harrouda"];
+
+export const pages = {
+  guide: {
+    city: "", path: base,
+    title: "Nettoyage de fin de chantier et après travaux | VITRIX",
+    description: "Préparez la remise en état après construction ou rénovation. Découvrez les étapes, les surfaces à traiter et les critères du devis VITRIX selon votre ville.",
+    heading: "Nettoyage de fin de chantier et après travaux",
+    intro: "Les artisans ont terminé, mais la poussière revient sur les sols et les fenêtres. VITRIX prépare avec vous le nettoyage des pièces à livrer, du premier dépoussiérage aux dernières finitions.",
+    hero: "aspiration", comparison: "villa", extra: "team",
+    focus: "Quel nettoyage prévoir après les travaux ?",
+    cases: [
+      ["Après construction", "Pour une maison neuve, repérez les zones encore occupées par les artisans. Un nettoyage trop tôt laisse les poussières de perçage se redéposer dans les pièces terminées."],
+      ["Après rénovation", "Une cuisine rénovée peut laisser un voile dans le couloir et le séjour. Ajoutez au devis les pièces de passage, même si les travaux n’y ont pas eu lieu."],
+      ["Avant livraison", "Pour un logement ou un local professionnel, distinguez les parties privatives des accès communs. Précisez les surfaces que le client vérifiera lors de la remise des clés."],
+    ],
+    assessment: "Commencez par une vue d’ensemble des pièces, puis montrez une trace de près. Une visite technique peut aider à distinguer un dépôt en surface d’une marque déjà présente sur le matériau.",
+    cost: "Deux logements de même surface peuvent demander des interventions très différentes. Un sol poussiéreux se traite autrement qu’un carrelage couvert de points de peinture et de colle.",
+    areas: "Choisissez la ville du chantier pour préparer votre demande. Pour Tamaris, consultez la page de Dar Bouazza.",
+    advice: "Précisez si l’eau et l’électricité sont disponibles et si les travaux produisant de la poussière sont terminés.",
+    faq: [
+      ["Quand programmer un nettoyage post-travaux ?", "Après les dernières découpes, le ponçage et les retouches qui dégagent de la poussière. Signalez toute intervention encore prévue avant la livraison."],
+      ["Quelle différence avec un grand ménage ?", "Après un chantier, les poussières fines et les résidus de pose demandent un repérage des supports. Un entretien courant concerne surtout les salissures liées à l’usage des lieux."],
+      ["Le devis inclut-il les gravats ?", "Ne supposez pas que leur évacuation est comprise. Indiquez ce qui reste sur place afin de distinguer le déblaiement à organiser du nettoyage des surfaces accessibles."],
+      ["Comment comparer deux devis après rénovation ?", "Vérifiez les pièces, les faces des vitres, les rails, les résidus et les finitions incluses. Comparez les offres sur la même liste de tâches."],
+    ],
+  },
+  casablanca: {
+    city: "Casablanca", path: base + "-casablanca",
+    title: "Nettoyage de fin de chantier à Casablanca | VITRIX",
+    description: "Appartement rénové, bureaux, villa ou commerce à Casablanca ? Préparez le nettoyage des sols, vitrages et surfaces avant livraison. Devis VITRIX sur mesure.",
+    heading: "Nettoyage de fin de chantier à Casablanca",
+    intro: "Avant d’installer les meubles ou de rouvrir votre commerce, faites retirer les poussières de rénovation et évaluer les traces de pose. VITRIX organise la remise en état selon les accès et les pièces à livrer.",
+    hero: "machine", comparison: "gris", extra: "industrial",
+    focus: "Du logement rénové au local prêt à ouvrir",
+    cases: [
+      ["Appartements et villas", "Après des travaux de peinture ou la pose d’une cuisine, identifiez les sols, placards vides et baies à reprendre avant l’arrivée du mobilier."],
+      ["Bureaux et commerces", "Pour un showroom, une boutique ou un plateau de bureaux, séparez dans le devis les vitrines, les cloisons, les sols de circulation et les sanitaires."],
+      ["Immeubles et livraisons par lots", "Promoteurs et gestionnaires peuvent préciser les étages disponibles et les parties communes concernées. Les accès encore utilisés par les entreprises du BTP se planifient à part."],
+    ],
+    assessment: "Dans un immeuble, l’accès par ascenseur et la distance entre le stationnement et le local changent l’organisation du passage. Une visite permet aussi de repérer les vitrages protégés et les sols à tester.",
+    cost: "Pour chiffrer des bureaux après travaux, indiquez la surface par étage et la longueur approximative des cloisons vitrées. Pour une boutique, distinguez la surface au sol de la devanture.",
+    areas: "Pour une villa à Aïn Diab, Anfa, Californie ou au CIL, décrivez les accès extérieurs. Au Maârif, à Racine, Bourgogne, Gauthier ou Sidi Belyout, précisez les horaires d’accès à l’immeuble. Pour Oasis, Palmier, Sidi Maârouf, Aïn Sebaâ et Hay Hassani, indiquez le quartier et un repère pour préparer le déplacement.",
+    advice: "Vérifiez avec le syndic les horaires de livraison, l’accès à l’ascenseur et les espaces communs autorisés.",
+    faq: [
+      ["Comment préparer la réouverture d’un commerce ?", "Indiquez la date visée, la fin de pose du mobilier et les accès disponibles. Distinguez la vitrine, la surface de vente et la réserve dans votre demande."],
+      ["Peut-on demander un nettoyage pour un seul étage ?", "Oui. Précisez les bureaux à traiter et les couloirs ou sanitaires partagés qui doivent figurer au devis."],
+      ["Le nettoyage du marbre est-il compris ?", "Il dépend du type de pierre, de sa finition et des traces présentes. Un nettoyage de surface ne comprend pas automatiquement le polissage ou la rénovation du marbre."],
+      ["Quel prix prévoir pour un appartement rénové à Casablanca ?", "Le devis dépend des mètres carrés réellement concernés, des résidus et des vitrages. Envoyez une vue de chaque pièce touchée et indiquez l’étage."],
+    ],
+  },
+  bouskoura: {
+    city: "Bouskoura", path: base + "-bouskoura",
+    title: "Nettoyage de fin de chantier à Bouskoura | VITRIX",
+    description: "Votre villa neuve ou votre résidence à Bouskoura, Ville Verte ou Golf City avant emménagement. Évaluation des sols, baies et accès pour un devis après travaux.",
+    heading: "Nettoyage de fin de chantier à Bouskoura",
+    intro: "Avant votre emménagement, préparez chaque niveau de la villa, du séjour aux chambres. VITRIX évalue avec vous les sols neufs, les grandes baies et les circulations entre le jardin et la maison.",
+    hero: "team", comparison: "villa", extra: "building",
+    focus: "Préparer une villa neuve avant l’emménagement",
+    cases: [
+      ["Séjour et baies sur jardin", "Les rails des baies coulissantes retiennent les poussières de pose. Repérez les ouvrants, les faces accessibles et les seuils donnant sur le jardin."],
+      ["Escaliers et chambres", "Si les chambres sont prêtes avant le rez-de-chaussée, signalez les passages encore empruntés par les artisans pour organiser les finitions par niveau."],
+      ["Résidences et accès", "Distinguez la maison, le garage et les espaces partagés de la résidence. Les surfaces annexes sont à préciser avant validation du devis."],
+    ],
+    assessment: "Une vue depuis le séjour et une photo de chaque niveau permettent d’évaluer le volume vitré. Pour les baies hautes, la visite technique sert à vérifier les accès possibles depuis le sol.",
+    cost: "Pour une villa après construction, détaillez les surfaces habitables, le sous-sol et les dépendances. Le nombre de baies, les escaliers et les accès entre niveaux peuvent modifier le temps nécessaire.",
+    areas: "À Bouskoura, notamment à Ville Verte et Golf City, indiquez le nom de la résidence, l’entrée à utiliser et les éventuelles règles d’accès. Précisez si les aménagements du jardin sont encore en cours.",
+    advice: "Indiquez la date d’arrivée des meubles et les étages à préparer en priorité. Évitez de prévoir le passage pendant les derniers travaux de ponçage.",
+    faq: [
+      ["Faut-il intervenir avant la livraison des meubles ?", "Un logement vide facilite l’accès aux sols et aux plinthes. Si les meubles sont déjà livrés, indiquez les pièces encombrées et les surfaces encore accessibles."],
+      ["Comment estimer une villa à plusieurs niveaux ?", "Envoyez les surfaces approximatives par étage, le nombre de salles d’eau et des photos des escaliers et baies. Séparez le garage des pièces habitables."],
+      ["Les baies côté jardin peuvent-elles être nettoyées des deux côtés ?", "Les deux faces peuvent être demandées si l’accès le permet. Une photo du côté extérieur permet d’évaluer le dégagement avant de confirmer le devis."],
+      ["Que prévoir pour une résidence à Ville Verte ou Golf City ?", "Vérifiez si une autorisation d’entrée est nécessaire et précisez les créneaux de passage admis pour les prestataires."],
+    ],
+  },
+  dar: {
+    city: "Dar Bouazza", path: base + "-dar-bouazza",
+    title: "Nettoyage après travaux à Dar Bouazza et Tamaris | VITRIX",
+    description: "Nettoyage de fin de chantier à Dar Bouazza et Tamaris. Préparez la remise des clés après rénovation de votre villa, du sol aux baies donnant sur la terrasse.",
+    heading: "Nettoyage de fin de chantier à Dar Bouazza",
+    intro: "Après la rénovation d’une villa ou d’un appartement à Tamaris ou Dar Bouazza, préparez la remise des clés. VITRIX distingue les traces de travaux à l’intérieur des dépôts sur les baies et les seuils côté terrasse.",
+    hero: "building", comparison: "chambre", extra: "pole",
+    focus: "Les points à vérifier avant la remise des clés",
+    cases: [
+      ["Pièces rénovées", "Après la réfection d’une chambre ou d’un salon, faites préciser le dépoussiérage des menuiseries, des plinthes et des surfaces qui étaient sous protection."],
+      ["Baies et accès terrasse", "Le sable et les poussières de chantier peuvent se mêler dans les rails. Précisez les faces des vitrages et les seuils qui donnent sur l’extérieur."],
+      ["Villa ou appartement en résidence", "Distinguez les accès privatifs des parties communes. Une terrasse à reprendre ou une pièce déjà meublée mérite une ligne distincte dans la demande."],
+    ],
+    assessment: "Une photo en lumière naturelle aide à distinguer un voile sur la vitre d’une projection de peinture. La visite technique permet de vérifier les menuiseries et les accès côté terrasse avant de retenir une méthode.",
+    cost: "Pour une villa après rénovation, communiquez séparément les surfaces intérieures et celles de la terrasse. Les dépôts d’embruns, les protections collées et les traces de peinture se traitent différemment.",
+    areas: "À Dar Bouazza et Tamaris, précisez la résidence et le point d’accès. Si la terrasse communique directement avec le séjour, indiquez si elle doit être incluse pour éviter de ramener des poussières à l’intérieur.",
+    advice: "Signalez la date envisagée pour l’état des lieux, les dernières retouches de peinture et les accès à conserver libres pour la remise des clés.",
+    faq: [
+      ["La terrasse est-elle incluse avec la villa ?", "Son nettoyage se précise au devis. Indiquez sa superficie, le type de revêtement, les dépôts visibles et l’accès depuis l’intérieur."],
+      ["Comment distinguer les embruns des traces de chantier ?", "Précisez quand les traces sont apparues et quels travaux ont été réalisés. Une photo des baies et un gros plan permettent de préparer l’évaluation du support."],
+      ["Peut-on préparer un logement pour un état des lieux à Tamaris ?", "Indiquez les pièces concernées et la date prévue. Le créneau et les finitions sont à confirmer après examen de votre demande."],
+      ["Faut-il retirer les protections des fenêtres avant le passage ?", "Montrez les films, adhésifs et étiquettes encore présents. Certains films sont permanents. Leur nature doit être vérifiée avant toute dépose."],
+    ],
+  },
+} as const;
+
+export type WorkPage = (typeof pages)[keyof typeof pages];

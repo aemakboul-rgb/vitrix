@@ -164,6 +164,7 @@ export default function Page() {
             <p>Le devis précise les faces, les encadrements et les rails à inclure. Signalez les films et traitements du verre ainsi que les dépôts particuliers. Pour comparer les forfaits TTC, consultez le <a href="/prix-nettoyage-vitres-casablanca">prix du nettoyage de vitres à Casablanca</a>.</p>
             <p>Pour les fenêtres et baies de votre appartement ou villa, découvrez le <a href="/nettoyage-vitres-domicile-casablanca">nettoyage de vitres à domicile à Casablanca</a>.</p>
             <h3>Vitrages après travaux</h3>
+            <p>Pour les sols et les pièces à remettre en état en plus des vitres, consultez le <a href="/nettoyage-fin-de-chantier-casablanca">nettoyage de fin de chantier à Casablanca</a>.</p>
             <p>Pour éviter les rayures, le grattoir professionnel s’utilise uniquement après vérification de la compatibilité du vitrage, de son traitement et de tout film de protection.</p>
             <p>Si les vitres portent des traces de peinture, de colle ou de ciment, indiquez la nature et l’étendue des résidus. Des photos prises depuis un endroit sûr aident à évaluer le verre et à confirmer ce qui peut être traité.</p>
             <a className={styles.textLink} href="/nettoyer-vitres-sans-traces">Comment laver une vitre sans laisser de traces</a>

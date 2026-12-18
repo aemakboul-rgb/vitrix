@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Building2, Check, Grid2X2, House, MapPin, MessageCircle, RotateCw, Store } from "lucide-react";
 import { amountTtc, estimateTtc, fields, plans, pricing, quoteUrl, type Selection } from "./options";
 import styles from "./page.module.css";
@@ -13,14 +13,18 @@ function trackQuoteClick() {
   (analytics.dataLayer ??= []).push({ event: "whatsapp_click", placement: "glass_pricing_calculator" });
 }
 
+// The query provides a default only. A customer’s explicit choice always wins.
+const subscribeToPlan = () => () => {};
+function planFromUrl() {
+  const requested = new URLSearchParams(window.location.search).get("formule");
+  return plans.find(plan => plan.id === requested)?.id ?? "";
+}
+
 export function Calculator({ images }: { images: ReactNode[] }) {
-  const [selection, setSelection] = useState<Selection>({ plan: "", zone: "casa", condition: "", access: "", frequency: "" });
+  const [choices, setSelection] = useState<Selection>({ plan: "", zone: "casa", condition: "", access: "", frequency: "" });
   const [locality, setLocality] = useState("");
-  useEffect(() => {
-    const requestedPlan = new URLSearchParams(window.location.search).get("formule");
-    const plan = plans.find(option => option.id === requestedPlan);
-    if (plan) setSelection(previous => previous.plan ? previous : { ...previous, plan: plan.id });
-  }, []);
+  const requestedPlan = useSyncExternalStore(subscribeToPlan, planFromUrl, () => "");
+  const selection = { ...choices, plan: choices.plan || requestedPlan };
 
   const heading = useRef<HTMLHeadingElement>(null);
   const complete = fields.every(({ key }) => selection[key]) && (selection.zone !== "other" || locality.trim());

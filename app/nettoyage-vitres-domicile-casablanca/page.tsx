@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Camera, Check, ClipboardCheck, MapPin, MessageCircle, RotateCw, Star } from "lucide-react";
 import { ServiceFAQ, ServiceImage, ServiceLayout, reviews } from "../nettoyage-vitres-casablanca/service-layout";
 import { visuals } from "../nettoyage-vitres-casablanca/visuals";
@@ -63,7 +64,7 @@ export default function Page() {
   return <ServiceLayout gallery="#realisations" contact={contact}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <div className={`shell ${layout.content} ${styles.residential}`}>
-      <nav aria-label="Fil d’Ariane" className={layout.breadcrumb}><a href="/">Accueil</a> / <a href={main}>Nettoyage de vitres</a> / <span aria-current="page">À domicile</span></nav>
+      <nav aria-label="Fil d’Ariane" className={layout.breadcrumb}><Link href="/" prefetch={false}>Accueil</Link> / <a href={main}>Nettoyage de vitres</a> / <span aria-current="page">À domicile</span></nav>
       <section className={layout.hero} aria-labelledby="residential-title">
         <div className={layout.heroCopy}>
           <h1 id="residential-title">Nettoyage de vitres à domicile à Casablanca : villas et appartements</h1>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import styles from "./service.module.css";
 
@@ -22,7 +23,7 @@ function Navigation({ mobile = false, gallery = "#realisations" }: { mobile?: bo
 }
 
 function Brand() {
-  return <a href="/" className="brand" aria-label="Accueil VITRIX"><Image src="/vitrix-logo-transparent.png" className="brand-logo" width={900} height={166} alt="VITRIX" /></a>;
+  return <Link href="/" className="brand" aria-label="Accueil VITRIX" prefetch={false}><Image src="/vitrix-logo-transparent.png" className="brand-logo" width={900} height={166} alt="VITRIX" /></Link>;
 }
 
 export function ServiceLayout({ children, gallery, contact = whatsapp }: { children: ReactNode; gallery?: string; contact?: string }) {

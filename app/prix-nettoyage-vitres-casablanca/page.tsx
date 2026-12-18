@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Camera, Check, ChevronRight, ClipboardCheck, MapPin, MessageCircle, RotateCw, Star } from "lucide-react";
 import { ServiceLayout, ServiceImage, ServiceFAQ, reviews, whatsapp } from "../nettoyage-vitres-casablanca/service-layout";
 import { visuals } from "../nettoyage-vitres-casablanca/visuals";
@@ -51,7 +52,7 @@ export default function Page() {
   return <ServiceLayout gallery={service + "#realisations"}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     <div className={`shell ${styles.content}`}>
-      <nav className={styles.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a><ChevronRight size={14} aria-hidden="true" /><a href={service}>Nettoyage de vitres</a><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">Prix et devis</span></nav>
+      <nav className={styles.breadcrumb} aria-label="Fil d’Ariane"><Link href="/" prefetch={false}>Accueil</Link><ChevronRight size={14} aria-hidden="true" /><a href={service}>Nettoyage de vitres</a><ChevronRight size={14} aria-hidden="true" /><span aria-current="page">Prix et devis</span></nav>
       <section className={styles.hero} aria-labelledby="pricing-title">
         <div className={styles.heroCopy}>
           <h1 id="pricing-title">Prix du nettoyage de vitres à Casablanca : tarifs et devis VITRIX</h1>

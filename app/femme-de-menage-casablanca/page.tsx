@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown, ArrowRight, CalendarDays, House, MapPin, Phone, Sparkles } from "lucide-react";
 import menagePhoto from "../../public/femme-menage-vitrix.png";
 import logo from "../../public/vitrix-logo-transparent.png";
@@ -78,9 +79,9 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceData) }} />
       <header className="mg-header">
         <div className="mg-shell mg-nav">
-          <a href="/" aria-label="VITRIX, accueil">
+          <Link href="/" aria-label="VITRIX, accueil" prefetch={false}>
             <Image className="mg-logo" src={logo} alt="VITRIX" sizes="145px" />
-          </a>
+          </Link>
           <nav aria-label="Sur cette page">
             <a href="#prestations">Prestations</a>
             <a href="#zones">Nos villes</a>

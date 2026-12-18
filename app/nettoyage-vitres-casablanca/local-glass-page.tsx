@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Building2, CalendarCheck, Check, ClipboardList, Ruler, ShieldCheck } from "lucide-react";
 import { GlassQuoteForm } from "./quote-form";
 import { ServiceCTA, ServiceFAQ, ServiceImage, ServiceLayout, ServiceSection, reviews } from "./service-layout";
@@ -77,7 +78,7 @@ export function LocalGlassPage({ city, path, title, description, intro, sectionT
     <section className={styles.hero} aria-labelledby="local-glass-title">
       <div className={`shell ${styles.split}`}>
         <div>
-          <nav className={styles.breadcrumb} aria-label="Fil d’Ariane"><a href="/">Accueil</a> / <a href="/nettoyage-vitres-casablanca">Nettoyage de vitres</a> / <span aria-current="page">{city}</span></nav>
+          <nav className={styles.breadcrumb} aria-label="Fil d’Ariane"><Link href="/" prefetch={false}>Accueil</Link> / <a href="/nettoyage-vitres-casablanca">Nettoyage de vitres</a> / <span aria-current="page">{city}</span></nav>
           <h1 id="local-glass-title">{title}</h1>
           <p>{intro}</p>
           <div className={styles.actions}>

@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, Check, ChevronRight, MessageCircle, Phone, ShieldCheck, Sparkles } from "lucide-react";
 
@@ -68,7 +69,7 @@ export function SeoServicePage({
   return (
     <main id="top">
       <header className="topbar shell">
-        <a className="brand" href="/" aria-label="VITRIX - accueil">
+        <Link className="brand" href="/" aria-label="VITRIX - accueil" prefetch={false}>
           <img
             className="brand-logo"
             src="/vitrix-logo-transparent.png"
@@ -76,7 +77,7 @@ export function SeoServicePage({
             width="900"
             height="166"
           />
-        </a>
+        </Link>
         <div className="header-actions">
           <a className="phone-link" href={`tel:${PHONE_LINK}`} aria-label={`Appeler le ${PHONE_DISPLAY}`}>
             <Phone size={17} aria-hidden="true" />
@@ -92,7 +93,7 @@ export function SeoServicePage({
       {/* Breadcrumb Navigation for SEO */}
       <nav className="shell" aria-label="Fil d'ariane" style={{ marginTop: "14px", marginBottom: "-10px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "var(--muted)" }}>
-          <a href="/" style={{ color: "var(--blue)", fontWeight: "600" }}>Accueil</a>
+          <Link href="/" style={{ color: "var(--blue)", fontWeight: "600" }} prefetch={false}>Accueil</Link>
           <ChevronRight size={14} />
           <span>{eyebrow}</span>
         </div>

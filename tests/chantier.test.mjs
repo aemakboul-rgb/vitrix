@@ -20,6 +20,7 @@ test("Chantier : quatre routes indexables, médias, formulaire et maillage", asy
   const descriptions = new Set();
   const headings = new Set();
   const checked = new Set();
+  const questions = new Set();
   assert.equal(links.size, 19);
   for (const path of paths) {
     assert(links.has(path));
@@ -48,6 +49,17 @@ test("Chantier : quatre routes indexables, médias, formulaire et maillage", asy
     assert.doesNotMatch(main, /<video[^>]*autoplay|\/archives\/|retouche\.webp/i);
     assert.match(main, /Montage illustratif/);
     assert.match(main, /Visite technique VITRIX avant devis/);
+    assert.match(main, /Pourquoi choisir VITRIX/);
+    const faq = main.match(/<section[^>]*id="questions"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert(faq, path);
+    const items = [...faq.matchAll(/<summary>([^<]+)<\/summary>/g)];
+    assert(items.length >= 7 && items.length <= 8, path);
+    for (const [, question] of items) {
+      assert(!questions.has(question), question);
+      questions.add(question);
+    }
+    const hero = main.match(/<section[^>]*id="presentation"[^>]*>[\s\S]*?<img\b[^>]*>/)?.[0];
+    assert(hero && /fetchPriority="high"/i.test(hero) && /loading="eager"/.test(hero), path);
     assert.match(main, /<form\b/);
     assert.match(main, /href="https:\/\/wa\.me\/212705540864\?text=/);
     assert.match(main, /href="tel:\+212705540864"/);

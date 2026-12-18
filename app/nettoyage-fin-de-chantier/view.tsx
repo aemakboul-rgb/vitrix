@@ -34,10 +34,16 @@ function Photo({ id, hero = false }: { id: keyof typeof photos; hero?: boolean }
 }
 
 const tasks = [
-  [Sparkles, "Poussières de chantier", "Aspiration professionnelle des sols et dépoussiérage des plinthes, rebords, prises en surface et menuiseries accessibles."],
-  [Layers, "Sols et revêtements", "Lavage du carrelage et des sols selon leur finition. Sur marbre ou pierre, la méthode dépend de la sensibilité du support."],
-  [PanelsTopLeft, "Vitrages et rails", "Lavage des vitres et baies accessibles. Précisez les faces, encadrements et rails à inclure, ainsi que la présence de films."],
-  [Bath, "Cuisine et sanitaires", "Nettoyage des plans de travail dégagés, éviers, vasques, parois et faïences. Les intérieurs des placards vides se précisent au devis."],
+  [Sparkles, "Dépoussiérage approfondi", "Nous dépoussiérons les rebords, les portes, les plinthes et les menuiseries accessibles. L’aspiration des angles et des sols précède le lavage pour éviter de transformer la poussière fine en traces."],
+  [Layers, "Sols, carrelages et revêtements", "Nous adaptons le lavage à la finition du sol. Sur le marbre, la pierre ou un carrelage neuf, nous vérifions la compatibilité de la méthode avant d’intervenir."],
+  [PanelsTopLeft, "Vitrages, cadres et rails", "Nous retirons les dépôts dans les rails et sur les cadres, puis lavons les faces accessibles retenues au devis. Nous contrôlons ensuite les bords du verre et les seuils."],
+  [Bath, "Cuisines et sanitaires", "Nous nettoyons les plans de travail dégagés, éviers, vasques, parois et faïences. Si vous souhaitez inclure l’intérieur des placards, prévoyez de les vider avant le passage."],
+] as const;
+
+const reasons = [
+  [ClipboardCheck, "Un devis adapté à vos travaux", "Nous détaillons les pièces, les surfaces et les finitions avec vous. Vous savez si le lavage des vitres inclut les cadres et si les sols voisins sont pris en charge."],
+  [Layers, "Du matériel adapté au support", "Nous examinons les revêtements et les traces avant de choisir le matériel professionnel. Pour un sol fragile, nous vérifions si un lavage manuel est préférable à la monobrosse."],
+  [Phone, "Un contact direct jusqu’aux finitions", "Vous convenez du créneau et des accès directement avec VITRIX. Nous contrôlons les finitions avant livraison. Si un point demande un suivi après notre passage, envoyez-nous une photo."],
 ] as const;
 
 function Gallery({ page }: { page: WorkPage }) {
@@ -105,12 +111,18 @@ export function WorkPageView({ page }: { page: WorkPage }) {
     </ServiceSection>
     <ServiceSection id="surfaces" title="Quelles surfaces faut-il nettoyer ?">
       <div className={shared.split}>
-        <div className={styles.tasks}>{tasks.map(([Icon, title, body]) => <div key={title}>
-          <Icon aria-hidden="true" size={22} /><div><h3>{title}</h3><p>{body}</p></div>
-        </div>)}</div>
+        <div className={styles.tasks}>
+          <p><strong>Prestations sur devis</strong> · Nous définissons avec vous les pièces et les tâches à inclure parmi les prestations suivantes.</p>
+          {tasks.map(([Icon, title, body]) => (
+            <div key={title}>
+              <Icon aria-hidden="true" size={22} />
+              <div><h3>{title}</h3><p>{body}</p></div>
+            </div>
+          ))}
+        </div>
         <div>
           <Photo id={page.extra} />
-          <p className={styles.note}><strong>Peinture, plâtre, ciment ou colle ?</strong> Selon le support, un essai sur une petite zone peut être nécessaire. La monobrosse est envisagée uniquement pour un sol compatible. Certaines marques peuvent être des dommages permanents.</p>
+          <p className={styles.note}><strong>À évaluer séparément</strong> · Les traces de plâtre, de peinture, de ciment ou de colle peuvent nécessiter un essai sur une petite zone et un devis complémentaire. Nous distinguons les dépôts à retirer des rayures ou des altérations permanentes.</p>
         </div>
       </div>
     </ServiceSection>
@@ -122,6 +134,17 @@ export function WorkPageView({ page }: { page: WorkPage }) {
           <li><h3>Évaluez les accès avec VITRIX</h3><p>{page.assessment}</p></li>
           <li><h3>Validez le périmètre avant le passage</h3><p>Convenez des pièces, des résidus à traiter et du créneau. Après le nettoyage, vérifiez les finitions prévues au devis, notamment les angles, rails et seuils.</p></li>
         </ol>
+      </div>
+    </ServiceSection>
+    <ServiceSection id="pourquoi-vitrix" title="Pourquoi choisir VITRIX ?">
+      <div className={styles.cases}>
+        {reasons.map(([Icon, title, description]) => (
+          <article key={title} className={shared.card}>
+            <Icon size={24} aria-hidden="true" />
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
       </div>
     </ServiceSection>
     <Gallery page={page} />

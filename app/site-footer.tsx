@@ -1,29 +1,10 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { phone, reviews } from "./nettoyage-vitres-casablanca/service-layout";
 import styles from "./site-footer.module.css";
 
 const whatsapp = "https://wa.me/212705540864?text=" + encodeURIComponent("Bonjour VITRIX, je souhaite recevoir un devis pour un service de nettoyage.");
-
-const serviceColumns = [
-  [
-    { label: "Grand ménage" },
-    { label: "Nettoyage de villas et appartements" },
-    { label: "Nettoyage de fin de chantier" },
-    { label: "Nettoyage et entretien de bureaux" },
-    { label: "Services de femme de ménage", href: "/femme-de-menage-casablanca" },
-  ],
-  [
-    { label: "Nettoyage de vitres et baies vitrées", href: "/nettoyage-vitres-casablanca" },
-    { label: "Nettoyage de vitrines et enseignes commerciales", links: [
-      { label: "Nettoyage de vitrines", href: "/nettoyage-vitrines-magasins-casablanca" },
-      { label: "enseignes commerciales", href: "/nettoyage-enseignes-magasins-casablanca" },
-    ] },
-    { label: "Nettoyage de panneaux solaires", href: "/nettoyage-panneaux-solaires-casablanca" },
-    { label: "Nettoyage de façades Alucobond", href: "/nettoyage-facades-alucobond-casablanca" },
-    { label: "Nettoyage de canapés, tapis et moquettes" },
-  ],
-] satisfies { label: string; href?: string; links?: { label: string; href: string }[] }[][];
 
 const legalRoutes: { about?: string; legal?: string; privacy?: string } = {};
 
@@ -40,7 +21,7 @@ export function SiteFooter() {
         </section>
         <div className={styles.blocks}>
           <section aria-label="VITRIX">
-            <a href="/" className={styles.brand}><Image src="/vitrix-logo-transparent.png" alt="VITRIX" width={900} height={166} sizes="150px" /></a>
+            <Link href="/" prefetch={false} className={styles.brand}><Image src="/vitrix-logo-transparent.png" alt="VITRIX" width={900} height={166} sizes="150px" /></Link>
             <p>VITRIX est une entreprise de nettoyage professionnel à Casablanca. Nous intervenons également à Bouskoura, à Dar Bouazza et dans les environs. Du grand ménage d’une villa à l’entretien régulier de bureaux, nous proposons aux particuliers, aux entreprises et aux commerces des prestations adaptées à leurs locaux.</p>
             <div className={styles.legal}>
               <h2>Informations légales de VITRIX</h2>
@@ -65,11 +46,34 @@ export function SiteFooter() {
           </section>
           <section className={styles.services} aria-labelledby="footer-services">
             <h2 id="footer-services">Nos services</h2>
-            <div className={styles.serviceColumns}>{serviceColumns.map(column => <ul key={column[0].label}>
-              {column.map(({ label, href, links }) => <li key={label}>{href
-                ? <a href={href}>{label}</a>
-                : links ? <><a href={links[0].href}>{links[0].label}</a> et <a href={links[1].href}>{links[1].label}</a></> : label}</li>)}
-            </ul>)}</div>
+            <div className={styles.serviceColumns}>
+              <ul>
+                <li>Grand ménage</li>
+                <li>
+                  Nettoyage de villas et appartements
+                  <a href="/nettoyage-vitres-domicile-casablanca">Vitres à domicile</a>
+                </li>
+                <li>Nettoyage de fin de chantier</li>
+                <li>
+                  Nettoyage et entretien de bureaux
+                  <a href="/nettoyage-vitres-bureaux-casablanca">Vitres de bureaux</a>
+                </li>
+                <li><a href="/femme-de-menage-casablanca">Services de femme de ménage</a></li>
+              </ul>
+              <ul>
+                <li>
+                  <a href="/nettoyage-vitres-casablanca">Nettoyage de vitres et baies vitrées</a>
+                  <a href="/nettoyage-vitres-restaurants-cafes-casablanca">Vitres de restaurants et cafés</a>
+                </li>
+                <li>
+                  <a href="/nettoyage-vitrines-magasins-casablanca">Nettoyage de vitrines de magasins</a>
+                  <a href="/nettoyage-enseignes-magasins-casablanca">Nettoyage d’enseignes commerciales</a>
+                </li>
+                <li><a href="/nettoyage-panneaux-solaires-casablanca">Nettoyage de panneaux solaires</a></li>
+                <li><a href="/nettoyage-facades-alucobond-casablanca">Nettoyage de façades Alucobond</a></li>
+                <li>Nettoyage de canapés, tapis et moquettes</li>
+              </ul>
+            </div>
           </section>
           <section aria-labelledby="footer-areas">
             <h2 id="footer-areas">Zones d’intervention</h2>
@@ -87,7 +91,8 @@ export function SiteFooter() {
           {legalRoutes.legal ? <a href={legalRoutes.legal}>Mentions légales</a> : <span>Mentions légales</span>}
           {legalRoutes.privacy ? <a href={legalRoutes.privacy}>Politique de confidentialité</a> : <span>Politique de confidentialité</span>}
           {reviews && <a href={reviews} target="_blank" rel="noreferrer">Lire nos avis sur Google <ArrowRight size={15} aria-hidden="true" /></a>}
-          <a href="/#tarifs">Tarifs de nettoyage</a>
+          <Link href="/#tarifs" prefetch={false}>Tarifs de nettoyage</Link>
+          <a href="/prix-nettoyage-vitres-casablanca">Tarifs du nettoyage de vitres</a>
           <a href="/conseils-nettoyage-casablanca">Préparer un devis de nettoyage</a>
         </div>
       </div>

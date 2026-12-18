@@ -2,7 +2,7 @@
 .hero h1 { color:var(--navy-deep); font-size:clamp(32px,3.85vw,52px); letter-spacing:-.038em; line-height:1.08; margin:20px 0 16px; text-wrap:balance; font-weight:800; }
 .hero p { font-size:clamp(16px,1.3vw,18px); color:#405972; line-height:1.62; }
 .hero :global(.button), .final :global(.button), .form button { gap:9px; padding:11px 16px; }
-.hero :global(.button-green), .form button, .final :global(.button-green) { background:#107343; color:white; }
+.hero ~ :global(.mobile-sticky) a:first-child, .hero :global(.button-green), .form button, .final :global(.button-green) { background:#107343; color:white; }
 .hero :global(.button-green:hover), .form button:hover, .final :global(.button-green:hover) { background:#095936; }
 .crumbs, .crumbs span, .trust, .call, .links, .links a, .relatedLinks, .factors li, .final { display:flex; align-items:center; gap:9px; }
 .crumbs, .links, .relatedLinks, .trust, .final { flex-wrap:wrap; }

@@ -1,5 +1,6 @@
 "use client";
 
+import { FloorMethod } from "./company/floor-method";
 import { CaseStudies } from "./company/case-studies";
 /* eslint-disable @next/next/no-img-element */
 
@@ -441,23 +442,11 @@ export default function Home() {
 
       <section className="difference section" aria-labelledby="difference-title">
         <div className="shell difference-grid">
-          <div className="difference-image">
-            <img
-              src="/before-after-glass.webp"
-              alt="Illustration d’une vitrine avant et après un nettoyage"
-              width="1500"
-              height="844"
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="before-label">AVANT</span>
-            <span className="after-label">APRÈS</span>
-            <span className="split-line" aria-hidden="true" />
-          </div>
+          <FloorMethod />
           <div className="difference-copy">
             <p className="eyebrow blue">NOS RÉALISATIONS</p>
             <h2 id="difference-title">Découvrez le travail VITRIX en images</h2>
-            <p className="difference-lead">Cette illustration présente le type de résultat recherché. Nos vidéos montrent des interventions VITRIX sur des surfaces vitrées.</p>
+            <p className="difference-lead">Une monobrosse passe sur le sol d’un local professionnel. Retrouvez aussi dans la galerie les interventions documentées sur les surfaces vitrées.</p>
             <div className="promise-grid">
               {[
                 { title: "Photos utiles pour préparer le devis", icon: Images },

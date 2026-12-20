@@ -1,3 +1,4 @@
+import { checkEvidencePdf } from "./check-evidence-pdf.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -51,6 +52,7 @@ test("priority pages expose service links, contact paths and forms in initial HT
     for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
       const target = new URL(href, origin);
       assert.equal(target.origin, origin, href);
+      if (await checkEvidencePdf(target.pathname, origin)) continue;
       if (target.pathname.endsWith(".webp")) {
         if (process.env.VITRIX_TEST_PRODUCTION === "1") {
           const image = await fetch(target, { method: "HEAD", redirect: "manual" });

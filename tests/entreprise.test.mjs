@@ -1,3 +1,4 @@
+import { checkEvidencePdf } from "./check-evidence-pdf.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -35,7 +36,8 @@ test("Company pages expose distinct FAQs, service links, verified media and cont
       questions.add(question);
     }
     for (const [, href] of main.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) {
-      assert(sitemap.has(new URL(href, origin).pathname), href);
+      const pathname = new URL(href, origin).pathname;
+      if (!await checkEvidencePdf(pathname, origin)) assert(sitemap.has(pathname), href);
     }
     const graph = [...main.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].flatMap(([, data]) => JSON.parse(data)["@graph"]);
     assert.equal(graph[0].url, origin + path);

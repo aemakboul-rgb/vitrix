@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Check, ClipboardCheck, Layers, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ServiceLayout, ServiceSection, phone, reviews } from "../nettoyage-vitres-casablanca/service-layout";
 import shared from "../nettoyage-vitres-casablanca/service.module.css";
@@ -71,7 +72,7 @@ export function CompanyPage({ pageKey }: { pageKey: PageKey }) {
       <section className={styles.hero} aria-labelledby="presentation-title">
         <div className={`shell ${shared.split}`}>
           <div>
-            <nav className={styles.crumbs} aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-current="page">{page.name}</span></nav>
+            <nav className={styles.crumbs} aria-label="Fil d’Ariane"><Link href="/" prefetch={false}>Accueil</Link><span aria-current="page">{page.name}</span></nav>
             <h1 id="presentation-title">{page.heading}</h1>
             <p>{page.intro}</p>
             <div className={shared.actions}>
@@ -105,12 +106,12 @@ export function CompanyPage({ pageKey }: { pageKey: PageKey }) {
             <figcaption>Baie vitrée après lavage. Photo d’intervention VITRIX.</figcaption>
           </figure>
           <div>
-        <p>Consultez les interventions de lavage de vitres documentées dans notre galerie, puis retrouvez les avis sur la fiche Google de VITRIX.</p>
-        <div className={styles.links}>
-          <a href={gallery}>Voir les interventions de nettoyage de vitres</a>
-          <a href={reviews} target="_blank" rel="noreferrer">Lire les avis Google</a>
-        </div>
-        <p><Check size={16} aria-hidden="true" /> Pour toute question après un passage, contactez <a href="mailto:qualite@vitres.online">qualite@vitres.online</a>.</p>
+            <p>Consultez les interventions de lavage de vitres documentées dans notre galerie, puis retrouvez les avis sur la fiche Google de VITRIX.</p>
+            <div className={styles.links}>
+              <a href={gallery}>Voir les interventions de nettoyage de vitres</a>
+              <a href={reviews} target="_blank" rel="noreferrer">Lire les avis Google</a>
+            </div>
+            <p><Check size={16} aria-hidden="true" /> Pour toute question après un passage, contactez <a href="mailto:qualite@vitres.online">qualite@vitres.online</a>.</p>
           </div>
         </div>
       </ServiceSection>

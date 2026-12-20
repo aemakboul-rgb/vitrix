@@ -6,7 +6,7 @@ import styles from "./site-footer.module.css";
 
 const whatsapp = "https://wa.me/212705540864?text=" + encodeURIComponent("Bonjour VITRIX, je souhaite recevoir un devis pour un service de nettoyage.");
 
-const legalRoutes: { about?: string; legal?: string; privacy?: string } = {};
+const legalRoutes: { about?: string; legal?: string; privacy?: string } = { about: "/notre-entreprise" };
 
 export function SiteFooter() {
   return (
@@ -81,6 +81,8 @@ export function SiteFooter() {
             <p>Nous intervenons également à Tamaris, Nouaceur, Médiouna, Tit Mellil, Mohammedia et Aïn Harrouda.</p>
             <ul>
               <li><a href="/nettoyage-vitres-casablanca">Nettoyage de vitres à Casablanca</a></li>
+              <li><a href="/societe-de-nettoyage-bouskoura">Entreprise de nettoyage à Bouskoura</a></li>
+              <li><a href="/societe-de-nettoyage-dar-bouazza">Entreprise de nettoyage à Dar Bouazza et Tamaris</a></li>
               <li><a href="/nettoyage-vitres-bouskoura">Nettoyage de vitres à Bouskoura</a></li>
               <li><a href="/nettoyage-vitres-dar-bouazza">Nettoyage de vitres à Dar Bouazza</a></li>
             </ul>

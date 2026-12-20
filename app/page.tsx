@@ -236,6 +236,14 @@ export default function Home() {
           <a href="#top">Accueil</a>
           <a href="#nos-services">Services</a>
           <a href="#tarifs">Tarifs</a>
+          <details className={tariffStyles.companyMenu}>
+            <summary>VITRIX</summary>
+            <div>
+              <a href="/notre-entreprise">Notre entreprise</a>
+              <a href="/societe-de-nettoyage-bouskoura">Nettoyage à Bouskoura</a>
+              <a href="/societe-de-nettoyage-dar-bouazza">Nettoyage à Dar Bouazza</a>
+            </div>
+          </details>
           <a href="#difference-title">Réalisations</a>
           <a href="#devis">Contact</a>
         </nav>
@@ -252,6 +260,9 @@ export default function Home() {
             <a href="#top">Accueil</a>
             <a href="#nos-services">Services</a>
           <a href="#tarifs">Tarifs</a>
+            <a href="/notre-entreprise">Notre entreprise</a>
+            <a href="/societe-de-nettoyage-bouskoura">Nettoyage à Bouskoura</a>
+            <a href="/societe-de-nettoyage-dar-bouazza">Nettoyage à Dar Bouazza</a>
             <a href="#difference-title">Réalisations</a>
             <a href="#devis">Contact</a>
           </nav>

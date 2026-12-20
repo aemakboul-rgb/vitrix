@@ -60,3 +60,8 @@
 @media (min-width: 1120px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 349px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 901px) and (max-width: 1100px) { .navigation.navigation { gap: 11px; } }
+
+.companyMenu { position: relative; color: var(--navy); font-size: 14px; font-weight: 750; }
+.companyMenu summary { cursor: pointer; padding-block: 13px; }
+.companyMenu > div { position: absolute; z-index: 20; top: 100%; left: 0; display: grid; width: max-content; max-width: 260px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: var(--shadow); }
+.companyMenu summary:focus-visible { outline: 3px solid #1874cc; outline-offset: 3px; }

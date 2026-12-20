@@ -117,4 +117,22 @@
       <image:loc>https://www.vitres.online/fin-de-chantier/villa-avant-nettoyage-fin-de-chantier.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.vitres.online/notre-entreprise</loc>
+    <image:image>
+      <image:loc>https://www.vitres.online/vitres-casablanca/youssef-responsable-vitrix.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.vitres.online/societe-de-nettoyage-bouskoura</loc>
+    <image:image>
+      <image:loc>https://www.vitres.online/services/nettoyage-entretien-villas.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.vitres.online/societe-de-nettoyage-dar-bouazza</loc>
+    <image:image>
+      <image:loc>https://www.vitres.online/fin-de-chantier/visite-technique-vitrages-apres-travaux-vitrix.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>

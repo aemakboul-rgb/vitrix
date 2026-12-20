@@ -21,8 +21,13 @@ const portrait = "/vitres-casablanca/youssef-responsable-vitrix.webp";
 const gallery = "/nettoyage-vitres-casablanca#realisations";
 const visuals = {
   "notre-entreprise": [portrait, "Youssef Makboul, responsable VITRIX", "Portrait du responsable de VITRIX", false],
-  "societe-de-nettoyage-bouskoura": ["/services/nettoyage-entretien-villas.webp", "Intérieur d’une villa pendant le nettoyage", "Illustration du nettoyage à domicile", true],
-  "societe-de-nettoyage-dar-bouazza": ["/fin-de-chantier/visite-technique-vitrages-apres-travaux-vitrix.webp", "Visite technique VITRIX devant une baie vitrée", "Visite technique VITRIX avant devis", false],
+  "societe-de-nettoyage-bouskoura": ["/vitres-casablanca/baie-vitree-raclette.webp", "Raclette passée sur une grande baie vitrée lors d’une intervention VITRIX", "Nettoyage d’une baie vitrée en cours. Photographie d’intervention VITRIX, sans localisation précisée.", false],
+  "societe-de-nettoyage-dar-bouazza": ["/fin-de-chantier/villa-avant-nettoyage-fin-de-chantier.webp", "Séjour de villa avec les matériaux présents avant le nettoyage de fin de chantier", "État du séjour avant une intervention de remise en état à Dar Bouazza.", false],
+} as const;
+const realizationVisuals = {
+  "notre-entreprise": ["/vitres-casablanca/baie-vitree-apres.webp", "Baie vitrée d’angle côté piscine après le lavage", "Baie vitrée après lavage. Photographie d’intervention VITRIX."],
+  "societe-de-nettoyage-bouskoura": ["/vitres-casablanca/baie-vitree-apres.webp", "Baie vitrée d’angle côté piscine après le lavage", "Baie vitrée après lavage. Photographie d’intervention VITRIX, sans localisation précisée."],
+  "societe-de-nettoyage-dar-bouazza": ["/vitres-casablanca/baie-raclette-terrasse.webp", "Raclette sur une baie vitrée savonnée pendant le nettoyage", "Passage de la raclette sur une baie vitrée. Photographie d’intervention VITRIX, sans localisation précisée."],
 } as const;
 
 const specialty = [
@@ -58,6 +63,7 @@ export function CompanyPage({ pageKey }: { pageKey: PageKey }) {
   const page = companyPages[pageKey];
   const url = origin + "/" + pageKey;
   const [src, alt, caption, illustration] = visuals[pageKey];
+  const [realizationSrc, realizationAlt, realizationCaption] = realizationVisuals[pageKey];
   const contact = "https://wa.me/212705540864?text=" + encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour un nettoyage" + (page.city ? " à " + page.city : "") + ".");
   const schema = {
     "@context": "https://schema.org",
@@ -107,9 +113,9 @@ export function CompanyPage({ pageKey }: { pageKey: PageKey }) {
         <div className={shared.split}>
           <figure className={shared.figure}>
             <div className={shared.photo}>
-              <Image src="/vitres-casablanca/baie-vitree-apres.webp" alt="Baie vitrée d’angle côté piscine après le lavage" fill sizes="(max-width: 760px) 94vw, 48vw" />
+              <Image src={realizationSrc} alt={realizationAlt} fill sizes="(max-width: 760px) 94vw, 48vw" />
             </div>
-            <figcaption>Baie vitrée après lavage. Photo d’intervention VITRIX.</figcaption>
+            <figcaption>{realizationCaption}</figcaption>
           </figure>
           <div>
             <p>Consultez les interventions de lavage de vitres documentées dans notre galerie, puis retrouvez les avis sur la fiche Google de VITRIX.</p>

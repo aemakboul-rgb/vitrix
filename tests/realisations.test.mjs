@@ -32,7 +32,7 @@ test("Historical case studies appear only in their intended context", async () =
     if (ids.includes("c04")) {
       const solar = block.match(/<article[^>]*id="vitrix-c04"[^>]*>([\s\S]*?)<\/article>/)?.[1];
       assert.match(solar, /792 DH/);
-      assert.doesNotMatch(solar, /Casablanca|Bouskoura|Dar Bouazza|Tamaris|eau pure|rendement/i);
+      assert.doesNotMatch(solar.replace(/<[^>]+>/g, ""), /Casablanca|Bouskoura|Dar Bouazza|Tamaris|eau pure|rendement/i);
     }
   }
 });

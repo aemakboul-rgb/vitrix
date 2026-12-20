@@ -1,3 +1,4 @@
+import { checkEvidencePdf } from "./check-evidence-pdf.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
@@ -66,6 +67,7 @@ test("Chantier : quatre routes indexables, médias, formulaire et maillage", asy
     for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
       const url = new URL(href, root);
       assert.equal(url.origin, root);
+      if (await checkEvidencePdf(url.pathname, root)) continue;
       if (!url.pathname.endsWith(".webp")) assert(links.has(url.pathname), href);
     }
     for (const other of paths) if (other !== path) assert(main.includes('href="' + other + '"'));

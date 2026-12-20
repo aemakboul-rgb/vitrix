@@ -1,0 +1,23 @@
+.intro { max-width: 70ch; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); align-items: stretch; gap: clamp(14px,2vw,24px); margin-block:24px 8px; }
+.card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #d7e5ef; border-radius:18px; background:#fff; box-shadow:0 9px 28px #082b4f0d; }
+.card > div { display:flex; flex-direction:column; align-items:flex-start; flex:1; padding:clamp(18px,2vw,26px); gap:9px; }
+.card h3 { color:var(--navy); margin:0; font-size:clamp(19px,1.8vw,23px); line-height:1.2; }
+.card p { margin:0; }
+.card .place { color:#345a78; font-size:14px; }
+.card .amount { margin-block:5px; padding:10px 12px; border-radius:10px; color:#163854; background:#eef6fc; font-size:14px; line-height:1.6; }
+.caseMedia { position:relative; aspect-ratio:1.65; margin:0; background:#e8f2f9; }
+.caseMedia img { object-fit:cover; }
+.caption { display:block; color:#3b576f; font-size:13px; padding:8px 16px 0; }
+.links { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-top:auto; padding-top:4px; }
+.links a { color:#07519b; text-decoration:underline; text-underline-offset:3px; display:inline-flex; min-height:44px; align-items:center; }
+.clip { margin:0 auto; width:min(100%,450px); }
+.clipMedia { position:relative; overflow:hidden; isolation:isolate; background:#05233f; border-radius:16px; }
+.clipMedia button { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; border:0; padding:0; }
+.clipMedia img { object-fit:cover; }
+.clipMedia video { display:block; width:100%; height:100%; object-fit:contain; }
+.clipMedia button:focus-visible { outline:3px solid #fff; outline-offset:-7px; }
+.play { position:absolute; display:flex; align-items:center; gap:9px; left:50%; bottom:14px; transform:translateX(-50%); max-width:calc(100% - 20px); width:max-content; border-radius:10px; background:#082b4f; color:#fff; font-weight:700; padding:12px 14px; }
+.clip figcaption { font-size:14px; line-height:1.5; color:#345a78; margin-top:8px; }
+
+.clipPortrait { composes: clip; width:min(100%,270px); }

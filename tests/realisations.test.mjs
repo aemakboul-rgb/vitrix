@@ -1,3 +1,4 @@
+import { checkEvidencePdf } from "./check-evidence-pdf.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -21,10 +22,13 @@ test("Historical case studies appear only in their intended context", async () =
     const html = await readFile(new URL("../.next/server/app" + file + ".html", import.meta.url), "utf8");
     assert.deepEqual([...html.matchAll(/id="vitrix-(c0[1-4])"/g)].map(match => match[1]), ids, path);
     assert.match(html, /Montant historique/);
-    assert.doesNotMatch(html, /href="[^"]+\.pdf"/i);
+    const pdfs = [...html.matchAll(/href="(\/preuves-vitrix\/[^"]+\.pdf)"/g)].map(([, url]) => url);
+    assert.equal(pdfs.length, ids.filter(id => id !== "c04").length, path);
+    for (const pdf of pdfs) assert(await checkEvidencePdf(pdf, "https://www.vitres.online"), pdf);
     const block = html.match(/<section[^>]*id="exemples-vitrix"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert(block, path);
     assert.match(block, /Votre devis dépend/);
+    if (pdfs.length) assert.match(block, /ni des factures, ni des engagements tarifaires/);
     if (path.includes("bouskoura")) {
       assert.match(block, /Exemple[s]? (dans la région de Casablanca|régional à Dar Bouazza)/);
       assert.match(block, /Dar Bouazza/);
@@ -34,5 +38,13 @@ test("Historical case studies appear only in their intended context", async () =
       assert.match(solar, /792 DH/);
       assert.doesNotMatch(solar.replace(/<[^>]+>/g, ""), /Casablanca|Bouskoura|Dar Bouazza|Tamaris|eau pure|rendement/i);
     }
+  }
+});
+
+test("Evidence clips have a deferred accessible trigger and no initial video player", async () => {
+  for (const path of ["/index", "/societe-de-nettoyage-dar-bouazza"]) {
+    const html = await readFile(new URL("../.next/server/app" + path + ".html", import.meta.url), "utf8");
+    assert.match(html, /<button[^>]+aria-label="Afficher la vidéo/);
+    assert.doesNotMatch(html, /<video\b/);
   }
 });

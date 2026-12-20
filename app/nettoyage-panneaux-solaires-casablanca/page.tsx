@@ -1,3 +1,4 @@
+import { CaseStudies } from "../company/case-studies";
 import type { Metadata } from "next";
 import { SeoServicePage } from "../seo-page";
 
@@ -54,6 +55,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceData) }} />
       <SeoServicePage
+        supplementaryContent={<CaseStudies ids={["C04"]} currentPath="/nettoyage-panneaux-solaires-casablanca" />}
         eyebrow="SOLAIRE & PHOTOVOLTAÏQUE"
         title="Nettoyage de panneaux solaires à Casablanca"
         intro="VITRIX, entreprise de nettoyage à Casablanca, assure le lavage de panneaux photovoltaïques pour les villas et les sites professionnels. Nous intervenons aussi à Bouskoura, Dar Bouazza, Nouaceur et Daroua."

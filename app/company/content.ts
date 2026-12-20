@@ -2,10 +2,10 @@ export const companyPages = {
   "notre-entreprise": {
     name: "Notre entreprise",
     city: "",
-    title: "VITRIX — Entreprise de nettoyage professionnel à Casablanca",
+    title: "Notre entreprise de nettoyage | VITRIX",
     heading: "Découvrez VITRIX, votre entreprise de nettoyage professionnel",
     description: "Découvrez VITRIX et son responsable Youssef Makboul, nos méthodes de nettoyage, nos réalisations et la préparation d’un devis à Casablanca et dans les environs.",
-    intro: "VITRIX accompagne les particuliers, les entreprises et les commerces à Casablanca, Bouskoura et Dar Bouazza. Youssef Makboul dirige l’activité sous le statut d’auto-entrepreneur. Vous pouvez lui présenter votre besoin et convenir des surfaces à traiter avant de confirmer l’intervention.",
+    intro: "VITRIX est une activité de nettoyage professionnel dirigée par Youssef Makboul sous le statut d’auto-entrepreneur. Nous accompagnons particuliers et professionnels à Casablanca, Bouskoura et Dar Bouazza. Le devis permet de définir les surfaces, l’organisation et les moyens nécessaires.",
     focus: "Une prestation définie avec vous",
     services: [
       ["Logements et mobilier", "Du grand ménage à l’entretien courant, précisez les pièces à traiter. Pour un canapé en tissu, des tapis ou une moquette, indiquez la matière et les taches à examiner."],
@@ -14,7 +14,7 @@ export const companyPages = {
     ],
     method: [
       ["Décrire le site", "Indiquez la ville, le type de bien et les surfaces à traiter. Des photos renseignent sur les accès, l’état des pièces et la présence de résidus."],
-      ["Définir le devis", "Nous vérifions le périmètre et la méthode avec vous. Selon les surfaces, le matériel peut comprendre une raclette, une perche, des microfibres ou un aspirateur professionnel."],
+      ["Définir le devis", "Nous vérifions le périmètre et la méthode avec vous. Selon les surfaces, nous pouvons mobiliser une perche, un mouilleur, une raclette, un aspirateur professionnel ou une monobrosse. Si nécessaire, le matériel adapté peut être loué."],
       ["Organiser le passage", "Nous convenons des accès et de l’ordre des travaux pour limiter la gêne. Les points prévus au devis peuvent être vérifiés avant la fin du passage."],
     ],
     pricing: "Le devis dépend des surfaces, de leur état, des accès, du matériel et de la fréquence souhaitée. Pour comparer deux offres, vérifiez les pièces concernées, les faces des vitrages et les tâches incluses.",
@@ -33,10 +33,10 @@ export const companyPages = {
   "societe-de-nettoyage-bouskoura": {
     name: "Nettoyage à Bouskoura",
     city: "Bouskoura",
-    title: "Entreprise de nettoyage à Bouskoura | VITRIX",
+    title: "Société de nettoyage à Bouskoura | VITRIX",
     heading: "Entreprise de nettoyage à Bouskoura",
-    description: "VITRIX intervient à Bouskoura, Ville Verte et Golf City pour le nettoyage de villas, appartements et bureaux. Précisez votre besoin pour obtenir un devis.",
-    intro: "À Bouskoura, VITRIX intervient à domicile et dans les locaux professionnels. À Ville Verte ou à Golf City, nous préparons le nettoyage selon les pièces à traiter, les niveaux et les conditions d’accès à la résidence.",
+    description: "Nettoyage de villas, baies vitrées et locaux à Bouskoura, Ville Verte et Golf City. VITRIX prépare votre devis selon le bien et les accès.",
+    intro: "À Bouskoura, le nettoyage d’une villa ou d’un appartement dépend des niveaux, des accès à la résidence et des surfaces à traiter. VITRIX intervient pour des nettoyages ponctuels, notamment à Ville Verte et Golf City, selon le périmètre convenu.",
     focus: "De la villa aux locaux professionnels",
     services: [
       ["Grand ménage de villas et d’appartements", "Définissez les pièces à traiter en priorité. Pour une villa à plusieurs niveaux, distinguez les espaces de vie, les chambres, les sanitaires et les annexes."],
@@ -64,10 +64,10 @@ export const companyPages = {
   "societe-de-nettoyage-dar-bouazza": {
     name: "Nettoyage à Dar Bouazza",
     city: "Dar Bouazza",
-    title: "Entreprise de nettoyage à Dar Bouazza et Tamaris | VITRIX",
+    title: "Société de nettoyage Dar Bouazza et Tamaris | VITRIX",
     heading: "Entreprise de nettoyage à Dar Bouazza et Tamaris",
-    description: "Nettoyage de villas et appartements à Dar Bouazza et Tamaris. Grand ménage, vitrages, terrasses sur devis et remise en état après rénovation avec VITRIX.",
-    intro: "À Dar Bouazza et Tamaris, VITRIX nettoie les villas et appartements, qu’ils soient occupés ou à préparer avant un état des lieux. Le devis distingue les pièces intérieures du nettoyage des baies, rails et seuils exposés au sable ou aux embruns.",
+    description: "Nettoyage de villas, appartements, vitres et remise en état à Dar Bouazza et Tamaris. Découvrez des réalisations VITRIX et demandez votre devis.",
+    intro: "À Dar Bouazza et Tamaris, VITRIX prépare des interventions pour les villas et résidences, que le logement soit occupé ou en cours de remise en état. Les pièces, terrasses et accès vitrés sont évalués séparément lorsque leur état ou leur exposition l’exige.",
     focus: "Nettoyer les pièces et les accès côté terrasse",
     services: [
       ["Grand ménage de logements", "Précisez les pièces à remettre en état, notamment cuisine, sanitaires et sols. Indiquez si le bien est meublé et si l’intervention précède une remise des clés."],

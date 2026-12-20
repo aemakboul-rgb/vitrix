@@ -6,9 +6,15 @@ import { ServiceLayout, ServiceSection, phone, reviews } from "../nettoyage-vitr
 import shared from "../nettoyage-vitres-casablanca/service.module.css";
 import styles from "../nettoyage-fin-de-chantier/works.module.css";
 import { companyPages } from "./content";
+import { CaseStudies } from "./case-studies";
 import { CompanyQuote } from "./quote";
 
 type PageKey = keyof typeof companyPages;
+const casesByPage = {
+  "notre-entreprise": ["C02", "C03", "C04"],
+  "societe-de-nettoyage-bouskoura": ["C01", "C02"],
+  "societe-de-nettoyage-dar-bouazza": ["C02", "C03"],
+} as const;
 const origin = "https://www.vitres.online";
 const organization = origin + "/#organization";
 const portrait = "/vitres-casablanca/youssef-responsable-vitrix.webp";
@@ -115,6 +121,7 @@ export function CompanyPage({ pageKey }: { pageKey: PageKey }) {
           </div>
         </div>
       </ServiceSection>
+      <CaseStudies ids={casesByPage[pageKey]} currentPath={"/" + pageKey} title={page.city === "Bouskoura" ? "Exemples dans la région de Casablanca" : undefined} />
       <ServiceSection id="demande" title={page.city ? "Votre devis de nettoyage à " + page.city : "Votre devis de nettoyage avec VITRIX"}>
         <div className={styles.quote}>
           <div>

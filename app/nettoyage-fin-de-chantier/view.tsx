@@ -1,3 +1,4 @@
+import { CaseStudies } from "../company/case-studies";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -148,6 +149,7 @@ export function WorkPageView({ page }: { page: WorkPage }) {
       </div>
     </ServiceSection>
     <Gallery page={page} />
+    {city && <CaseStudies ids={city === "Casablanca" ? ["C01"] : city === "Bouskoura" ? ["C02"] : ["C02", "C03"]} currentPath={path} title={city === "Bouskoura" ? "Exemple régional à Dar Bouazza" : undefined} />}
     <ServiceSection id="demande" title={`Prix du nettoyage de fin de chantier${location}`}>
       <div className={styles.quote}>
         <div>
@@ -174,6 +176,9 @@ export function WorkPageView({ page }: { page: WorkPage }) {
       {!city && <p>Nous intervenons également à Mohammedia, Nouaceur, Daroua, Médiouna, Tit Mellil et Aïn Harrouda. Indiquez votre quartier pour confirmer les accès.</p>}
       <h3 className={styles.related}>Pour aller plus loin</h3>
       <div className={styles.relatedLinks}>
+        {city === "Bouskoura" && <a href="/societe-de-nettoyage-bouskoura">Autres services de nettoyage à Bouskoura</a>}
+        {city === "Dar Bouazza" && <a href="/societe-de-nettoyage-dar-bouazza">Autres services à Dar Bouazza et Tamaris</a>}
+        {city === "Casablanca" && <a href="/">Services de nettoyage à Casablanca</a>}
         <a href={glass}>Nettoyage de vitres{location || " à Casablanca"}</a>
         <a href="/femme-de-menage-casablanca">Ménage à domicile après installation</a>
         <a href="/conseils-nettoyage-casablanca">Comparer les devis de nettoyage</a>

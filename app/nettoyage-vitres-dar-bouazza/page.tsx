@@ -24,7 +24,9 @@ export default function Page() {
     <LocalGlassPage city="Dar Bouazza" photo={visuals[2]} path={path} description={description}
       title="Nettoyage de vitres à Dar Bouazza"
       intro="À Dar Bouazza et Tamaris, VITRIX entretient les fenêtres, les baies côté terrasse et les vitrines de commerces. Le lavage aide à retirer les traces d’eau et les dépôts de sable ou d’embruns sur les vitrages exposés. Un passage ponctuel ou régulier permet de retrouver une vue dégagée depuis la villa ou une devanture plus lisible, selon l’exposition et les faces accessibles."
+      caseIds={["C03"]}
       relatedLinks={[
+        { href: "/societe-de-nettoyage-dar-bouazza", label: "Autres services de nettoyage à Dar Bouazza" },
         { href: "/nettoyage-fin-de-chantier-dar-bouazza", label: "Remise en état après travaux à Dar Bouazza" },
         { href: "/nettoyage-vitres-domicile-casablanca", label: "Entretien des vitrages à domicile pour villas et appartements" },
         { href: "/prix-nettoyage-vitres-casablanca#demande", label: "Estimer le prix de votre nettoyage à Dar Bouazza" },

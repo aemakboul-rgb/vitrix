@@ -1,3 +1,5 @@
+import { CaseStudies } from "../company/case-studies";
+import type { CaseId } from "../company/cases";
 import Image from "next/image";
 import Link from "next/link";
 import { Building2, CalendarCheck, Check, ClipboardList, Ruler, ShieldCheck } from "lucide-react";
@@ -32,6 +34,7 @@ type LocalGlassPageProps = {
   featurePhotos: readonly { src: string; alt: string }[];
   details: { title: string; text: string }[];
   faqs: { q: string; a: string }[];
+  caseIds?: readonly CaseId[];
   relatedLinks: { href: string; label: string }[];
 };
 
@@ -55,7 +58,7 @@ const steps = [
   { title: "Nettoyer les vitrages", text: "L’équipe réalise les tâches convenues.", icon: Check },
 ];
 
-export function LocalGlassPage({ city, path, title, description, intro, sectionTitle = `Vos vitrages à ${city}`, quoteTitle = `Prix d’un nettoyage de vitres à ${city}`, quoteMessage = `Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes vitres à ${city}.`, photoDimensions = { width: 1280, height: 853 }, photo, areas, quoteCities = areas, featurePhotos, details, faqs, relatedLinks }: LocalGlassPageProps) {
+export function LocalGlassPage({ city, path, title, description, intro, sectionTitle = `Vos vitrages à ${city}`, quoteTitle = `Prix d’un nettoyage de vitres à ${city}`, quoteMessage = `Bonjour VITRIX, je souhaite un devis pour le nettoyage de mes vitres à ${city}.`, photoDimensions = { width: 1280, height: 853 }, photo, areas, quoteCities = areas, featurePhotos, details, faqs, relatedLinks, caseIds }: LocalGlassPageProps) {
   const origin = "https://www.vitres.online";
   const url = origin + path;
   const supplementaryLinks = serviceLinks.filter(link =>
@@ -120,6 +123,7 @@ export function LocalGlassPage({ city, path, title, description, intro, sectionT
           <a className="button button-primary" href="/nettoyage-vitres-casablanca#realisations">Voir la galerie des interventions</a></div>
       </div>
     </ServiceSection>
+    {caseIds && <CaseStudies ids={caseIds} currentPath={path} />}
     <ServiceSection id="intervention" title="Déroulement de l’intervention">
       <ol className={`${styles.highlights} ${styles.localProcess}`} role="list">
         {steps.map(({ title, text, icon: Icon }, index) => <li key={title}>

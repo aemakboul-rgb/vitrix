@@ -26,6 +26,7 @@ export type SeoServicePageProps = {
   areas: string[];
   details: { title: string; text: string }[];
   faqs?: FaqItem[];
+  supplementaryContent?: React.ReactNode;
   canonicalPath: string;
   relatedLinks?: { href: string; label: string }[];
   children?: ReactNode;
@@ -55,6 +56,7 @@ export function SeoServicePage({
   areas,
   details,
   faqs,
+  supplementaryContent,
   canonicalPath,
   relatedLinks = [],
   children,
@@ -161,6 +163,8 @@ export function SeoServicePage({
           </div>
         </div>
       </section>
+
+      {supplementaryContent}
 
       {faqs && faqs.length > 0 && (
         <section className="faq section">

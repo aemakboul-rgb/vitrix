@@ -70,8 +70,8 @@ test("priority pages expose service links, contact paths and forms in initial HT
   }
 
   const home = await renderedPage("/");
-  assert.match(home, /<title>Entreprise de nettoyage à Casablanca et environs \| VITRIX<\/title>/);
-  assert.match(home, /Entreprise de nettoyage professionnel[\s\S]*à Casablanca et ses environs/);
+  assert.match(home, /<title>Société de nettoyage à Casablanca \| VITRIX<\/title>/);
+  assert.match(home, /Entreprise de nettoyage professionnel[\s\S]*à Casablanca/);
   assert.match(home, /href="\/nettoyage-vitres-casablanca"[^>]*>Nettoyage de vitres à Casablanca/);
   assert.match(home, /<form\b[\s\S]*id="quote_form_submit"/);
   assert.match(home, /<select\b[^>]*name="city"[\s\S]*Mohammédia[\s\S]*Aïn Harrouda/i);

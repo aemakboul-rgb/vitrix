@@ -1,4 +1,6 @@
 "use client";
+
+import { CaseStudies } from "./company/case-studies";
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useRef, type FormEvent } from "react";
@@ -294,10 +296,10 @@ export default function Home() {
         <div className="shell hero-grid">
           <div className="hero-copy">
             <h1 id="hero-title">
-              Entreprise de nettoyage professionnel <em>à Casablanca et ses environs</em>
+              Entreprise de nettoyage professionnel <em>à Casablanca</em>
             </h1>
             <p className="hero-lead">
-              VITRIX accompagne les particuliers et les professionnels pour le ménage, l’entretien des locaux, la fin de chantier, les vitres, les façades et les panneaux solaires.
+              VITRIX accompagne les particuliers, les commerces et les professionnels de Casablanca pour le nettoyage de leurs logements et locaux. Nous préparons chaque intervention selon les surfaces, les accès et l’état des lieux, du lavage des vitres à la remise en état après travaux.
             </p>
             <div className="hero-actions">
               <a
@@ -403,7 +405,7 @@ export default function Home() {
       <section className="value-strip">
         <div className="shell value-inner">
           <p className="eyebrow">PARTICULIERS & PROFESSIONNELS</p>
-          <h2>Un seul contact pour plusieurs besoins de nettoyage.</h2>
+          <h2>Nettoyage des bureaux et locaux professionnels</h2>
           <p>Chaque demande est étudiée selon les espaces, les surfaces, les tâches et les conditions d’accès.</p>
         </div>
       </section>
@@ -434,6 +436,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <CaseStudies ids={["C01", "C03", "C04"]} currentPath="/" />
 
       <section className="difference section" aria-labelledby="difference-title">
         <div className="shell difference-grid">

@@ -18,9 +18,9 @@ const SITE_URL = "https://www.vitres.online";
 const GOOGLE_TAG_MANAGER_ID = "GTM-TSSNX4JW";
 const GOOGLE_ADS_CONVERSION_ID = "AW-18384169283";
 const SEO_TITLE =
-  "Société de nettoyage à Casablanca | VITRIX";
+  "Entreprise de nettoyage à Casablanca et environs | VITRIX";
 const SEO_DESCRIPTION =
-  "VITRIX : nettoyage de vitres, grand ménage et remise en état après travaux à Casablanca, Bouskoura et Dar Bouazza. Demandez un devis adapté à votre bien.";
+  "VITRIX, entreprise de nettoyage à Casablanca, Bouskoura et Dar Bouazza : vitres, panneaux solaires, fin de chantier, ménage et entretien professionnel.";
 
 const SERVICE_AREAS = [
   "Casablanca",

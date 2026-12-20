@@ -178,7 +178,7 @@ export function WorkPageView({ page }: { page: WorkPage }) {
       <div className={styles.relatedLinks}>
         {city === "Bouskoura" && <a href="/societe-de-nettoyage-bouskoura">Autres services de nettoyage à Bouskoura</a>}
         {city === "Dar Bouazza" && <a href="/societe-de-nettoyage-dar-bouazza">Autres services à Dar Bouazza et Tamaris</a>}
-        {city === "Casablanca" && <a href="/">Services de nettoyage à Casablanca</a>}
+        {city === "Casablanca" && <Link href="/" prefetch={false}>Services de nettoyage à Casablanca</Link>}
         <a href={glass}>Nettoyage de vitres{location || " à Casablanca"}</a>
         <a href="/femme-de-menage-casablanca">Ménage à domicile après installation</a>
         <a href="/conseils-nettoyage-casablanca">Comparer les devis de nettoyage</a>

@@ -11,14 +11,17 @@ import {createRoot} from 'react-dom/client';
 import {HeightPage,meta} from './app/_height/view';
 const root=createRoot(document.getElementById("root"));
 window.renderPage=i=>{root.render(<HeightPage key={i} index={i}/>);return meta(i)};
-`,resolveDir:process.cwd(),loader:"tsx"},jsx:"automatic",bundle:true,write:false,outfile:"out.js",loader:{".css":"local-css"},define:{"process.env.NODE_ENV":'"production"'}});
+`,resolveDir:process.cwd(),loader:"tsx"},jsx:"automatic",plugins:[{name:"isolated-next",setup(b){
+ b.onResolve({filter:/^next\/(link|image)$/},a=>({path:a.path,namespace:"standin"}));
+ b.onLoad({filter:/.*/,namespace:"standin"},a=>({resolveDir:process.cwd(),loader:"jsx",contents:a.path==="next/link"?"export default function Link({prefetch,...p}){return <a {...p}/>}":"export default function Image({priority,...p}){return <img {...p}/>}" }))
+}}],bundle:true,write:false,outfile:"out.js",loader:{".css":"local-css"},define:{"process.env.NODE_ENV":'"production"'}});
 const browser=await pw.chromium.launch({headless:true,channel:"msedge"});
 try{
 const tab=await browser.newPage();
 tab.setDefaultTimeout(5000);
 await tab.route("**/*",r=>r.request().resourceType()==="image"?r.fulfill({path:"public/vitrix-logo-transparent.png",contentType:"image/png"}):r.abort());
 await tab.setContent('<!doctype html><html lang="fr"><head><base href="https://test.invalid/"><style>*{box-sizing:border-box}body{font:16px Arial;margin:0}button,input{font:inherit}</style></head><body><div id="root"></div></body></html>');
-for(const file of output.outputFiles)await (file.path.endsWith(".css")?tab.addStyleTag({content:file.text}):tab.addScriptTag({content:file.text}));
+tab.on("pageerror",err=>console.error(err.message.slice(0,180))); await tab.evaluate(()=>{window.process={env:{}}}); for(const file of output.outputFiles)await (file.path.endsWith(".css")?tab.addStyleTag({content:file.text}):tab.addScriptTag({content:file.text}));
 for(const [i,p] of pages.entries()){
  const meta=await tab.evaluate(i=>window.renderPage(i),i);
  await tab.waitForFunction(h=>document.querySelector("h1")?.textContent===h,p.h1);
@@ -41,15 +44,15 @@ for(const [i,p] of pages.entries()){
 assert.equal(await tab.locator("input").count(),17);
 await tab.locator("form button").click();
 assert.equal(await tab.locator("form a").count(),0);
-await tab.locator("input").first().fill("Test privé");
+await tab.locator("input").first().fill("Test privÃ©");
 await tab.locator("input").nth(1).fill("Vitrage");
 await tab.locator("form button").click();
 const link=await tab.locator("form a").getAttribute("href");
-assert.ok(new URL(link).searchParams.get("text").includes("Test privé"));
+assert.ok(new URL(link).searchParams.get("text").includes("Test privÃ©"));
 assert.ok(link.startsWith("https://wa.me/212705540864?"));
 await tab.evaluate(()=>{document.addEventListener("click",e=>e.preventDefault(),true);document.querySelector("form a").click();document.querySelector("header a[href^=tel]").click()});
 const events=await tab.evaluate(()=>window.dataLayer);
-assert.ok(!JSON.stringify(events).includes("Test privé"));
+assert.ok(!JSON.stringify(events).includes("Test privÃ©"));
 for(const key of ["quote_form_start","quote_draft_prepared","phone_click","whatsapp_click"])assert.equal(events.filter(x=>x.event===key).length,1,key);
 console.log("OK 22 pages x 6 widths, metadata, schema, links, form, tracking")
 }finally{await browser.close()}

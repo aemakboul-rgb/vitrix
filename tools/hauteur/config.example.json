@@ -1,0 +1,27 @@
+{
+  "fournisseur": {
+    "modeles": null,
+    "hauteur": null,
+    "deport": null,
+    "charge": null,
+    "dimensions": null,
+    "stationnement": null,
+    "heure": null,
+    "demiJournee": null,
+    "journee": null,
+    "transport": null,
+    "reservation": null,
+    "operateur": null,
+    "assurances": null,
+    "controles": null,
+    "conditions": null
+  },
+  "grille": {
+    "publication": false,
+    "devise": "MAD",
+    "taxes": null,
+    "ponctuel": [],
+    "periodique": [],
+    "validation": null
+  }
+}

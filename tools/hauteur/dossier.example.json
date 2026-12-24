@@ -1,0 +1,20 @@
+{
+  "support": null,
+  "surface_m2": null,
+  "hauteur_m": null,
+  "jours": null,
+  "intervenants": null,
+  "cout_journalier": null,
+  "marge_vente_pct": null,
+  "location": null,
+  "transport": null,
+  "operateurs": null,
+  "produits": null,
+  "materiel": null,
+  "securite": null,
+  "autorisations": null,
+  "assurance": null,
+  "preparation": null,
+  "frais_generaux": null,
+  "autres": null
+}

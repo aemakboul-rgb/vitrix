@@ -353,6 +353,7 @@ export default function Home() {
           <div className="section-heading">
             <h2 id="services-title">Nos services de nettoyage</h2>
             <p>Des prestations ponctuelles ou régulières pour votre logement, votre commerce ou vos locaux professionnels.</p>
+            <p><a href="/nettoyage-en-hauteur-casablanca">Étudier le nettoyage en hauteur de votre bâtiment</a></p>
             <small>Visuels d’illustration des services</small>
           </div>
           <div className="service-grid" ref={serviceGrid}>

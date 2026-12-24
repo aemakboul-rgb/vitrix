@@ -1,0 +1,37 @@
+[
+  {
+    "item": "Mobilisation",
+    "scope": "Acheminement, installation et retour du matériel",
+    "factor": "Distance et nombre de déplacements",
+    "amount": null,
+    "approved": false
+  },
+  {
+    "item": "Accès",
+    "scope": "Location, durée et opérateur selon la formule",
+    "factor": "Hauteur, obstacles, déport et portance",
+    "amount": null,
+    "approved": false
+  },
+  {
+    "item": "Nettoyage",
+    "scope": "Équipe, produits et consommables",
+    "factor": "Surface utile, état et compatibilité",
+    "amount": null,
+    "approved": false
+  },
+  {
+    "item": "Protection",
+    "scope": "Organisation et sécurisation du passage",
+    "factor": "Horaires, autorisations et circulation",
+    "amount": null,
+    "approved": false
+  },
+  {
+    "item": "Entretien",
+    "scope": "Passages prévus sur la période",
+    "factor": "Fréquence et zones à reprendre",
+    "amount": null,
+    "approved": false
+  }
+]

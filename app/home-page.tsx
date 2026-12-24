@@ -239,6 +239,7 @@ export default function Home() {
           <a href="#top">Accueil</a>
           <a href="#nos-services">Services</a>
           <a href="#tarifs">Tarifs</a>
+          <a href="/nettoyage-en-hauteur-casablanca">En hauteur</a>
           <details className={tariffStyles.companyMenu}>
             <summary>VITRIX</summary>
             <div>
@@ -263,6 +264,7 @@ export default function Home() {
             <a href="#top">Accueil</a>
             <a href="#nos-services">Services</a>
           <a href="#tarifs">Tarifs</a>
+          <a href="/nettoyage-en-hauteur-casablanca">En hauteur</a>
             <a href="/notre-entreprise">Notre entreprise</a>
             <a href="/societe-de-nettoyage-bouskoura">Nettoyage à Bouskoura</a>
             <a href="/societe-de-nettoyage-dar-bouazza">Nettoyage à Dar Bouazza</a>

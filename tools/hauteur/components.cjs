@@ -1,0 +1,56 @@
+// Offline component test. No Next server, no requests to analytics or WhatsApp.
+const es=require("esbuild"),fs=require("fs"),assert=require("node:assert/strict");
+const pages=require("../../app/_height/pages.json");
+const map=fs.readFileSync("public/sitemap.xml","utf8");
+const pw=require(process.env.PW_MODULE);
+(async()=>{
+assert.equal(pages.length,22);
+for(const k of ["h1","title","intro","slug"])assert.equal(new Set(pages.map(p=>p[k])).size,22);
+const output=await es.build({stdin:{contents:`
+import {createRoot} from 'react-dom/client';
+import {HeightPage,meta} from './app/_height/view';
+const root=createRoot(document.getElementById("root"));
+window.renderPage=i=>{root.render(<HeightPage key={i} index={i}/>);return meta(i)};
+`,resolveDir:process.cwd(),loader:"tsx"},jsx:"automatic",bundle:true,write:false,outfile:"out.js",loader:{".css":"local-css"},define:{"process.env.NODE_ENV":'"production"'}});
+const browser=await pw.chromium.launch({headless:true,channel:"msedge"});
+try{
+const tab=await browser.newPage();
+tab.setDefaultTimeout(5000);
+await tab.route("**/*",r=>r.request().resourceType()==="image"?r.fulfill({path:"public/vitrix-logo-transparent.png",contentType:"image/png"}):r.abort());
+await tab.setContent('<!doctype html><html lang="fr"><head><base href="https://test.invalid/"><style>*{box-sizing:border-box}body{font:16px Arial;margin:0}button,input{font:inherit}</style></head><body><div id="root"></div></body></html>');
+for(const file of output.outputFiles)await (file.path.endsWith(".css")?tab.addStyleTag({content:file.text}):tab.addScriptTag({content:file.text}));
+for(const [i,p] of pages.entries()){
+ const meta=await tab.evaluate(i=>window.renderPage(i),i);
+ await tab.waitForFunction(h=>document.querySelector("h1")?.textContent===h,p.h1);
+ assert.equal(meta.alternates.canonical,"https://www.vitres.online/"+p.slug);
+ assert.equal(meta.robots.index,!p.draft);
+ assert.equal(map.includes("<loc>"+meta.alternates.canonical+"</loc>"),!p.draft);
+ assert.equal(await tab.locator("h1").count(),1);
+ const graph=JSON.parse(await tab.locator('script[type="application/ld+json"]').textContent())["@graph"];
+ assert.equal(graph[0].url,meta.alternates.canonical);assert.equal(graph[1].itemListElement.at(-1).item,graph[0].url);
+ for(const href of await tab.locator("a").evaluateAll(a=>a.map(x=>x.getAttribute("href")))){
+ if(href.startsWith("/"))assert.ok(map.includes("https://www.vitres.online"+href+"</loc>"),href);
+ if(href.startsWith("#"))assert.equal(await tab.locator(href).count(),1);
+ }
+ for(const width of [320,375,390,768,1024,1440]){
+ await tab.setViewportSize({width,height:850});
+ assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.slug+" "+width);
+ if([0,8,9].includes(i)&&[390,1440].includes(width))await tab.screenshot({path:"../Hauteur-AD/"+p.slug+"-"+width+".png",fullPage:true});
+ }
+}
+assert.equal(await tab.locator("input").count(),17);
+await tab.locator("form button").click();
+assert.equal(await tab.locator("form a").count(),0);
+await tab.locator("input").first().fill("Test privé");
+await tab.locator("input").nth(1).fill("Vitrage");
+await tab.locator("form button").click();
+const link=await tab.locator("form a").getAttribute("href");
+assert.ok(new URL(link).searchParams.get("text").includes("Test privé"));
+assert.ok(link.startsWith("https://wa.me/212705540864?"));
+await tab.evaluate(()=>{document.addEventListener("click",e=>e.preventDefault(),true);document.querySelector("form a").click();document.querySelector("header a[href^=tel]").click()});
+const events=await tab.evaluate(()=>window.dataLayer);
+assert.ok(!JSON.stringify(events).includes("Test privé"));
+for(const key of ["quote_form_start","quote_draft_prepared","phone_click","whatsapp_click"])assert.equal(events.filter(x=>x.event===key).length,1,key);
+console.log("OK 22 pages x 6 widths, metadata, schema, links, form, tracking")
+}finally{await browser.close()}
+})().catch(e=>{console.error(e.message.slice(0,500),e.stack.split("\n").slice(-3));process.exitCode=1})

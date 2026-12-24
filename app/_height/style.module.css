@@ -24,3 +24,17 @@
 .form label{min-width:0}
 .form details>div{padding-bottom:18px}
 @media(min-width:720px){.hero{grid-template-columns:1.6fr 1fr}.grid{grid-template-columns:repeat(3,1fr)}.form details>div{grid-template-columns:1fr 1fr}}
+
+.page .hero{background:linear-gradient(115deg,#f1f8ff,white);padding-inline:clamp(14px,3vw,36px);border-radius:24px}
+.hero aside{box-shadow:0 14px 30px #12365c22;border-top:5px solid #39c4e9}
+.page article{border:1px solid #d6e9f8}
+.page section h2{max-width:36ch}
+.table{overflow:auto}
+.table table{border-collapse:collapse;width:100%;text-align:left}
+.table caption{text-align:left;padding-bottom:16px}
+.table th,.table td{padding:14px;border-bottom:1px solid #c7dceb}
+.table thead{background:#092950;color:white}
+.page summary::marker{color:#0759aa}
+.page a:hover{text-decoration-thickness:2px}
+.page button:hover,.page .cta:hover{background:#063873}
+@media(max-width:719px){.page header img{width:110px;height:auto}.page .cta{margin-right:0}.page .hero a{display:block;padding-block:12px}.table tr{display:grid;gap:4px;margin-bottom:12px}.table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.table th{background:#092950;color:white}.table td,.table th{padding:9px}}

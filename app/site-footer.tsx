@@ -46,6 +46,7 @@ export function SiteFooter() {
           </section>
           <section className={styles.services} aria-labelledby="footer-services">
             <h2 id="footer-services">Nos services</h2>
+            <a href="/nettoyage-en-hauteur-casablanca">Nettoyage en hauteur</a>
             <div className={styles.serviceColumns}>
               <ul>
                 <li>Grand ménage</li>

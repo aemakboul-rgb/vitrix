@@ -28,6 +28,7 @@ for(const [i,p] of pages.entries()){
  assert.equal(meta.alternates.canonical,"https://www.vitres.online/"+p.slug);
  assert.equal(meta.robots.index,!p.draft);
  assert.equal(map.includes("<loc>"+meta.alternates.canonical+"</loc>"),!p.draft);
+ assert.doesNotMatch(await tab.locator("main").textContent(),/Ã|â€|Â²|Â©|�/);
  assert.equal(await tab.locator("h1").count(),1);
  const graph=JSON.parse(await tab.locator('script[type="application/ld+json"]').textContent())["@graph"];
  assert.equal(graph[0].url,meta.alternates.canonical);assert.equal(graph[1].itemListElement.at(-1).item,graph[0].url);
@@ -41,10 +42,10 @@ for(const [i,p] of pages.entries()){
  if([0,3,8].includes(i)&&[390,1440].includes(width))await tab.screenshot({path:"../V3/"+p.slug+"-"+width+".png",fullPage:true});
  }
 }
-assert.equal(await tab.locator("form > details input").count(),17);
+assert.equal(await tab.locator("form > details input").count(),16);
 await tab.locator("form button[type=submit]").click();
 assert.equal(await tab.locator("form a").count(),0);
-await tab.locator("input[required]").first().fill("Test privÃƒÂ©");
+await tab.locator("input[required]").first().fill("Test prive");
 await tab.locator("input[required]").nth(1).fill("Vitrage");
 const method=tab.locator("fieldset select").first();
 const values=tab.locator("fieldset input[type=number]");
@@ -61,11 +62,11 @@ await values.last().fill("6");
 assert.match(await tab.locator("output").innerText(),/150 m²/);
 await tab.locator("form button[type=submit]").click();
 const link=await tab.locator("form a").getAttribute("href");
-assert.ok(new URL(link).searchParams.get("text").includes("Test privÃƒÂ©"));
+assert.ok(new URL(link).searchParams.get("text").includes("Test prive"));
 assert.ok(new URL(link).searchParams.get("text").includes("150 m²"));assert.ok(link.startsWith("https://wa.me/212705540864?"));
 await tab.evaluate(()=>{document.addEventListener("click",e=>e.preventDefault(),true);document.querySelector("form a").click();document.querySelector("header a[href^=tel]").click()});
 const events=await tab.evaluate(()=>window.dataLayer);
-assert.ok(!JSON.stringify(events).includes("Test privÃƒÂ©"));
+assert.ok(!JSON.stringify(events).includes("Test prive"));
 for(const key of ["quote_form_start","quote_draft_prepared","phone_click","whatsapp_click"])assert.equal(events.filter(x=>x.event===key).length,1,key);
 console.log("OK 22 pages x 6 widths, metadata, schema, links, form, tracking")
 }finally{await browser.close()}

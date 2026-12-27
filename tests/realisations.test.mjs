@@ -3,6 +3,15 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+async function rendered(file) {
+  if (process.env.VITRIX_TEST_PRODUCTION !== "1") {
+    return readFile(new URL("../.next/server/app" + file + ".html", import.meta.url), "utf8");
+  }
+  const response = await fetch(new URL(file === "/index" ? "/" : file, "https://www.vitres.online"), {redirect:"manual"});
+  assert.equal(response.status, 200, file);
+  return response.text();
+}
+
 const expected = {
   "/": ["c01", "c03", "c04"],
   "/notre-entreprise": ["c02", "c03", "c04"],
@@ -19,7 +28,7 @@ const expected = {
 test("Historical case studies appear only in their intended context", async () => {
   for (const [path, ids] of Object.entries(expected)) {
     const file = path === "/" ? "/index" : path;
-    const html = await readFile(new URL("../.next/server/app" + file + ".html", import.meta.url), "utf8");
+    const html = await rendered(file);
     assert.deepEqual([...html.matchAll(/id="vitrix-(c0[1-4])"/g)].map(match => match[1]), ids, path);
     assert.match(html, /Montant historique/);
     const pdfs = [...html.matchAll(/href="(\/preuves-vitrix\/[^"]+\.pdf)"/g)].map(([, url]) => url);
@@ -43,7 +52,7 @@ test("Historical case studies appear only in their intended context", async () =
 
 test("Evidence clips have a deferred accessible trigger and no initial video player", async () => {
   for (const path of ["/index", "/societe-de-nettoyage-dar-bouazza"]) {
-    const html = await readFile(new URL("../.next/server/app" + path + ".html", import.meta.url), "utf8");
+    const html = await rendered(path);
     assert.match(html, /<button[^>]+aria-label="Afficher la vidéo/);
     assert.doesNotMatch(html, /<video\b/);
   }

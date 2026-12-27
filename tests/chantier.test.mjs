@@ -22,7 +22,7 @@ test("Chantier : quatre routes indexables, médias, formulaire et maillage", asy
   const headings = new Set();
   const checked = new Set();
   const questions = new Set();
-  assert.equal(links.size, 22);
+  assert.equal(links.size, 25); // 22 pages historiques et 3 services en hauteur
   for (const path of paths) {
     assert(links.has(path));
     const html = await page(path);

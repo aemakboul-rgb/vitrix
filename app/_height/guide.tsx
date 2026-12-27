@@ -5,7 +5,7 @@ import s from "./style.module.css";
 
 export function Guide({index}:{index:number}){
  const p=pages[index];
- const destinations=pages.filter((x,i)=>!x.draft&&i!==index&&(i<9||x.topic===p.topic));
+ const destinations=pages.filter((x,i)=>!x.draft&&i!==index&&(i===0||index===0||x.topic===p.topic||index===8||index===3||index===11));
  return <>
  <section id="perimetre"><h2>Ce que le devis doit distinguer</h2>
  <div className={s.grid}>{[

@@ -41,7 +41,7 @@ for(const [i,p] of pages.entries()){
  if([0,3,8].includes(i)&&[390,1440].includes(width))await tab.screenshot({path:"../V3/"+p.slug+"-"+width+".png",fullPage:true});
  }
 }
-assert.equal(await tab.locator("input:not([type=hidden])").count(),17);
+assert.equal(await tab.locator("form > details input").count(),17);
 await tab.locator("form button[type=submit]").click();
 assert.equal(await tab.locator("form a").count(),0);
 await tab.locator("input[required]").first().fill("Test privÃƒÂ©");

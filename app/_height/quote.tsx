@@ -22,7 +22,7 @@ export function Quote({title}:{title:string}){
    const link=e.target instanceof Element?e.target.closest<HTMLAnchorElement>("main a"):null;
    if(!link)return;
    const event=link.pathname.endsWith(".pdf")?"quote_example_click":link.href.startsWith("tel:")?"phone_click":link.href.startsWith("https://wa.me/")?"whatsapp_click":link.hash==="#devis"?"quote_request_click":link.hash==="#prix"?"pricing_click":link.protocol==="mailto:"?"email_click":"navigation_click";
-   track(event,link.closest("section")?.id||"navigation");
+   track(event,link.closest(".mobile-sticky")?"mobile-sticky":link.closest("section")?.id||"navigation");
   }
   document.addEventListener("click",click);
   return ()=>document.removeEventListener("click",click);

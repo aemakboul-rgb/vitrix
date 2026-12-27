@@ -3,7 +3,7 @@ import {commercial} from "./area";
 import {Guide} from "./guide";
 import Link from "next/link";
 import Image from "next/image";
-import {Building2, Layers, CalendarDays} from "lucide-react";
+import {Building2, Layers, CalendarDays, MessageCircle, Phone} from "lucide-react";
 import {pages,faq} from "./content";
 import {Quote} from "./quote";
 import s from "./style.module.css";
@@ -22,7 +22,7 @@ export function HeightPage({index}:{index:number}){
  {"@type":"Service",name:p.h1,url,description:p.intro,provider:{"@type":"Organization","@id":origin+"/#organization",name:"VITRIX",url:origin+"/",telephone:"+212705540864"}},
  {"@type":"BreadcrumbList",itemListElement:crumbs.map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))}]};
  const questions=[p.question,...(index===0?faq:([ [2,7,9,15],[0,6,11,12],[5,8,10,15] ][p.topic].map(i=>faq[i])))];
- return <main className={s.page}>
+ return <main><div className={s.page}>
  {<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(graph)}}/>}
  <header><Link href="/"><Image src="/vitrix-logo-transparent.png" alt="VITRIX" width={148} height={27} priority/></Link><a href="tel:+212705540864">07 05 54 08 64</a></header>
  <nav aria-label="Fil d’Ariane">{crumbs.map(([label,href],i)=>i===crumbs.length-1?<span key={href} aria-current="page">{label}</span>:<Link key={href} href={href}>{label} ›</Link>)}</nav>
@@ -39,5 +39,12 @@ export function HeightPage({index}:{index:number}){
  <Study expanded={[0,1,3,5,8].includes(index)}/><section id="questions"><h2>Questions fréquentes</h2>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  <section id="devis"><h2>Parlez-nous du bâtiment</h2><Quote title={p.title}/></section>
  <section id="services"><h2>Autres prestations et contacts VITRIX</h2><nav>{links.map(([slug,label])=><Link key={slug} href={"/"+slug} prefetch={false}>{label}</Link>)}</nav><a href="mailto:devis@vitres.online">devis@vitres.online</a></section>
+ </div>
+ <nav className="mobile-sticky" aria-label="Contact rapide">
+   <a id="whatsapp_click_sticky" href={"https://wa.me/212705540864?text="+encodeURIComponent("Bonjour VITRIX, je souhaite un devis pour ce service. "+p.title)} target="_blank" rel="noreferrer">
+     <MessageCircle size={20} aria-hidden="true"/> Devis WhatsApp
+   </a>
+   <a id="phone_click_sticky" href="tel:+212705540864"><Phone size={19} aria-hidden="true"/> Appeler</a>
+ </nav>
  </main>
 }

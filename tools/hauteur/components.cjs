@@ -21,6 +21,7 @@ const tab=await browser.newPage();
 tab.setDefaultTimeout(5000);
 await tab.route("**/*",r=>r.request().resourceType()==="image"?r.fulfill({path:"public"+new URL(r.request().url()).pathname}):r.abort());
 await tab.setContent('<!doctype html><html lang="fr"><head><base href="https://test.invalid/"><style>*{box-sizing:border-box}body{font:16px Arial;margin:0}button,input{font:inherit}</style></head><body><div id="root"></div></body></html>');
+await tab.addStyleTag({content:fs.readFileSync("app/globals.css","utf8").replace(/@import[^;]+;/g,"")});
 tab.on("pageerror",err=>console.error(err.message.slice(0,180))); await tab.evaluate(()=>{window.process={env:{}}}); for(const file of output.outputFiles)await (file.path.endsWith(".css")?tab.addStyleTag({content:file.text}):tab.addScriptTag({content:file.text}));
 for(const [i,p] of pages.entries()){
  const meta=await tab.evaluate(i=>window.renderPage(i),i);
@@ -38,6 +39,13 @@ for(const [i,p] of pages.entries()){
  }
  for(const width of [320,375,390,768,1024,1440]){
  await tab.setViewportSize({width,height:850});
+ const bar=tab.locator(".mobile-sticky");
+ assert.equal(await bar.isVisible(),width<=760);
+ if(width<=760){
+   assert.ok(await bar.evaluate(b=>getComputedStyle(b).position==="fixed" && b.getBoundingClientRect().bottom===innerHeight));
+   assert.equal(await bar.locator("a").last().getAttribute("href"),"tel:+212705540864");
+   assert.ok((await bar.locator("a").first().getAttribute("href")).startsWith("https://wa.me/212705540864?"));
+ }
  assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.slug+" "+width);
  if([0,3,8].includes(i)&&[390,1440].includes(width))await tab.screenshot({path:"../V3/"+p.slug+"-"+width+".png",fullPage:true});
  }

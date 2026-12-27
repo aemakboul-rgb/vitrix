@@ -55,7 +55,7 @@ await values.first().fill("12");await values.nth(1).fill("12");
 assert.match(await tab.locator("output").innerText(),/144 m²/);
 await method.selectOption("2");
 for(const [k,v] of ["12","15","1","0.80"].entries())await values.nth(k).fill(v);
-assert.ok((await tab.locator("output").innerText()).replace(/\s/g,"").includes("3600DH"));
+assert.ok((await tab.locator("output").innerText()).replace(/\s/g,"").endsWith((3600).toLocaleString("fr-MA").replace(/\s/g,"")+"DH"));
 await tab.getByText("+ Ajouter une façade").click();
 await values.last().fill("6");
 assert.match(await tab.locator("output").innerText(),/150 m²/);

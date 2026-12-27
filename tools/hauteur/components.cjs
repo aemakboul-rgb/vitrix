@@ -19,7 +19,7 @@ const browser=await pw.chromium.launch({headless:true,channel:"msedge"});
 try{
 const tab=await browser.newPage();
 tab.setDefaultTimeout(5000);
-await tab.route("**/*",r=>r.request().resourceType()==="image"?r.fulfill({path:"public/vitrix-logo-transparent.png",contentType:"image/png"}):r.abort());
+await tab.route("**/*",r=>r.request().resourceType()==="image"?r.fulfill({path:"public"+new URL(r.request().url()).pathname}):r.abort());
 await tab.setContent('<!doctype html><html lang="fr"><head><base href="https://test.invalid/"><style>*{box-sizing:border-box}body{font:16px Arial;margin:0}button,input{font:inherit}</style></head><body><div id="root"></div></body></html>');
 tab.on("pageerror",err=>console.error(err.message.slice(0,180))); await tab.evaluate(()=>{window.process={env:{}}}); for(const file of output.outputFiles)await (file.path.endsWith(".css")?tab.addStyleTag({content:file.text}):tab.addScriptTag({content:file.text}));
 for(const [i,p] of pages.entries()){
@@ -32,27 +32,40 @@ for(const [i,p] of pages.entries()){
  const graph=JSON.parse(await tab.locator('script[type="application/ld+json"]').textContent())["@graph"];
  assert.equal(graph[0].url,meta.alternates.canonical);assert.equal(graph[1].itemListElement.at(-1).item,graph[0].url);
  for(const href of await tab.locator("a").evaluateAll(a=>a.map(x=>x.getAttribute("href")))){
- if(href.startsWith("/"))assert.ok(map.includes("https://www.vitres.online"+href+"</loc>"),href);
+ if(href.startsWith("/hauteur/"))assert.ok(fs.existsSync("public"+href));else if(href.startsWith("/"))assert.ok(map.includes("https://www.vitres.online"+href+"</loc>"),href);
  if(href.startsWith("#"))assert.equal(await tab.locator(href).count(),1);
  }
  for(const width of [320,375,390,768,1024,1440]){
  await tab.setViewportSize({width,height:850});
  assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.slug+" "+width);
- if([0,8,9].includes(i)&&[390,1440].includes(width))await tab.screenshot({path:"../Hauteur-AD/"+p.slug+"-"+width+".png",fullPage:true});
+ if([0,3,8].includes(i)&&[390,1440].includes(width))await tab.screenshot({path:"../V3/"+p.slug+"-"+width+".png",fullPage:true});
  }
 }
-assert.equal(await tab.locator("input").count(),17);
-await tab.locator("form button").click();
+assert.equal(await tab.locator("input:not([type=hidden])").count(),17);
+await tab.locator("form button[type=submit]").click();
 assert.equal(await tab.locator("form a").count(),0);
-await tab.locator("input").first().fill("Test privÃ©");
-await tab.locator("input").nth(1).fill("Vitrage");
-await tab.locator("form button").click();
+await tab.locator("input[required]").first().fill("Test privÃƒÂ©");
+await tab.locator("input[required]").nth(1).fill("Vitrage");
+const method=tab.locator("fieldset select").first();
+const values=tab.locator("fieldset input[type=number]");
+await values.first().fill("144");
+assert.match(await tab.locator("output").innerText(),/144 m²/);
+await method.selectOption("1");
+await values.first().fill("12");await values.nth(1).fill("12");
+assert.match(await tab.locator("output").innerText(),/144 m²/);
+await method.selectOption("2");
+for(const [k,v] of ["12","15","1","0.80"].entries())await values.nth(k).fill(v);
+assert.ok((await tab.locator("output").innerText()).replace(/\s/g,"").includes("3600DH"));
+await tab.getByText("+ Ajouter une façade").click();
+await values.last().fill("6");
+assert.match(await tab.locator("output").innerText(),/150 m²/);
+await tab.locator("form button[type=submit]").click();
 const link=await tab.locator("form a").getAttribute("href");
-assert.ok(new URL(link).searchParams.get("text").includes("Test privÃ©"));
-assert.ok(link.startsWith("https://wa.me/212705540864?"));
+assert.ok(new URL(link).searchParams.get("text").includes("Test privÃƒÂ©"));
+assert.ok(new URL(link).searchParams.get("text").includes("150 m²"));assert.ok(link.startsWith("https://wa.me/212705540864?"));
 await tab.evaluate(()=>{document.addEventListener("click",e=>e.preventDefault(),true);document.querySelector("form a").click();document.querySelector("header a[href^=tel]").click()});
 const events=await tab.evaluate(()=>window.dataLayer);
-assert.ok(!JSON.stringify(events).includes("Test privÃ©"));
+assert.ok(!JSON.stringify(events).includes("Test privÃƒÂ©"));
 for(const key of ["quote_form_start","quote_draft_prepared","phone_click","whatsapp_click"])assert.equal(events.filter(x=>x.event===key).length,1,key);
 console.log("OK 22 pages x 6 widths, metadata, schema, links, form, tracking")
 }finally{await browser.close()}
